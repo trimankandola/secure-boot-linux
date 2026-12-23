@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the gtest binary and rewrites its results as ptest lines (PASS/FAIL/SKIP: name).
+# Keeps gtest's exit code, which a pipe would hide.
+cd "$(dirname "$0")" || exit 1
+out=$(./pmu-hello-test 2>&1)
+rc=$?
+echo "$out" | sed -E \
+    -e 's/^\[ +OK +\] ([^ ]+) \(.*/PASS: \1/' \
+    -e 's/^\[ +FAILED +\] ([^ ]+) \(.*/FAIL: \1/' \
+    -e 's/^\[ +SKIPPED +\] ([^ ]+) \(.*/SKIP: \1/'
+exit $rc

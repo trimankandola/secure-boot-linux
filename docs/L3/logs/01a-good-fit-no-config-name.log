@@ -1,0 +1,65 @@
+# 2026-12-23 12:37:52 qemu-run.py --log docs/L3/logs/01-good-boot.log --boot-timeout 90 --qemu-params=-dtb /home/trilinux/lab3/qemu-key.dtb -device loader,file=/home/trilinux/lab3/image.itb,addr=0x50000000,force-raw=on --uboot-cmd printenv bootargs --uboot-cmd fdt addr ${fdtcontroladdr} --uboot-cmd fdt print /signature/key-dev required --uboot-cmd fdt print /chosen --uboot-cmd bootm 0x50000000 --cmd cat /proc/cmdline --cmd uname -a --cmd mount | grep " / "
+runqemu - INFO - Continuing with the following parameters:
+KERNEL: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/Image]
+BIOS: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/flash.bin]
+MACHINE: [qemuarm64-secureboot]
+FSTYPE: [wic.qcow2]
+ROOTFS: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs-20261024020312.wic.qcow2]
+CONFFILE: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs.qemuboot.conf]
+
+runqemu - INFO - Network configuration: ip=dhcp
+runqemu - INFO - Port forward: hostfwd=tcp:127.0.0.1:2222-:22 hostfwd=tcp:127.0.0.1:2323-:23
+runqemu - INFO - Running /home/trilinux/yocto/build/tmp/work/x86_64-linux/qemu-helper-native/1.0/recipe-sysroot-native/usr/bin/qemu-system-aarch64 -device virtio-net-pci,netdev=net0,mac=52:54:00:12:35:02 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:2323-:23,tftp=/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 -drive file=/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs-20261024020312.wic.qcow2,if=virtio,format=qcow2 -device qemu-xhci -device usb-tablet -device usb-kbd -no-acpi  -machine virt,secure=on -cpu cortex-a57 -smp 4 -m 1024  -dtb /home/trilinux/lab3/qemu-key.dtb -device loader,file=/home/trilinux/lab3/image.itb,addr=0x50000000,force-raw=on -snapshot -serial mon:stdio -serial null -nographic -device virtio-gpu-pci -bios /home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/flash.bin -kernel /home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/Image -append 'root=/dev/vda2 rw  mem=1024M ip=dhcp console=ttyAMA0 console=hvc0 swiotlb=0 '
+
+runqemu - INFO - Host uptime: 6867.14
+
+NOTICE:  Booting Trusted Firmware
+NOTICE:  BL1: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL1: Built : 16:23:33, Apr 26 2024
+NOTICE:  BL1: Booting BL2
+NOTICE:  BL2: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL2: Built : 16:23:33, Apr 26 2024
+NOTICE:  BL1: Booting BL31
+NOTICE:  BL31: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL31: Built : 16:23:33, Apr 26 2024
+
+
+U-Boot 2024.01 (Jan 08 2024 - 15:37:48 +0000)
+
+DRAM:  1 GiB
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 32 MiB
+Loading Environment from Flash... *** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Bus xhci_pci: Register 8001040 NbrPorts 8
+Starting the controller
+USB XHCI 1.00
+scanning bus xhci_pci for devices... 3 USB Device(s) found
+Net:   eth0: virtio-net#32
+Hit any key to stop autoboot:  2  0 
+=> printenv bootargs
+## Error: "bootargs" not defined
+=> fdt addr ${fdtcontroladdr}
+Working FDT set to 7e68e550
+=> fdt print /signature/key-dev required
+required = "conf"
+=> fdt print /chosen
+chosen {
+	bootargs = "root=/dev/vda2 rw  mem=1024M ip=dhcp console=ttyAMA0 console=hvc0 swiotlb=0 ";
+	stdout-path = "/pl011@9000000";
+	rng-seed = <0xf689be7a 0x9093c277 0xb252c3e3 0x8c82c546 0x9f72094f 0x45860a54 0x7c61c1c5 0x99e22632>;
+	kaslr-seed = <0x520ad30b 0x7eb23c56>;
+};
+=> bootm 0x50000000
+## Loading kernel from FIT Image at 50000000 ...
+Could not find configuration node
+ERROR: can't get kernel image!
+=> QEMU: Terminated
+runqemu - INFO - Cleaning up
+runqemu - INFO - Host uptime: 6868.27
+
+
+# RESULT: still at the U-Boot prompt; the last command did not boot a kernel (exit 3, 3s)

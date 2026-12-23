@@ -1,0 +1,188 @@
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1984 .bb files complete (0 cached, 1984 parsed). 3360 targets, 151 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/day0-preflight:eb001c492444db5bfe8b434a99f698d3e4793199"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 27 Local 5 Mirrors 0 Missed 22 Current 2092 (18% match, 98% complete)
+Removing 8 stale sstate objects for arch cortexa57...done.
+Removing 3 stale sstate objects for arch qemuarm64_secureboot...done.
+NOTE: Executing Tasks
+NOTE: Running task 1756 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_recipe_qa)
+NOTE: Running task 1875 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_recipe_qa)
+NOTE: recipe googletest-1.14.0-r0: task do_recipe_qa: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_recipe_qa: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 2254 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_fetch)
+NOTE: recipe googletest-1.14.0-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 2256 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_fetch)
+NOTE: recipe googletest-1.14.0-r0: task do_fetch: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_fetch: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 2474 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_unpack)
+NOTE: recipe pmu-hello-1.0-r0: task do_unpack: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 2698 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_patch)
+NOTE: recipe pmu-hello-1.0-r0: task do_patch: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 2965 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_deploy_source_date_epoch)
+NOTE: recipe pmu-hello-1.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 3835 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_populate_lic)
+NOTE: recipe pmu-hello-1.0-r0: task do_populate_lic: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_populate_lic: Succeeded
+NOTE: recipe googletest-1.14.0-r0: task do_fetch: Succeeded
+NOTE: Running task 4540 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_unpack)
+NOTE: Running task 4541 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe googletest-1.14.0-r0: task do_unpack: Started
+NOTE: recipe googletest-1.14.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe googletest-1.14.0-r0: task do_unpack: Succeeded
+NOTE: Running task 4542 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_patch)
+NOTE: Running task 4543 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_collect_spdx_deps)
+NOTE: recipe googletest-1.14.0-r0: task do_patch: Started
+NOTE: recipe googletest-1.14.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe googletest-1.14.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe googletest-1.14.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe googletest-1.14.0-r0: task do_patch: Succeeded
+NOTE: Running task 4544 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_deploy_source_date_epoch)
+NOTE: Running task 4545 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_generate_toolchain_file)
+NOTE: Running task 4546 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_populate_lic)
+NOTE: recipe googletest-1.14.0-r0: task do_populate_lic: Started
+NOTE: recipe googletest-1.14.0-r0: task do_generate_toolchain_file: Started
+NOTE: recipe googletest-1.14.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe googletest-1.14.0-r0: task do_generate_toolchain_file: Succeeded
+NOTE: recipe googletest-1.14.0-r0: task do_populate_lic: Succeeded
+NOTE: recipe googletest-1.14.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 4547 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_configure)
+NOTE: recipe googletest-1.14.0-r0: task do_configure: Started
+NOTE: recipe googletest-1.14.0-r0: task do_configure: Succeeded
+NOTE: Running task 4548 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_compile)
+NOTE: recipe googletest-1.14.0-r0: task do_compile: Started
+NOTE: recipe googletest-1.14.0-r0: task do_compile: Succeeded
+NOTE: Running task 4549 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_install)
+NOTE: recipe googletest-1.14.0-r0: task do_install: Started
+NOTE: recipe googletest-1.14.0-r0: task do_install: Succeeded
+NOTE: Running task 4550 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_populate_sysroot)
+NOTE: Running task 4551 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_package)
+NOTE: recipe googletest-1.14.0-r0: task do_populate_sysroot: Started
+NOTE: recipe googletest-1.14.0-r0: task do_package: Started
+NOTE: recipe googletest-1.14.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 4552 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe pmu-hello-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 4553 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_configure)
+NOTE: recipe pmu-hello-1.0-r0: task do_configure: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_configure: Succeeded
+NOTE: Running task 4554 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_configure_ptest_base)
+NOTE: recipe pmu-hello-1.0-r0: task do_configure_ptest_base: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 4555 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_compile)
+NOTE: recipe pmu-hello-1.0-r0: task do_compile: Started
+NOTE: recipe googletest-1.14.0-r0: task do_package: Succeeded
+NOTE: Running task 4556 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_packagedata)
+NOTE: recipe googletest-1.14.0-r0: task do_packagedata: Started
+NOTE: recipe googletest-1.14.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 4557 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_create_spdx)
+NOTE: Running task 4558 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_package_write_rpm)
+NOTE: Running task 4559 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_package_qa)
+NOTE: recipe pmu-hello-1.0-r0: task do_compile: Succeeded
+NOTE: Running task 4560 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_compile_ptest_base)
+NOTE: recipe googletest-1.14.0-r0: task do_package_write_rpm: Started
+NOTE: recipe googletest-1.14.0-r0: task do_create_spdx: Started
+NOTE: recipe googletest-1.14.0-r0: task do_package_qa: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_compile_ptest_base: Started
+NOTE: recipe googletest-1.14.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 4561 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_collect_spdx_deps)
+NOTE: Running task 4562 of 4583 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/googletest/googletest_1.14.0.bb:do_create_runtime_spdx)
+NOTE: recipe pmu-hello-1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe googletest-1.14.0-r0: task do_package_qa: Succeeded
+NOTE: recipe googletest-1.14.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe googletest-1.14.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe googletest-1.14.0-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe pmu-hello-1.0-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 4563 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_install)
+NOTE: recipe pmu-hello-1.0-r0: task do_install: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_install: Succeeded
+NOTE: Running task 4564 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_install_ptest_base)
+NOTE: recipe pmu-hello-1.0-r0: task do_install_ptest_base: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 4565 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_package)
+NOTE: recipe pmu-hello-1.0-r0: task do_package: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_package: Succeeded
+NOTE: Running task 4566 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_packagedata)
+NOTE: recipe pmu-hello-1.0-r0: task do_packagedata: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 4567 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_create_spdx)
+NOTE: Running task 4568 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_package_write_rpm)
+NOTE: Running task 4569 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_package_qa)
+NOTE: recipe pmu-hello-1.0-r0: task do_package_write_rpm: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_create_spdx: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_package_qa: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 4570 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_create_runtime_spdx)
+NOTE: Running task 4571 of 4583 (/home/trilinux/secure-boot-linux/meta-triman/recipes-apps/pmu-hello/pmu-hello_1.0.bb:do_create_runtime_spdx)
+NOTE: recipe pmu-hello-1.0-r0: task do_package_qa: Succeeded
+NOTE: recipe pmu-hello-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe pmu-hello-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe pmu-hello-1.0-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 4572 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Succeeded
+NOTE: Running task 4573 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_flush_pseudodb)
+NOTE: Running task 4574 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_write_qemuboot_conf)
+NOTE: recipe core-image-minimal-1.0-r0: task do_flush_pseudodb: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_flush_pseudodb: Succeeded
+NOTE: Running task 4575 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_qa)
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_qemuboot_conf: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_qemuboot_conf: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_qa: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_qa: Succeeded
+NOTE: Running task 4576 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image: Succeeded
+NOTE: Running task 4577 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs_wicenv)
+NOTE: Running task 4578 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_ext4)
+NOTE: Running task 4579 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_tar)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs_wicenv: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs_wicenv: Succeeded
+NOTE: Running task 4580 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_wic)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_ext4: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_tar: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_wic: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_tar: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_ext4: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_wic: Succeeded
+NOTE: Running task 4581 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_complete)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_complete: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_complete: Succeeded
+NOTE: Running task 4582 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_populate_lic_deploy)
+NOTE: recipe core-image-minimal-1.0-r0: task do_populate_lic_deploy: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_populate_lic_deploy: Succeeded
+NOTE: Running noexec task 4583 of 4583 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_build)
+NOTE: Tasks Summary: Attempted 4583 tasks of which 4531 didn't need to be rerun and all succeeded.
+
+Summary: There were 2 WARNING messages.

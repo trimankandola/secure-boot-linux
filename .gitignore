@@ -1,6 +1,22 @@
+# Yocto build outputs
 build/
+tmp/
+sstate-cache/
+downloads/
 *.img
 *.bin
+*.wic*
+*.ext4
+*.itb
 *.log.tmp
+
+# Signing keys: never commit
 keys/
-keys/
+*.pem
+*.key
+
+# Bazel (L5)
+ipc/bazel-*
+
+# Local Claude Code settings and commands
+.claude/
