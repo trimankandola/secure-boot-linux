@@ -1,0 +1,19 @@
+$ git check-ignore -v --no-index <must be ignored>
+.gitignore:14:keys/	keys/dev.key
+.gitignore:15:*.pem	a/dev.pem
+.gitignore:16:*.key	dev.key
+.gitignore:10:*.itb	image.itb
+.gitignore:8:*.wic*	x.wic
+.gitignore:8:*.wic*	x.wic.qcow2
+.gitignore:9:*.ext4	rootfs.ext4
+.gitignore:2:build/	build/x
+.gitignore:3:tmp/	tmp/x
+.gitignore:4:sstate-cache/	sstate-cache/x
+.gitignore:5:downloads/	downloads/x
+.gitignore:19:ipc/bazel-*	ipc/bazel-out
+
+$ git check-ignore --no-index <must stay visible>
+none ignored
+
+$ git ls-files -ci --exclude-standard   (tracked but ignored)
+(end)

@@ -1,0 +1,68 @@
+$ bitbake-layers show-layers
+NOTE: Starting bitbake server...
+layer                 path                                                                    priority
+========================================================================================================
+core                  /home/trilinux/yocto/poky/meta                                          5
+yocto                 /home/trilinux/yocto/poky/meta-poky                                     5
+yoctobsp              /home/trilinux/yocto/poky/meta-yocto-bsp                                5
+arm-toolchain         /home/trilinux/yocto/meta-arm/meta-arm-toolchain                        5
+meta-arm              /home/trilinux/yocto/meta-arm/meta-arm                                  5
+meta-triman           /home/trilinux/secure-boot-linux/meta-triman                            6
+exit=0
+
+$ bitbake -e trusted-firmware-a | grep <build settings>
+B="/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/build"
+DEPENDS="virtual/aarch64-poky-linux-gcc   dtc-native openssl-native  u-boot       optee-os"
+EXTRA_OEMAKE=" LD='aarch64-poky-linux-ld' CC='aarch64-poky-linux-gcc ' V=1 E=0 BUILD_BASE=/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/build PLAT=qemu  SPD=opteed    BL33=/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/u-boot.bin      OPENSSL_DIR=/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/recipe-sysroot-native//usr HOSTCC='gcc ' RUNTIME_SYSROOT=/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/recipe-sysroot     BL32=/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/recipe-sysroot/lib/firmware/tee-header_v2.bin     BL32_EXTRA1=/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/recipe-sysroot/lib/firmware/tee-pager_v2.bin     BL32_EXTRA2=/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/recipe-sysroot/lib/firmware/tee-pageable_v2.bin     BL32_RAM_LOCATION=tdram     "
+FILE="/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb"
+PV="2.10.4"
+S="/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/git"
+SRC_URI="git://git.trustedfirmware.org/TF-A/trusted-firmware-a.git;protocol=https;name=tfa;branch=lts-v2.10     file://0001-qemu_measured_boot.c-ignore-TPM-error-and-continue-w.patch               file://0001-Add-spmc_manifest-for-qemu.patch             file://0001-bl31_runtime-revert-usage-of-plat_ic_has_interrupt_t.patch         "
+TFA_ARM_SPMC_MANIFEST_DTS=""
+TFA_BOARD=""
+TFA_BUILD_TARGET="all fip"
+TFA_DEBUG="0"
+TFA_INSTALL_TARGET="flash.bin"
+TFA_MBEDTLS="0"
+TFA_MBEDTLS_DIR="mbedtls"
+TFA_PLATFORM="qemu"
+TFA_SPD="opteed"
+TFA_SPMD_SPM_AT_SEL2="0"
+TFA_SP_LAYOUT_FILE=""
+TFA_UBOOT="1"
+TFA_UEFI="0"
+WORKDIR="/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4"
+
+$ grep TRUSTED_BOARD_BOOT defaults.mk, plat/qemu
+140:GENERATE_COT			:= 0
+255:TRUSTED_BOARD_BOOT		:= 0
+plat/qemu/qemu/platform.mk:50:ifneq (${TRUSTED_BOARD_BOOT},0)
+plat/qemu/qemu/platform.mk:111:ifneq ($(filter 1,${MEASURED_BOOT} ${TRUSTED_BOARD_BOOT}),)
+
+$ image loading: common/bl_common.c
+22:#if TRUSTED_BOARD_BOOT
+40:static int dyn_is_auth_disabled(void)
+48:#endif /* TRUSTED_BOARD_BOOT */
+146:#if TRUSTED_BOARD_BOOT
+151:static int load_auth_image_recursive(unsigned int image_id,
+161:		rc = load_auth_image_recursive(parent_id, image_data, 1);
+174:	rc = auth_mod_verify_img(image_id,
+188:#endif /* TRUSTED_BOARD_BOOT */
+190:static int load_auth_image_internal(unsigned int image_id,
+193:#if TRUSTED_BOARD_BOOT
+194:	if (dyn_is_auth_disabled() == 0) {
+195:		return load_auth_image_recursive(image_id, image_data, 0);
+209:int load_auth_image(unsigned int image_id, image_info_t *image_data)
+219:	err = load_auth_image_internal(image_id, image_data);
+222:		err = load_auth_image_internal(image_id, image_data);
+
+$ FIP table of contents in deployed flash.bin
+FIP header at offset 0x40000
+1 5ff9ec0b-4d22-3e4d-a544-c39d81c73f0a offset 0x128 size 25641
+2 47d4086d-4cfe-9846-9b95-2950cbbd5a00 offset 0x6551 size 49260
+3 05d0e189-53dc-1347-8d2b-500a4b7a3e38 offset 0x125bd size 28
+4 0b70c29b-2a5a-7840-9f65-0a5682738288 offset 0x125d9 size 709000
+5 d6d0eea7-fcea-d54b-9782-9934f234b6e4 offset 0xbf761 size 1048024
+
+$ certificate/auth objects in the TF-A build directory
+none

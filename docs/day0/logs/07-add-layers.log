@@ -1,0 +1,54 @@
+meta-openembedded scarthgap 4cfdccb464215941c86909ed2539908d6e264adb 2026-12-08
+meta-security scarthgap 12c1ddce4f839e37fd0de32f51edaf932c039286 2026-11-29
+
+$ bitbake-layers add-layer ../meta-security      (on its own: expected to be refused)
+NOTE: Starting bitbake server...
+ERROR: Layer 'security' depends on layer 'openembedded-layer', but this layer is not enabled in your configuration
+ERROR: Parse failure with the specified layer added, exiting.
+exit=1
+bblayers.conf unchanged after the refusal
+
+$ bitbake-layers add-layer ../meta-openembedded/meta-oe ../meta-security
+NOTE: Starting bitbake server...
+exit=0
+
+$ diff bblayers.conf.before-day0 bblayers.conf
+14a15,16
+>   /home/trilinux/yocto/meta-openembedded/meta-oe \
+>   /home/trilinux/yocto/meta-security \
+
+$ bitbake -p
+12:53:03
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1984 .bb files complete (0 cached, 1984 parsed). 3360 targets, 151 skipped, 0 masked, 0 errors.
+Summary: There was 1 WARNING message.
+exit=0
+12:53:46
+
+$ bitbake-layers show-layers
+NOTE: Starting bitbake server...
+layer                 path                                                                    priority
+========================================================================================================
+core                  /home/trilinux/yocto/poky/meta                                          5
+yocto                 /home/trilinux/yocto/poky/meta-poky                                     5
+yoctobsp              /home/trilinux/yocto/poky/meta-yocto-bsp                                5
+arm-toolchain         /home/trilinux/yocto/meta-arm/meta-arm-toolchain                        5
+meta-arm              /home/trilinux/yocto/meta-arm/meta-arm                                  5
+meta-triman           /home/trilinux/secure-boot-linux/meta-triman                            6
+openembedded-layer    /home/trilinux/yocto/meta-openembedded/meta-oe                          5
+security              /home/trilinux/yocto/meta-security                                      8
+
+$ bitbake -n core-image-minimal   (dry run with the new layers)
+Sstate summary: Wanted 6 Local 5 Mirrors 0 Missed 1 Current 2103 (83% match, 99% complete)
+NOTE: Tasks Summary: Attempted 4561 tasks of which 4556 didn't need to be rerun and all succeeded.
+
+$ bitbake -n googletest ptest-runner   (dry run)
+Initialising tasks...Sstate summary: Wanted 15 Local 4 Mirrors 0 Missed 11 Current 359 (26% match, 97% complete)
+NOTE: Tasks Summary: Attempted 1083 tasks of which 1061 didn't need to be rerun and all succeeded.
+
+$ bitbake -e | grep DISTRO_FEATURES
+DISTRO_FEATURES="acl alsa bluetooth debuginfod ext2 ipv4 ipv6 pcmcia usbgadget usbhost wifi xattr nfs zeroconf pci 3g nfc x11 vfat seccomp opengl ptest multiarch wayland vulkan sysvinit pulseaudio gobject-introspection-data ldconfig"
+INIT_MANAGER="sysvinit"
