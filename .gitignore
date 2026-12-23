@@ -17,3 +17,6 @@ keys/
 
 # Bazel (L5)
 ipc/bazel-*
+
+# Local Claude Code settings and commands
+.claude/
