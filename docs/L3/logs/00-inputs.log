@@ -1,0 +1,19 @@
+$ sha256sum image.itb image-bad.itb qemu-key.dtb Image
+fb6e32d04c36a3201c821cf98a27fce2f34eb2e27fbea369a82afd759c22100f  image.itb
+116cb2dcfe16574f3219172c5be2ca78a4359da248502da66edafad80717dc0f  image-bad.itb
+b40228153091f6c1a0eace5317c2d7d0246333c4c4b30f9d8a1afaedef10952d  qemu-key.dtb
+fe42feff5e86b4f67a9651aa76d1f19705c25f426db6b2a4f402a86f52611531  Image
+
+$ openssl x509 -in keys/dev.crt -noout -subject -dates   (public certificate only)
+subject=CN = lab-l3-dev
+notBefore=Oct 27 01:15:20 2026 GMT
+notAfter=Nov 26 01:15:20 2026 GMT
+
+$ grep FIT/RSA options in the Yocto U-Boot .config
+CONFIG_FIT=y
+CONFIG_FIT_SIGNATURE=y
+CONFIG_FIT_BEST_MATCH=y
+CONFIG_LEGACY_IMAGE_FORMAT=y
+CONFIG_OF_BOARD=y
+CONFIG_RSA=y
+CONFIG_RSA_VERIFY=y
