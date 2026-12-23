@@ -18,5 +18,7 @@ keys/
 # Bazel (L5)
 ipc/bazel-*
 
-# Local Claude Code settings and commands
+# Local Claude Code settings and sprint instructions
 .claude/
+/CLAUDE.md
+/docs/sprint/
