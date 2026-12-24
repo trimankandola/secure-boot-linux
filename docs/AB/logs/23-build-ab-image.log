@@ -1,0 +1,105 @@
+# bitbake core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1985 .bb files complete (0 cached, 1985 parsed). 3361 targets, 144 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/ab-rollback:8410cad6202a40fc715b09132e22c3e81bd48496"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 16 Local 5 Mirrors 0 Missed 11 Current 2535 (31% match, 99% complete)
+Removing 3 stale sstate objects for arch qemuarm64_secureboot...done.
+NOTE: Executing Tasks
+NOTE: Running task 3706 of 5438 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_compile)
+NOTE: recipe signed-fit-1.0-r0: task do_compile: Started
+NOTE: recipe signed-fit-1.0-r0: task do_compile: Succeeded
+NOTE: Running task 4470 of 5438 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_install)
+NOTE: Running task 4504 of 5438 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot-tools_2024.01.bb:do_populate_lic)
+NOTE: recipe signed-fit-1.0-r0: task do_install: Started
+NOTE: recipe u-boot-tools-native-1_2024.01-r0: task do_populate_lic: Started
+NOTE: recipe u-boot-tools-native-1_2024.01-r0: task do_populate_lic: Succeeded
+NOTE: recipe signed-fit-1.0-r0: task do_install: Succeeded
+NOTE: Running task 5018 of 5438 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_package)
+NOTE: recipe signed-fit-1.0-r0: task do_package: Started
+NOTE: Running task 5233 of 5438 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot-tools_2024.01.bb:do_create_runtime_spdx)
+NOTE: recipe u-boot-tools-native-1_2024.01-r0: task do_create_runtime_spdx: Started
+NOTE: recipe u-boot-tools-native-1_2024.01-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe signed-fit-1.0-r0: task do_package: Succeeded
+NOTE: Running task 5421 of 5438 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_packagedata)
+NOTE: recipe signed-fit-1.0-r0: task do_packagedata: Started
+NOTE: recipe signed-fit-1.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 5422 of 5438 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_create_spdx)
+NOTE: Running task 5423 of 5438 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_package_write_rpm)
+NOTE: Running task 5424 of 5438 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_package_qa)
+NOTE: recipe signed-fit-1.0-r0: task do_package_write_rpm: Started
+NOTE: recipe signed-fit-1.0-r0: task do_create_spdx: Started
+NOTE: recipe signed-fit-1.0-r0: task do_package_qa: Started
+NOTE: recipe signed-fit-1.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5425 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_create_runtime_spdx)
+NOTE: Running task 5426 of 5438 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_create_runtime_spdx)
+NOTE: recipe signed-fit-1.0-r0: task do_package_qa: Succeeded
+NOTE: recipe signed-fit-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe signed-fit-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe signed-fit-1.0-r0: task do_package_write_rpm: Succeeded
+NOTE: Running task 5427 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Succeeded
+NOTE: Running task 5428 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_flush_pseudodb)
+NOTE: Running task 5429 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_write_qemuboot_conf)
+NOTE: recipe core-image-minimal-1.0-r0: task do_flush_pseudodb: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_flush_pseudodb: Succeeded
+NOTE: Running task 5430 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_qa)
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_qemuboot_conf: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_qemuboot_conf: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_qa: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_qa: Succeeded
+NOTE: Running task 5431 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image: Succeeded
+NOTE: Running task 5432 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs_wicenv)
+NOTE: Running task 5433 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_ext4)
+NOTE: Running task 5434 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_tar)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs_wicenv: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs_wicenv: Succeeded
+NOTE: Running task 5435 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_wic)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_ext4: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_tar: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_wic: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_tar: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_ext4: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_wic: Succeeded
+NOTE: Running task 5436 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_complete)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_complete: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_complete: Succeeded
+NOTE: Running task 5437 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_populate_lic_deploy)
+NOTE: recipe core-image-minimal-1.0-r0: task do_populate_lic_deploy: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_populate_lic_deploy: Succeeded
+NOTE: Running noexec task 5438 of 5438 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_build)
+NOTE: Tasks Summary: Attempted 5438 tasks of which 5415 didn't need to be rerun and all succeeded.
+
+Summary: There were 2 WARNING messages.
+
+real	4m23.002s
+user	0m1.877s
+sys	0m0.548s

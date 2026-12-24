@@ -1,0 +1,154 @@
+# 2026-12-23 17:14:12 qemu-run.py --boot-timeout 30 --log docs/AB/logs/05a-no-file-save-reset.log --uboot-cmd flinfo --uboot-cmd setenv triman_test hello --uboot-cmd saveenv --uboot-cmd reset --uboot-cmd printenv triman_test --until uboot
+runqemu - INFO - Continuing with the following parameters:
+KERNEL: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/Image]
+BIOS: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/flash.bin]
+MACHINE: [qemuarm64-secureboot]
+FSTYPE: [wic.qcow2]
+ROOTFS: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs-20261223175945.wic.qcow2]
+CONFFILE: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs.qemuboot.conf]
+
+runqemu - INFO - Network configuration: ip=dhcp
+runqemu - INFO - Acquiring lockfile /tmp/qemu-port-locks/2222.lock failed: [Errno 11] Resource temporarily unavailable
+runqemu - INFO - Port forward changed: 2222 -> 2223
+runqemu - INFO - Acquiring lockfile /tmp/qemu-port-locks/2323.lock failed: [Errno 11] Resource temporarily unavailable
+runqemu - INFO - Port forward changed: 2323 -> 2324
+runqemu - INFO - Port forward: hostfwd=tcp:127.0.0.1:2223-:22 hostfwd=tcp:127.0.0.1:2324-:23
+runqemu - INFO - Running /home/trilinux/yocto/build/tmp/work/x86_64-linux/qemu-helper-native/1.0/recipe-sysroot-native/usr/bin/qemu-system-aarch64 -device virtio-net-pci,netdev=net0,mac=52:54:00:12:35:04 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2223-:22,hostfwd=tcp:127.0.0.1:2324-:23,tftp=/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 -drive file=/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs-20261223175945.wic.qcow2,if=virtio,format=qcow2 -device qemu-xhci -device usb-tablet -device usb-kbd -no-acpi  -machine virt,secure=on -cpu cortex-a57 -smp 4 -m 1024 -snapshot -serial mon:stdio -serial null -nographic -device virtio-gpu-pci -bios /home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/flash.bin -kernel /home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/Image -append 'root=/dev/vda2 rw  mem=1024M ip=dhcp console=ttyAMA0 console=hvc0 swiotlb=0 '
+
+runqemu - INFO - Host uptime: 2188.95
+
+NOTICE:  Booting Trusted Firmware
+NOTICE:  BL1: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL1: Built : 16:23:33, Apr 26 2024
+NOTICE:  BL1: Booting BL2
+NOTICE:  BL2: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL2: Built : 16:23:33, Apr 26 2024
+NOTICE:  BL1: Booting BL31
+NOTICE:  BL31: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL31: Built : 16:23:33, Apr 26 2024
+
+
+U-Boot 2024.01 (Jan 08 2024 - 15:37:48 +0000)
+
+DRAM:  1 GiB
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from Flash... *** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Bus xhci_pci: Register 8001040 NbrPorts 8
+Starting the controller
+USB XHCI 1.00
+scanning bus xhci_pci for devices... 3 USB Device(s) found
+Net:   eth0: virtio-net#32
+Hit any key to stop autoboot:  2  0 
+=> flinfo
+
+Bank # 1: CFI conformant flash (32 x 16)  Size: 64 MB in 256 Sectors
+  Intel Extended command set, Manufacturer ID: 0x89, Device ID: 0x0018
+  Erase timeout: 16384 ms, write timeout: 3 ms
+  Buffer write timeout: 3 ms, buffer size: 2048 bytes
+
+  Sector Start Addresses:
+  04000000   RO   04040000        04080000        040C0000        04100000      
+  04140000        04180000        041C0000        04200000        04240000      
+  04280000        042C0000        04300000        04340000        04380000      
+  043C0000        04400000        04440000        04480000        044C0000      
+  04500000        04540000        04580000        045C0000        04600000      
+  04640000        04680000        046C0000        04700000        04740000      
+  04780000        047C0000        04800000        04840000        04880000      
+  048C0000        04900000        04940000        04980000        049C0000      
+  04A00000        04A40000        04A80000        04AC0000        04B00000      
+  04B40000        04B80000        04BC0000        04C00000        04C40000      
+  04C80000        04CC0000        04D00000        04D40000        04D80000      
+  04DC0000        04E00000        04E40000        04E80000        04EC0000      
+  04F00000        04F40000        04F80000        04FC0000        05000000      
+  05040000        05080000        050C0000        05100000        05140000      
+  05180000        051C0000        05200000        05240000        05280000      
+  052C0000        05300000        05340000        05380000        053C0000      
+  05400000        05440000        05480000        054C0000        05500000      
+  05540000        05580000        055C0000        05600000        05640000      
+  05680000        056C0000        05700000        05740000        05780000      
+  057C0000        05800000        05840000        05880000        058C0000      
+  05900000        05940000        05980000        059C0000        05A00000      
+  05A40000        05A80000        05AC0000        05B00000        05B40000      
+  05B80000        05BC0000        05C00000        05C40000        05C80000      
+  05CC0000        05D00000        05D40000        05D80000        05DC0000      
+  05E00000        05E40000        05E80000        05EC0000        05F00000      
+  05F40000        05F80000        05FC0000        06000000        06040000      
+  06080000        060C0000        06100000        06140000        06180000      
+  061C0000        06200000        06240000        06280000        062C0000      
+  06300000        06340000        06380000        063C0000        06400000      
+  06440000        06480000        064C0000        06500000        06540000      
+  06580000        065C0000        06600000        06640000        06680000      
+  066C0000        06700000        06740000        06780000        067C0000      
+  06800000        06840000        06880000        068C0000        06900000      
+  06940000        06980000        069C0000        06A00000        06A40000      
+  06A80000        06AC0000        06B00000        06B40000        06B80000      
+  06BC0000        06C00000        06C40000        06C80000        06CC0000      
+  06D00000        06D40000        06D80000        06DC0000        06E00000      
+  06E40000        06E80000        06EC0000        06F00000        06F40000      
+  06F80000        06FC0000        07000000        07040000        07080000      
+  070C0000        07100000        07140000        07180000        071C0000      
+  07200000        07240000        07280000        072C0000        07300000      
+  07340000        07380000        073C0000        07400000        07440000      
+  07480000        074C0000        07500000        07540000        07580000      
+  075C0000        07600000        07640000        07680000        076C0000      
+  07700000        07740000        07780000        077C0000        07800000      
+  07840000        07880000        078C0000        07900000        07940000      
+  07980000        079C0000        07A00000        07A40000        07A80000      
+  07AC0000        07B00000        07B40000        07B80000        07BC0000      
+  07C00000        07C40000        07C80000        07CC0000        07D00000      
+  07D40000        07D80000        07DC0000        07E00000        07E40000      
+  07E80000        07EC0000        07F00000        07F40000        07F80000      
+  07FC0000      
+=> setenv triman_test hello
+=> saveenv
+Saving Environment to Flash... Un-Protected 1 sectors
+Erasing Flash...
+. done
+Erased 1 sectors
+Writing to Flash... Flash buffer write timeout at address 4000000 data 6120003d
+Timeout writing to Flash
+Protected 1 sectors
+Failed (1)
+=> reset
+resetting ...
+ERROR:   QEMU System Reset: with GPIO.
+NOTICE:  Booting Trusted Firmware
+NOTICE:  BL1: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL1: Built : 16:23:33, Apr 26 2024
+NOTICE:  BL1: Booting BL2
+NOTICE:  BL2: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL2: Built : 16:23:33, Apr 26 2024
+NOTICE:  BL1: Booting BL31
+NOTICE:  BL31: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL31: Built : 16:23:33, Apr 26 2024
+
+
+U-Boot 2024.01 (Jan 08 2024 - 15:37:48 +0000)
+
+DRAM:  1 GiB
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from Flash... *** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Bus xhci_pci: Register 8001040 NbrPorts 8
+Starting the controller
+USB XHCI 1.00
+scanning bus xhci_pci for devices... 3 USB Device(s) found
+Net:   eth0: virtio-net#32
+Hit any key to stop autoboot:  2  0 
+=> printenv triman_test
+## Error: "triman_test" not defined
+=> QEMU: Terminated
+runqemu - INFO - Cleaning up
+runqemu - INFO - Host uptime: 2191.93
+
+
+# RESULT: ok (exit 0, 5s)

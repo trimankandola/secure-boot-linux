@@ -1,0 +1,18 @@
+[Unit]
+Description=Confirm to U-Boot that this boot worked
+# Run last, when everything else has started or failed. Without DefaultDependencies=no,
+# multi-user.target would wait for this service, and this service for multi-user.target.
+DefaultDependencies=no
+After=multi-user.target
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/boot-ok
+StandardOutput=journal+console
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target

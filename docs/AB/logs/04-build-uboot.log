@@ -1,0 +1,139 @@
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 3359 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1984 .bb files complete (1982 cached, 2 parsed). 3360 targets, 151 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/ab-rollback:8410cad6202a40fc715b09132e22c3e81bd48496"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...Sstate summary: Wanted 45 Local 30 Mirrors 0 Missed 15 Current 408 (66% match, 96% complete)
+Removing 12 stale sstate objects for arch qemuarm64_secureboot...done.
+NOTE: Executing Tasks
+NOTE: Running setscene task 441 of 453 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 446 of 453 (/home/trilinux/yocto/poky/meta/recipes-devtools/gcc/gcc-cross_13.5.bb:do_populate_sysroot_setscene)
+NOTE: recipe gcc-cross-aarch64-13.5.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running task 1021 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_recipe_qa)
+NOTE: recipe u-boot-1_2024.01-r0: task do_recipe_qa: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 1210 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_fetch)
+NOTE: recipe u-boot-1_2024.01-r0: task do_fetch: Started
+NOTE: recipe gcc-cross-aarch64-13.5.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 449 of 453 (/home/trilinux/yocto/poky/meta/recipes-devtools/gcc/gcc-cross_13.5.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 451 of 453 (/home/trilinux/yocto/poky/meta/recipes-devtools/binutils/binutils-cross_2.42.bb:do_populate_sysroot_setscene)
+NOTE: recipe gcc-cross-aarch64-13.5.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe binutils-cross-aarch64-2.42-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gcc-cross-aarch64-13.5.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe binutils-cross-aarch64-2.42-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 453 of 453 (/home/trilinux/yocto/poky/meta/recipes-devtools/binutils/binutils-cross_2.42.bb:do_recipe_qa_setscene)
+NOTE: recipe binutils-cross-aarch64-2.42-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe binutils-cross-aarch64-2.42-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe u-boot-1_2024.01-r0: task do_fetch: Succeeded
+NOTE: Running task 1312 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_unpack)
+NOTE: Running task 1313 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_prepare_recipe_sysroot)
+NOTE: recipe u-boot-1_2024.01-r0: task do_unpack: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe u-boot-1_2024.01-r0: task do_unpack: Succeeded
+NOTE: Running task 1314 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_patch)
+NOTE: Running task 1315 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_collect_spdx_deps)
+NOTE: recipe u-boot-1_2024.01-r0: task do_patch: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_collect_spdx_deps: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe u-boot-1_2024.01-r0: task do_patch: Succeeded
+NOTE: Running task 1316 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_deploy_source_date_epoch)
+NOTE: recipe u-boot-1_2024.01-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 1317 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_configure)
+NOTE: recipe u-boot-1_2024.01-r0: task do_configure: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_configure: Succeeded
+NOTE: Running task 1318 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_compile)
+NOTE: recipe u-boot-1_2024.01-r0: task do_compile: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_compile: Succeeded
+NOTE: Running task 1319 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_uboot_generate_rsa_keys)
+NOTE: Running task 1320 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_create_extlinux_config)
+NOTE: recipe u-boot-1_2024.01-r0: task do_uboot_generate_rsa_keys: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_create_extlinux_config: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_create_extlinux_config: Succeeded
+NOTE: recipe u-boot-1_2024.01-r0: task do_uboot_generate_rsa_keys: Succeeded
+NOTE: Running task 1321 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_uboot_assemble_fitimage)
+NOTE: recipe u-boot-1_2024.01-r0: task do_uboot_assemble_fitimage: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_uboot_assemble_fitimage: Succeeded
+NOTE: Running task 1322 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_install)
+NOTE: Running task 1323 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_deploy)
+NOTE: recipe u-boot-1_2024.01-r0: task do_deploy: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_install: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_deploy: Succeeded
+NOTE: recipe u-boot-1_2024.01-r0: task do_install: Succeeded
+NOTE: Running task 1324 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_package)
+NOTE: Running task 1325 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_populate_sysroot)
+NOTE: recipe u-boot-1_2024.01-r0: task do_populate_sysroot: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_package: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1326 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_prepare_recipe_sysroot)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running noexec task 1327 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_configure)
+NOTE: Running task 1328 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_compile)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_compile: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_package: Succeeded
+NOTE: Running task 1329 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_packagedata)
+NOTE: recipe u-boot-1_2024.01-r0: task do_packagedata: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_packagedata: Succeeded
+NOTE: Running task 1330 of 1341 (/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot_2024.01.bb:do_create_spdx)
+NOTE: recipe u-boot-1_2024.01-r0: task do_create_spdx: Started
+NOTE: recipe u-boot-1_2024.01-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1331 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_collect_spdx_deps)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_collect_spdx_deps: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_compile: Succeeded
+NOTE: Running task 1332 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_install)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_install: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_install: Succeeded
+NOTE: Running task 1333 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_package)
+NOTE: Running task 1334 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_deploy)
+NOTE: Running task 1335 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_populate_sysroot)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_deploy: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_populate_sysroot: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_deploy: Succeeded
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package: Succeeded
+NOTE: Running task 1336 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_packagedata)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_packagedata: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_packagedata: Succeeded
+NOTE: Running task 1337 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_create_spdx)
+NOTE: Running task 1338 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_package_write_rpm)
+NOTE: Running task 1339 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_package_qa)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_create_spdx: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package_write_rpm: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package_qa: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1340 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_create_runtime_spdx)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package_qa: Succeeded
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_create_runtime_spdx: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package_write_rpm: Succeeded
+NOTE: Running noexec task 1341 of 1341 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_build)
+NOTE: Tasks Summary: Attempted 1341 tasks of which 1309 didn't need to be rerun and all succeeded.
+
+Summary: There was 1 WARNING message.

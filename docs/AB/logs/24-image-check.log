@@ -1,0 +1,86 @@
+# checks on the built image, no QEMU
+Model:  (file)
+Disk /home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs-20261224022209.wic: 641MiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start    End     Size    File system  Name   Flags
+ 1      1.00MiB  257MiB  256MiB  ext4         rootA
+ 2      257MiB   513MiB  256MiB  ext4         rootB
+ 3      513MiB   641MiB  128MiB  ext4         data
+
+--- partition 1: /boot
+     14   40755 (2)      0      0    1024  9-Mar-2018 07:34 .
+      2   40755 (2)      0      0    1024  5-Apr-2011 19:00 ..
+     15  100644 (1)      0      0   24975514  9-Mar-2018 07:34 fitImage
+
+--- partition 1: fstab data line
+PARTLABEL=data  /data  ext4  defaults,nofail  0  2
+Block count:              262144
+Free blocks:              162584
+Block size:               1024
+--- partition 2: /boot
+     14   40755 (2)      0      0    1024  9-Mar-2018 07:34 .
+      2   40755 (2)      0      0    1024  5-Apr-2011 19:00 ..
+     15  100644 (1)      0      0   24975514  9-Mar-2018 07:34 fitImage
+
+--- partition 2: fstab data line
+PARTLABEL=data  /data  ext4  defaults,nofail  0  2
+Block count:              262144
+Free blocks:              162584
+Block size:               1024
+--- partition 3: /boot
+--- partition 3: fstab data line
+Block count:              131072
+Free blocks:              121253
+Block size:               1024
+--- same signed kernel in both slots, same as the update file
+3295bbe56aa071d82246022f2e57e5d8b014fc78e38518b9adb3deefe96a4b80  fit1
+3295bbe56aa071d82246022f2e57e5d8b014fc78e38518b9adb3deefe96a4b80  fit2
+3295bbe56aa071d82246022f2e57e5d8b014fc78e38518b9adb3deefe96a4b80  fitU
+--- signature checked with the lab 3 public key
+Signature check OK
+Verifying Hash Integrity for node 'conf-1'... sha256,rsa2048:dev+ 
+Verified OK, loading images
+## Loading kernel from FIT Image at 76ccab200000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... 
+sha256,rsa2048:dev+ 
+OK
+
+   Trying 'kernel-1' kernel subimage
+     Description:  Linux kernel
+     Created:      Tue Apr  5 23:00:00 2011
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Size:    24973824 Bytes = 24388.50 KiB = 23.82 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x40400000
+     Entry Point:  0x40400000
+     Hash algo:    sha256
+     Hash value:   01877da8280481fefdd27f1619f856b22f7cc3f2d3d7c5579a3ccdd0a63ac68e
+   Verifying Hash Integrity ... 
+sha256+ 
+OK
+
+   Decrypting Data ... 
+OK
+
+   Loading Kernel Image
+## Loading fdt from FIT Image at 76ccab200000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... 
+sha256,rsa2048:dev+ 
+OK
+
+Could not find subimage node type 'fdt'
+## Loading ramdisk from FIT Image at 76ccab200000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... 
+sha256,rsa2048:dev+ 
+OK
+
+Could not find subimage node type 'ramdisk'
+exit 0

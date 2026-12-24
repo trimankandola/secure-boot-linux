@@ -1,0 +1,33 @@
+cfi_flash: send buffered write commands to the chunk's own address
+
+For Intel chips, U-Boot sends the "write to buffer" command and the word
+count to the start of the sector, whichever chunk it is writing. QEMU takes
+the address of the word count as the block being written, so it aborts every
+chunk after the first and saveenv fails.
+
+Send both to the address of the chunk. Linux does the same (cmd_adr in
+drivers/mtd/chips/cfi_cmdset_0001.c).
+
+Upstream-Status: Pending
+---
+--- a/drivers/mtd/cfi_flash.c
++++ b/drivers/mtd/cfi_flash.c
+@@ -945,7 +945,8 @@
+ 			    FLASH_CMD_WRITE_TO_BUFFER;
+ 		flash_write_cmd(info, sector, 0, FLASH_CMD_CLEAR_STATUS);
+ 		flash_write_cmd(info, sector, 0, FLASH_CMD_READ_STATUS);
+-		flash_write_cmd(info, sector, 0, write_cmd);
++		offset = ((unsigned long)dst - info->start[sector]) >> shift;
++		flash_write_cmd(info, sector, offset, write_cmd);
+ 		retcode = flash_status_check(info, sector,
+ 					     info->buffer_write_tout,
+ 					     "write to buffer");
+@@ -954,7 +955,7 @@
+ 			 * the port
+ 			 */
+ 			cnt = len >> shift;
+-			flash_write_cmd(info, sector, 0, cnt - 1);
++			flash_write_cmd(info, sector, offset, cnt - 1);
+ 			while (cnt-- > 0) {
+ 				switch (info->portwidth) {
+ 				case FLASH_CFI_8BIT:

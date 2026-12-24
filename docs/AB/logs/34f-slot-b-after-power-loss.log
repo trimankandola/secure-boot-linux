@@ -1,0 +1,2 @@
+# slot B on the disk after power was lost during the write, read on the host
+4 KB blocks that differ between the old and new image: 22508; now new: 19004, still old: 3504, other: 0

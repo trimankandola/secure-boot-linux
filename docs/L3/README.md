@@ -6,6 +6,8 @@ U-Boot checks an RSA-2048 signature and a SHA-256 hash before it starts the kern
 
 This is a manual `bootm` demo. The default boot path does **not** use the signed FIT yet: it starts an unsigned kernel.
 
+> Update from the [A/B lab](../AB/README.md): the default boot now loads only a signed FIT. That lab also found that U-Boot accepted unsigned kernels in the old `uImage` format, and closed it. The good and tampered boots below were run again with the new U-Boot ([good](../AB/logs/38a-l3-good-fit.log), [tampered](../AB/logs/38b-l3-tampered-fit.log)).
+
 ## How it works
 
 ```mermaid

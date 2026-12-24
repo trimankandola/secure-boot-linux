@@ -1,0 +1,12 @@
+# QEMU trace of U-Boot saveenv: buffered write events only (-trace pflash_write_block*)
+pflash_write_block_erase virt.flash1: block erase offset:0x0 bytes:0x40000
+pflash_write_block_start virt.flash1: block write start: bytes:0x3ff
+pflash_write_block_flush virt.flash1: block write flush
+pflash_write_block_start virt.flash1: block write start: bytes:0x3ff
+pflash_write_block_abort virt.flash1: block write abort
+# U-Boot console
+Saving Environment to Flash... Un-Protected 1 sectors
+Writing to Flash... Flash buffer write timeout at address 4000000 data 61ba003d
+Timeout writing to Flash
+Protected 1 sectors
+Failed (1)
