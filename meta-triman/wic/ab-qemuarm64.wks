@@ -1,0 +1,8 @@
+# A/B layout. Each slot is a complete system: root filesystem plus its own signed kernel (/boot/fitImage).
+# There is no boot partition: the default one holds an unsigned kernel that U-Boot would boot.
+# Slots have a fixed, equal size so that an update built for one always fits the other.
+bootloader --ptable gpt
+
+part --ondisk=vda --align 1024 --fixed-size=256M --source rootfs --fstype=ext4 --label rootA --part-name rootA
+part --ondisk=vda --align 1024 --fixed-size=256M --source rootfs --fstype=ext4 --label rootB --part-name rootB
+part --ondisk=vda --align 1024 --fixed-size=128M                 --fstype=ext4 --label data  --part-name data
