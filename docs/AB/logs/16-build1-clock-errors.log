@@ -1,0 +1,35 @@
+# First full build: the two failed tasks
+ERROR: libidn2-2.3.7-r0 do_install: oe_runmake failed
+ERROR: libidn2-2.3.7-r0 do_install: ExecutionError('/home/trilinux/yocto/build/tmp/work/cortexa57-poky-linux/libidn2/2.3.7/temp/run.do_install.800705', 1, None, None)
+NOTE: recipe libidn2-2.3.7-r0: task do_install: Failed
+ERROR: python3-pygobject-3.46.0-r0 do_configure: meson failed
+ERROR: python3-pygobject-3.46.0-r0 do_configure: ExecutionError('/home/trilinux/yocto/build/tmp/work/cortexa57-poky-linux/python3-pygobject/3.46.0/temp/run.do_configure.1
+NOTE: recipe python3-pygobject-3.46.0-r0: task do_configure: Failed
+
+# python3-pygobject do_configure
+ERROR: Clock skew detected. File /home/trilinux/yocto/build/tmp/work/cortexa57-poky-linux/python3-pygobject/3.46.0/build/meson-private/coredata.dat has a time stamp 0.7170s in the future.
+
+# libidn2 do_install, log last written 2026-12-23 18:36:11: libtool removes the archive, then needs it
+libtool: link: rm -fr  .libs/libunistring.a .libs/libunistring.la
+libtool: link: (cd .libs/libunistring.lax/libunistring.a && aarch64-poky-linux-gcc-ar x "/home/trilinux/yocto/build/tmp/work/cortexa57-poky-linux/libidn2/2.3.7/build/unistring/.libs/libunistring.a")
+ar: /home/trilinux/yocto/build/tmp/work/cortexa57-poky-linux/libidn2/2.3.7/build/unistring/.libs/libunistring.a: No such file or directory
+make[3]: *** [Makefile:2130: libunistring.la] Error 9
+
+# journal: clock steps at those moments
+Dec 23 18:36:11 TOOFAN systemd-resolved[166]: Clock change detected. Flushing caches.
+Dec 23 19:04:55 TOOFAN systemd-resolved[166]: Clock change detected. Flushing caches.
+
+# kernel clock setting (normal tick is 10000)
+-f  freq.adjust:  -1891391 (65536 = 1ppm)
+-t  tick:         10618 us
+
+# measured over 65 s at 19:18: clock stepped by -1.796 s and -1.788 s, 32 s apart
+
+# tick is being changed by something: 10530 at 19:19, then
+19:20:24 tick:         10519
+19:20:33 tick:         10534
+19:20:42 tick:         10542
+19:20:49 tick:         10517
+
+# after 'systemctl stop systemd-timesyncd' (19:29:08), measured for 80 s from 19:29:53
+tick: 10459, 9167, then 10000 in all seven later samples; clock steps: 0; went backwards: 0 times

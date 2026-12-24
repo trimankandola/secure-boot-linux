@@ -1,0 +1,7 @@
+# both settings copies in the flash files, read on the host after the runs
+30a: update confirmed by Linux
+  copy 1: flag 1, checksum ok, boot_slot=B, upgrade_available=0, bootcount=0, triman_test=None
+  copy 2: flag 0, checksum BAD, boot_slot=B, upgrade_available=1, bootcount=1, triman_test=None
+30c: blank flash, then written by Linux
+  copy 1: flag 1, checksum ok, boot_slot=A, upgrade_available=0, bootcount=0, triman_test=two
+  copy 2: flag 0, checksum BAD, boot_slot=B, upgrade_available=0, bootcount=0, triman_test=two

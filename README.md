@@ -6,7 +6,7 @@ A production-style secure boot chain for an ARM64 embedded Linux platform, built
 
 ## Boot chain
 
-This is the target design. Today U-Boot verifies a signed FIT only when `bootm` is run by hand; the default boot path is still unsigned, and TF-A does not verify the later stages yet.
+This is the target design. Today U-Boot picks the A/B slot and boots only that slot's signed kernel, and a failed update rolls back by itself. The root filesystem is not verified yet, the FIT holds only the kernel, and TF-A does not verify the later stages.
 
 ```mermaid
 flowchart LR
@@ -32,12 +32,12 @@ flowchart LR
 - [X] L1: OP-TEE QEMU v8 reference build boots end to end; each stage labeled in the boot log
 - [x] L2: Yocto (poky + meta-arm, `qemuarm64-secureboot`) with a custom layer, a C++ app recipe with gtest (run through ptest), and a kernel config bbappend (see [docs/L2](docs/L2/NOTES.md))
 - [x] L3: signed FIT verified by U-Boot's `bootm` on QEMU, with tampered images rejected (see [docs/L3](docs/L3/README.md))
-- [ ] L3 follow-up: default boot path loads only the signed FIT, with the device tree inside it
+- [ ] L3 follow-up: put the device tree inside the signed FIT (the default boot path already loads only the signed FIT, see [docs/AB](docs/AB/README.md))
 - [ ] L3b: dm-verity read-only rootfs
 - [ ] L4: fscrypt `/data` partition; OP-TEE hello-world Trusted Application; cve-check report and SBOM
 - [ ] L5: C++17 lock-free SPSC ring buffer over POSIX shared memory, built with Bazel, tested with gtest, latency benchmark
 - [ ] L6: Linux platform driver with a device-tree binding, IRQ handler and char-device/ioctl interface, as a Yocto kernel-module recipe
-- [ ] A/B update with bootcount / bootlimit / altbootcmd rollback demo
+- [x] A/B update with bootcount / bootlimit / altbootcmd rollback: a failing service, a kernel panic and a refused kernel each go back to the old slot (see [docs/AB](docs/AB/README.md))
 
 ## Tech
 

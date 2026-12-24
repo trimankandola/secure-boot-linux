@@ -1,0 +1,29 @@
+# Parse-only check (bitbake -e) of the Day 1 config
+INIT_MANAGER="systemd"
+VIRTUAL-RUNTIME_init_manager="systemd"
+DISTRO_FEATURES="acl alsa bluetooth debuginfod ext2 ipv4 ipv6 pcmcia usbgadget usbhost wifi xattr nfs zeroconf pci 3g nfc x11 vfat seccomp opengl ptest multiarch wayland vulkan systemd usrmerge pulseaudio gobject-introspection-data ldconfig"
+ROOT_HOME="/root"
+IMAGE_INSTALL="packagegroup-core-boot  pmu-hello pmu-hello-ptest libubootenv-bin"
+# u-boot: files from meta-triman
+file://flash.cfg
+file://ab-env.cfg
+file://0001-cfi_flash-send-buffered-write-commands-to-the-chunk.patch
+# linux-yocto: config fragments
+file://pmu.cfg
+file://tee.cfg
+file://efi.cfg
+file://mtd-flash.cfg
+# U-Boot settings after olddefconfig (scratch copy)
+CONFIG_ENV_SECT_SIZE=0x40000
+CONFIG_BOOTCOUNT_BOOTLIMIT=3
+CONFIG_ENV_ADDR=0x4000000
+CONFIG_SYS_REDUNDAND_ENVIRONMENT=y
+CONFIG_ENV_ADDR_REDUND=0x4040000
+CONFIG_BOOTCOUNT_LIMIT=y
+CONFIG_BOOTCOUNT_ENV=y
+# Kernel settings after olddefconfig (scratch copy)
+CONFIG_MTD=y
+CONFIG_MTD_CFI=y
+CONFIG_MTD_CFI_INTELEXT=y
+CONFIG_MTD_PHYSMAP=y
+CONFIG_MTD_PHYSMAP_OF=y

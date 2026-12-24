@@ -1,0 +1,80 @@
+# bitbake signed-fit, FIT_SIGN_KEYDIR not set
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 3359 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1985 .bb files complete (1982 cached, 3 parsed). 3361 targets, 144 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/ab-rollback:8410cad6202a40fc715b09132e22c3e81bd48496"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 15 Local 4 Mirrors 0 Missed 11 Current 369 (26% match, 97% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Running task 978 of 1151 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_recipe_qa)
+NOTE: Running task 1129 of 1151 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot-tools_2024.01.bb:do_collect_spdx_deps)
+NOTE: recipe signed-fit-1.0-r0: task do_recipe_qa: Started
+NOTE: recipe u-boot-tools-native-1_2024.01-r0: task do_collect_spdx_deps: Started
+NOTE: recipe signed-fit-1.0-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 1133 of 1151 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_fetch)
+NOTE: recipe u-boot-tools-native-1_2024.01-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 1134 of 1151 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-bsp/u-boot/u-boot-tools_2024.01.bb:do_create_spdx)
+NOTE: recipe signed-fit-1.0-r0: task do_fetch: Started
+NOTE: recipe signed-fit-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 1135 of 1151 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_unpack)
+NOTE: Running task 1136 of 1151 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe u-boot-tools-native-1_2024.01-r0: task do_create_spdx: Started
+NOTE: recipe signed-fit-1.0-r0: task do_unpack: Started
+NOTE: recipe signed-fit-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe signed-fit-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 1137 of 1151 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_patch)
+NOTE: recipe signed-fit-1.0-r0: task do_patch: Started
+NOTE: recipe u-boot-tools-native-1_2024.01-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1138 of 1151 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_collect_spdx_deps)
+NOTE: recipe signed-fit-1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe signed-fit-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe signed-fit-1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe signed-fit-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 1139 of 1151 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_deploy_source_date_epoch)
+NOTE: Running task 1140 of 1151 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_populate_lic)
+NOTE: recipe signed-fit-1.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe signed-fit-1.0-r0: task do_populate_lic: Started
+NOTE: recipe signed-fit-1.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe signed-fit-1.0-r0: task do_populate_lic: Succeeded
+NOTE: Running noexec task 1141 of 1151 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_configure)
+NOTE: Running task 1142 of 1151 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_compile)
+NOTE: recipe signed-fit-1.0-r0: task do_compile: Started
+ERROR: signed-fit-1.0-r0 do_compile: No signing key: set FIT_SIGN_KEYDIR in local.conf to the folder with dev.key and dev.crt
+ERROR: signed-fit-1.0-r0 do_compile: ExecutionError('/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/signed-fit/1.0/temp/run.do_compile.1676436', 1, None, None)
+ERROR: Logfile of failure stored in: /home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/signed-fit/1.0/temp/log.do_compile.1676436
+NOTE: recipe signed-fit-1.0-r0: task do_compile: Failed
+ERROR: Task (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_compile) failed with exit code '1'
+NOTE: Tasks Summary: Attempted 1142 tasks of which 1130 didn't need to be rerun and 1 failed.
+
+Summary: 1 task failed:
+  /home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_compile
+    log: /home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/signed-fit/1.0/temp/log.do_compile.1676436
+Summary: There were 2 WARNING messages.
+Summary: There were 2 ERROR messages, returning a non-zero exit code.
+
+real	0m36.229s
+user	0m1.358s
+sys	0m0.498s

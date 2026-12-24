@@ -1,0 +1,11 @@
+start 2026-12-23 17:43:14
+Sstate summary: Wanted 1448 Local 4 Mirrors 0 Missed 1444 Current 1088 (0% match, 43% complete)
+NOTE: recipe libidn2-2.3.7-r0: task do_install: Failed
+ERROR: Task (/home/trilinux/yocto/poky/meta/recipes-extended/libidn/libidn2_2.3.7.bb:do_install) failed with exit code '1'
+NOTE: recipe python3-pygobject-3.46.0-r0: task do_configure: Failed
+ERROR: Task (/home/trilinux/yocto/poky/meta/recipes-devtools/python/python3-pygobject_3.46.0.bb:do_configure) failed with exit code '1'
+NOTE: Tasks Summary: Attempted 5289 tasks of which 2596 didn't need to be rerun and 2 failed.
+Summary: 2 tasks failed:
+Summary: There were 2 WARNING messages.
+Summary: There were 4 ERROR messages, returning a non-zero exit code.
+end 2026-12-23 19:34:02

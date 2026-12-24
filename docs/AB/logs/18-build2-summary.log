@@ -1,0 +1,7 @@
+start 2026-12-23 19:34:42
+NOTE: recipe libidn2-2.3.7-r0: task do_clean: Succeeded
+NOTE: recipe python3-pygobject-3.46.0-r0: task do_clean: Succeeded
+NOTE: Tasks Summary: Attempted 2 tasks of which 0 didn't need to be rerun and all succeeded.
+Sstate summary: Wanted 88 Local 21 Mirrors 0 Missed 67 Current 2448 (23% match, 97% complete)
+NOTE: Tasks Summary: Attempted 5407 tasks of which 5274 didn't need to be rerun and all succeeded.
+end 2026-12-23 19:43:51

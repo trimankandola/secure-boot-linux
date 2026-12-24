@@ -1,0 +1,108 @@
+# 2026-12-23 17:12:16 qemu-run.py --boot-timeout 30 --log docs/AB/logs/03-flinfo-before.log --uboot-cmd flinfo --until uboot
+runqemu - INFO - Continuing with the following parameters:
+KERNEL: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/Image]
+BIOS: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/flash.bin]
+MACHINE: [qemuarm64-secureboot]
+FSTYPE: [wic.qcow2]
+ROOTFS: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs-20261223175945.wic.qcow2]
+CONFFILE: [/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs.qemuboot.conf]
+
+runqemu - INFO - Network configuration: ip=dhcp
+runqemu - INFO - Port forward: hostfwd=tcp:127.0.0.1:2222-:22 hostfwd=tcp:127.0.0.1:2323-:23
+runqemu - INFO - Running /home/trilinux/yocto/build/tmp/work/x86_64-linux/qemu-helper-native/1.0/recipe-sysroot-native/usr/bin/qemu-system-aarch64 -device virtio-net-pci,netdev=net0,mac=52:54:00:12:35:02 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:2323-:23,tftp=/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 -drive file=/home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs-20261223175945.wic.qcow2,if=virtio,format=qcow2 -device qemu-xhci -device usb-tablet -device usb-kbd -no-acpi  -machine virt,secure=on -cpu cortex-a57 -smp 4 -m 1024 -snapshot -serial mon:stdio -serial null -nographic -device virtio-gpu-pci -bios /home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/flash.bin -kernel /home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/Image -append 'root=/dev/vda2 rw  mem=1024M ip=dhcp console=ttyAMA0 console=hvc0 swiotlb=0 '
+
+runqemu - INFO - Host uptime: 2068.24
+
+NOTICE:  Booting Trusted Firmware
+NOTICE:  BL1: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL1: Built : 16:23:33, Apr 26 2024
+NOTICE:  BL1: Booting BL2
+NOTICE:  BL2: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL2: Built : 16:23:33, Apr 26 2024
+NOTICE:  BL1: Booting BL31
+NOTICE:  BL31: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL31: Built : 16:23:33, Apr 26 2024
+
+
+U-Boot 2024.01 (Jan 08 2024 - 15:37:48 +0000)
+
+DRAM:  1 GiB
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 32 MiB
+Loading Environment from Flash... *** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Bus xhci_pci: Register 8001040 NbrPorts 8
+Starting the controller
+USB XHCI 1.00
+scanning bus xhci_pci for devices... 3 USB Device(s) found
+Net:   eth0: virtio-net#32
+Hit any key to stop autoboot:  2  0 
+=> flinfo
+
+Bank # 1: CFI conformant flash (16 x 16)  Size: 32 MB in 256 Sectors
+  Intel Extended command set, Manufacturer ID: 0x89, Device ID: 0x0018
+  Erase timeout: 16384 ms, write timeout: 3 ms
+  Buffer write timeout: 3 ms, buffer size: 2048 bytes
+
+  Sector Start Addresses:
+  04000000   RO   04020000   RO   04040000        04060000        04080000      
+  040A0000        040C0000        040E0000        04100000        04120000      
+  04140000        04160000        04180000        041A0000        041C0000      
+  041E0000        04200000        04220000        04240000        04260000      
+  04280000        042A0000        042C0000        042E0000        04300000      
+  04320000        04340000        04360000        04380000        043A0000      
+  043C0000        043E0000        04400000        04420000        04440000      
+  04460000        04480000        044A0000        044C0000        044E0000      
+  04500000        04520000        04540000        04560000        04580000      
+  045A0000        045C0000        045E0000        04600000        04620000      
+  04640000        04660000        04680000        046A0000        046C0000      
+  046E0000        04700000        04720000        04740000        04760000      
+  04780000        047A0000        047C0000        047E0000        04800000      
+  04820000        04840000        04860000        04880000        048A0000      
+  048C0000        048E0000        04900000        04920000        04940000      
+  04960000        04980000        049A0000        049C0000        049E0000      
+  04A00000        04A20000        04A40000        04A60000        04A80000      
+  04AA0000        04AC0000        04AE0000        04B00000        04B20000      
+  04B40000        04B60000        04B80000        04BA0000        04BC0000      
+  04BE0000        04C00000        04C20000        04C40000        04C60000      
+  04C80000        04CA0000        04CC0000        04CE0000        04D00000      
+  04D20000        04D40000        04D60000        04D80000        04DA0000      
+  04DC0000        04DE0000        04E00000        04E20000        04E40000      
+  04E60000        04E80000        04EA0000        04EC0000        04EE0000      
+  04F00000        04F20000        04F40000        04F60000        04F80000      
+  04FA0000        04FC0000        04FE0000        05000000        05020000      
+  05040000        05060000        05080000        050A0000        050C0000      
+  050E0000        05100000        05120000        05140000        05160000      
+  05180000        051A0000        051C0000        051E0000        05200000      
+  05220000        05240000        05260000        05280000        052A0000      
+  052C0000        052E0000        05300000        05320000        05340000      
+  05360000        05380000        053A0000        053C0000        053E0000      
+  05400000        05420000        05440000        05460000        05480000      
+  054A0000        054C0000        054E0000        05500000        05520000      
+  05540000        05560000        05580000        055A0000        055C0000      
+  055E0000        05600000        05620000        05640000        05660000      
+  05680000        056A0000        056C0000        056E0000        05700000      
+  05720000        05740000        05760000        05780000        057A0000      
+  057C0000        057E0000        05800000        05820000        05840000      
+  05860000        05880000        058A0000        058C0000        058E0000      
+  05900000        05920000        05940000        05960000        05980000      
+  059A0000        059C0000        059E0000        05A00000        05A20000      
+  05A40000        05A60000        05A80000        05AA0000        05AC0000      
+  05AE0000        05B00000        05B20000        05B40000        05B60000      
+  05B80000        05BA0000        05BC0000        05BE0000        05C00000      
+  05C20000        05C40000        05C60000        05C80000        05CA0000      
+  05CC0000        05CE0000        05D00000        05D20000        05D40000      
+  05D60000        05D80000        05DA0000        05DC0000        05DE0000      
+  05E00000        05E20000        05E40000        05E60000        05E80000      
+  05EA0000        05EC0000        05EE0000        05F00000        05F20000      
+  05F40000        05F60000        05F80000        05FA0000        05FC0000      
+  05FE0000      
+=> QEMU: Terminated
+runqemu - INFO - Cleaning up
+runqemu - INFO - Host uptime: 2069.81
+
+
+# RESULT: ok (exit 0, 4s)

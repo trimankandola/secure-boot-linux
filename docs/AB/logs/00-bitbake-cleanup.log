@@ -1,0 +1,16 @@
+# 1. Dry run with INIT_MANAGER=systemd: BitBake's cleanup messages
+Removing 2 recipes from the cortexa57 sysroot...done.
+Removing 2 recipes from the qemuarm64_secureboot sysroot...done.
+Removing 186 stale sstate objects for arch qemuarm64_secureboot...done.
+Removing 40 stale sstate objects for arch allarch...done.
+Removing 13 stale sstate objects for arch x86_64...done.
+Removing 706 stale sstate objects for arch cortexa57...done.
+
+# 2. Restore with the unchanged config: bitbake core-image-minimal
+Sstate summary: Wanted 972 Local 969 Mirrors 0 Missed 3 Current 1147 (99% match, 99% complete)
+NOTE: Tasks Summary: Attempted 4583 tasks of which 4574 didn't need to be rerun and all succeeded.
+
+# 3. Step 3, parse only (bitbake -e): files under tmp/stamps before and after, deployed images unchanged
+9926
+9912
+deploy listing: identical
