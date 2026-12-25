@@ -1,0 +1,63 @@
+# bitbake dm-verity-image-initramfs
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 3361 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1986 .bb files complete (1984 cached, 2 parsed). 3362 targets, 144 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/l3b-verity:f25d082a31b308690a00a16eae26050774e4fdb2"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 7 Local 5 Mirrors 0 Missed 2 Current 2643 (71% match, 99% complete)
+Removing 2 stale sstate objects for arch qemuarm64_secureboot...done.
+NOTE: Executing Tasks
+NOTE: Running task 5588 of 5642 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_rootfs)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_rootfs: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_rootfs: Succeeded
+NOTE: Running task 5635 of 5642 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_flush_pseudodb)
+NOTE: Running task 5636 of 5642 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_write_qemuboot_conf)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_flush_pseudodb: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_flush_pseudodb: Succeeded
+NOTE: Running task 5637 of 5642 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_qa)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_write_qemuboot_conf: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_write_qemuboot_conf: Succeeded
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_qa: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_qa: Succeeded
+NOTE: Running task 5638 of 5642 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image: Succeeded
+NOTE: Running task 5639 of 5642 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_cpio)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_cpio: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_cpio: Succeeded
+NOTE: Running task 5640 of 5642 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_complete)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_complete: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_complete: Succeeded
+NOTE: Running task 5641 of 5642 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_populate_lic_deploy)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_populate_lic_deploy: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_populate_lic_deploy: Succeeded
+NOTE: Running noexec task 5642 of 5642 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_build)
+NOTE: Tasks Summary: Attempted 5642 tasks of which 5633 didn't need to be rerun and all succeeded.
+
+Summary: There were 2 WARNING messages.
+
+real	1m19.453s
+user	0m1.970s
+sys	0m0.649s

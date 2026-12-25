@@ -1,0 +1,4 @@
+good: login after 56 s
+bad-tree: 'Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000200', then restarted by itself after 22 s
+no-disk: 'Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100', then restarted by itself after 27 s
+no-disk-old: no login and no restart in 60 s

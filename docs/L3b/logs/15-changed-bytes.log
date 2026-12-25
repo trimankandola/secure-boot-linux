@@ -1,0 +1,6 @@
+rootA /usr/bin/pmu-hello: block 9538, byte 145033316 of the disk: 0x02 -> 0x03
+rootA /usr/lib/systemd/systemd: block 39959, byte 176184420 of the disk: 0xfd -> 0xfc
+rootB /usr/lib/systemd/systemd: block 39959, byte 444619876 of the disk: 0xfd -> 0xfc
+unused: 1 byte differs
+systemd: 1 byte differs
+systemd-b: 1 byte differs

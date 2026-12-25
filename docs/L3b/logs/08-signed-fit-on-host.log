@@ -1,0 +1,116 @@
+# what the FIT holds
+FIT description: Signed kernel and initramfs for one A/B slot
+Created:         Tue Apr  5 23:00:00 2011
+ Image 0 (kernel-1)
+  Description:  Linux kernel
+  Created:      Tue Apr  5 23:00:00 2011
+  Type:         Kernel Image
+  Compression:  uncompressed
+  Data Size:    24975872 Bytes = 24390.50 KiB = 23.82 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x40400000
+  Entry Point:  0x40400000
+  Hash algo:    sha256
+  Hash value:   c31fe3b35bdfee47db1d374c8e37fe7a5470939495450216066626d1ebea5de1
+ Image 1 (ramdisk-1)
+  Description:  Initramfs with the root hash of this slot's root filesystem
+  Created:      Tue Apr  5 23:00:00 2011
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    10082242 Bytes = 9845.94 KiB = 9.62 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: unavailable
+  Entry Point:  unavailable
+  Hash algo:    sha256
+  Hash value:   91b1dfbec6701937bdaec878ab78d6451e0a7e8d380b85cd8c27e71ed23a370b
+ Default Configuration: 'conf-1'
+ Configuration 0 (conf-1)
+  Description:  Signed kernel and initramfs
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  Sign algo:    sha256,rsa2048:dev
+  Sign value:   19f69aaaa143a11472f4a50d23d5e9e4ff438f3b8d2366e6beaf30798998a5d29517374aec6cc2e022a5e14b1e58daf3cc22db94f1532612ccb19c90e0cc5a4c09d4a1a0aabc54ef96b3ab32ad369d9059b0a26cebb1ac207de377ce939f1c23bf8b25cacef5cab5e4bd79ce73e4ac552d8d59aafbe81f9015383b81f3eb9a927d60c1fe58031dac5d223e2ee362dcccae47be58758072c32b1e6f49230dc267d8b26d7658d2c081dadc0746ffa5d2bdfa7e6543069c3bbf00ee2e77d20287c5add1ee8a7f7217045af08898325d663cf4a75878c0af7353c1c99f20d204e8dd8e0109bde0f956e1b37291ba5d8140ab6ec7971da27cdf959ecbf79522b37ec6
+  Timestamp:    Tue Apr  5 23:00:00 2011
+
+# host check against the public key
+dumpimage fit_check_sign mkeficapsule mkenvimage mkimage uboot-dumpimage uboot-fit_check_sign uboot-mkeficapsule uboot-mkenvimage uboot-mkimage 
+Signature check OK
+Verifying Hash Integrity for node 'conf-1'... sha256,rsa2048:dev+ 
+Verified OK, loading images
+## Loading kernel from FIT Image at 7f9b14e00000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... 
+sha256,rsa2048:dev+ 
+OK
+
+   Trying 'kernel-1' kernel subimage
+     Description:  Linux kernel
+     Created:      Tue Apr  5 23:00:00 2011
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Size:    24975872 Bytes = 24390.50 KiB = 23.82 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x40400000
+     Entry Point:  0x40400000
+     Hash algo:    sha256
+     Hash value:   c31fe3b35bdfee47db1d374c8e37fe7a5470939495450216066626d1ebea5de1
+   Verifying Hash Integrity ... 
+sha256+ 
+OK
+
+   Decrypting Data ... 
+OK
+
+   Loading Kernel Image
+## Loading fdt from FIT Image at 7f9b14e00000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... 
+sha256,rsa2048:dev+ 
+OK
+
+Could not find subimage node type 'fdt'
+## Loading ramdisk from FIT Image at 7f9b14e00000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... 
+sha256,rsa2048:dev+ 
+OK
+
+   Trying 'ramdisk-1' ramdisk subimage
+     Description:  Initramfs with the root hash of this slot's root filesystem
+     Created:      Tue Apr  5 23:00:00 2011
+     Type:         RAMDisk Image
+     Compression:  uncompressed
+     Data Size:    10082242 Bytes = 9845.94 KiB = 9.62 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: unavailable
+     Entry Point:  unavailable
+     Hash algo:    sha256
+     Hash value:   91b1dfbec6701937bdaec878ab78d6451e0a7e8d380b85cd8c27e71ed23a370b
+   Verifying Hash Integrity ... 
+sha256+ 
+OK
+
+   Decrypting Data ... 
+OK
+
+   Loading RAMDisk Image
+exit 0
+
+# partitions
+partition 1: start=        2048, size=      131072, name="bootA"
+partition 2: start=      133120, size=      131072, name="bootB"
+partition 3: start=      264192, size=      524288, name="rootA"
+partition 4: start=      788480, size=      524288, name="rootB"
+partition 5: start=     1312768, size=      262144, name="data"
+bootA: holds the signed FIT: True
+bootB: holds the signed FIT: True
+rootA: holds the root filesystem + hash tree: True
+rootB: holds the root filesystem + hash tree: True
+
+# root hash: in the FIT's initramfs, then from the image build
+ROOT_HASH=1d8a2023805fcd9abf258ee96a3bde430e56b2f2b4888a85162a9de9b4c70ca7
+ROOT_HASH=1d8a2023805fcd9abf258ee96a3bde430e56b2f2b4888a85162a9de9b4c70ca7
