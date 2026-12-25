@@ -1,0 +1,49 @@
+# veritysetup 2.4.3; image: 134428672 bytes
+## 1. make the hash tree
+VERITY header information for tree.img
+UUID:            	ace71dcc-3638-469a-afe0-529af15dc13b
+Hash type:       	1
+Data blocks:     	131278
+Data block size: 	1024
+Hash block size: 	4096
+Hash algorithm:  	sha256
+Salt:            	abababababababababababababababababababababababababababababababab
+Root hash:      	5c72f430ff3c917661d46e6d417a93ba453d1083fcd767ad0540619515cb7fbf
+hash tree: 4247552 bytes
+
+## 2. the same root hash, calculated by hand
+data blocks: 131278
+  level 0, hash 65536: f5a3a866556a74b3...
+level 1: 1026 hash blocks
+  level 1, hash 512: 5cdf03f1439bfcf5...
+level 2: 9 hash blocks
+  level 2, hash 4: a52cf763ab93bc5f...
+level 3: 1 hash block
+  level 3, hash 0: 5c72f430ff3c9176...
+root hash: 5c72f430ff3c917661d46e6d417a93ba453d1083fcd767ad0540619515cb7fbf
+
+## 3. check the untouched image
+exit 0
+
+## 4. change one byte in the middle (block 65536), keep the tree
+bytes that differ: 1
+Verification failed at position 67108864.
+Verification of data area failed.
+exit 2
+
+## 5. cheat: build a new tree for the changed image, but keep the old root hash
+Root hash:      	8762d9d2df09657baae192c88b83331d2f01f5612c19df6f2c2b012a21e5c88e
+Verification of root hash failed.
+exit 1
+hash blocks that differ between the trees: [1, 6, 523] of 1036
+
+## 6. the changed image, by hand
+data blocks: 131278
+  level 0, hash 65536: b45f8f9a09574f5f...
+level 1: 1026 hash blocks
+  level 1, hash 512: e2a176f97909083c...
+level 2: 9 hash blocks
+  level 2, hash 4: fbfb2ca95d7dc5a2...
+level 3: 1 hash block
+  level 3, hash 0: 8762d9d2df09657b...
+root hash: 8762d9d2df09657baae192c88b83331d2f01f5612c19df6f2c2b012a21e5c88e

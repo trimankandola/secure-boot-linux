@@ -1,0 +1,11 @@
+# slot A compared before and after one boot, 4 KB blocks, read on the host
+writable root: 267 of 65536 blocks changed
+read-only root: 0 of 65536 blocks changed
+
+# check of the method: partition layout, and does the test disk keep writes?
+partition 1: start=        2048, size=      524288, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="rootA"
+partition 2: start=      526336, size=      524288, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="rootB"
+partition 3: start=     1050624, size=      262144, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="data"
+read-only run, partition 1: 0 blocks changed
+read-only run, partition 2: 0 blocks changed
+read-only run, partition 3: 10 blocks changed

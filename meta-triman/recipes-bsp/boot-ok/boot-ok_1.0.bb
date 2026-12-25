@@ -23,4 +23,5 @@ do_install() {
 
 # u-boot-env holds U-Boot's defaults. With blank flash, fw_setenv starts from them;
 # without them it would save settings that have no boot command.
-RDEPENDS:${PN} = "libubootenv-bin u-boot-env"
+# libdevmapper brings dmsetup.
+RDEPENDS:${PN} = "libubootenv-bin u-boot-env libdevmapper"

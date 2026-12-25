@@ -1,0 +1,768 @@
+# bitbake core-image-minimal dm-verity-image-initramfs
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1986 .bb files complete (0 cached, 1986 parsed). 3362 targets, 144 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/l3b-verity:f25d082a31b308690a00a16eae26050774e4fdb2"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 120 Local 5 Mirrors 0 Missed 115 Current 2547 (4% match, 95% complete)
+Removing 14 stale sstate objects for arch qemuarm64_secureboot...done.
+NOTE: Executing Tasks
+NOTE: Running task 1750 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_recipe_qa)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_recipe_qa: Started
+NOTE: Running task 2058 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_metadata)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 2173 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_fetch)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_fetch: Started
+NOTE: Running task 2338 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_recipe_qa)
+NOTE: Running task 2339 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_recipe_qa)
+NOTE: Running task 2439 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_recipe_qa)
+NOTE: recipe json-c-0.17-r0: task do_recipe_qa: Started
+NOTE: recipe libssh-0.10.6-r0: task do_recipe_qa: Started
+NOTE: recipe popt-1.19-r0: task do_recipe_qa: Started
+NOTE: recipe json-c-0.17-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 2620 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_fetch)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_metadata: Started
+NOTE: recipe libssh-0.10.6-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 2660 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_fetch)
+NOTE: recipe popt-1.19-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 2691 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_fetch)
+NOTE: recipe json-c-0.17-r0: task do_fetch: Started
+NOTE: recipe libssh-0.10.6-r0: task do_fetch: Started
+NOTE: recipe json-c-0.17-r0: task do_fetch: Succeeded
+NOTE: Running task 2783 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_unpack)
+NOTE: Running task 2784 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_prepare_recipe_sysroot)
+NOTE: recipe popt-1.19-r0: task do_fetch: Started
+NOTE: recipe popt-1.19-r0: task do_fetch: Succeeded
+NOTE: Running task 2840 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_unpack)
+NOTE: Running task 2841 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_prepare_recipe_sysroot)
+NOTE: recipe json-c-0.17-r0: task do_unpack: Started
+NOTE: recipe json-c-0.17-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libssh-0.10.6-r0: task do_fetch: Succeeded
+NOTE: Running task 2896 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_unpack)
+NOTE: recipe json-c-0.17-r0: task do_unpack: Succeeded
+NOTE: Running task 2904 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_recipe_qa)
+NOTE: Running task 2905 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_patch)
+NOTE: recipe popt-1.19-r0: task do_unpack: Started
+NOTE: recipe popt-1.19-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe popt-1.19-r0: task do_unpack: Succeeded
+NOTE: Running task 2906 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_patch)
+NOTE: recipe libssh-0.10.6-r0: task do_unpack: Started
+NOTE: recipe libaio-0.3.113-r0: task do_recipe_qa: Started
+NOTE: recipe json-c-0.17-r0: task do_patch: Started
+NOTE: recipe popt-1.19-r0: task do_patch: Started
+NOTE: recipe libaio-0.3.113-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 2909 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_fetch)
+NOTE: recipe libaio-0.3.113-r0: task do_fetch: Started
+NOTE: recipe popt-1.19-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe popt-1.19-r0: task do_patch: Succeeded
+NOTE: Running task 2926 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_deploy_source_date_epoch)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_fetch: Succeeded
+NOTE: Running task 2948 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_unpack)
+NOTE: Running task 2949 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libaio-0.3.113-r0: task do_fetch: Succeeded
+NOTE: recipe popt-1.19-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_unpack: Started
+NOTE: recipe json-c-0.17-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe cmocka-1.1.7+git-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe json-c-0.17-r0: task do_patch: Succeeded
+NOTE: Running task 3004 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_deploy_source_date_epoch)
+NOTE: Running task 3005 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_generate_toolchain_file)
+NOTE: recipe libssh-0.10.6-r0: task do_unpack: Succeeded
+NOTE: Running task 3063 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_patch)
+NOTE: recipe popt-1.19-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 3109 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_configure)
+NOTE: recipe json-c-0.17-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe json-c-0.17-r0: task do_generate_toolchain_file: Started
+NOTE: Running task 3126 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_unpack)
+NOTE: recipe json-c-0.17-r0: task do_generate_toolchain_file: Succeeded
+NOTE: recipe cmocka-1.1.7+git-r0: task do_unpack: Succeeded
+NOTE: Running task 3127 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_patch)
+NOTE: recipe libssh-0.10.6-r0: task do_patch: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe libaio-0.3.113-r0: task do_unpack: Started
+NOTE: recipe json-c-0.17-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe popt-1.19-r0: task do_configure: Started
+NOTE: Running task 3167 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_configure)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_patch: Started
+NOTE: recipe json-c-0.17-r0: task do_configure: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_patch: Succeeded
+NOTE: Running task 3317 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_deploy_source_date_epoch)
+NOTE: Running task 3318 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_generate_toolchain_file)
+NOTE: recipe libaio-0.3.113-r0: task do_unpack: Succeeded
+NOTE: Running task 3397 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_patch)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_generate_toolchain_file: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_deploy_source_date_epoch: Started
+NOTE: Running task 3434 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_prepare_recipe_sysroot)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_generate_toolchain_file: Succeeded
+NOTE: recipe libaio-0.3.113-r0: task do_patch: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 3515 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_configure)
+NOTE: recipe libaio-0.3.113-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libaio-0.3.113-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe cmocka-1.1.7+git-r0: task do_configure: Started
+NOTE: Running task 3647 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_recipe_qa)
+NOTE: recipe libaio-0.3.113-r0: task do_patch: Succeeded
+NOTE: Running task 3651 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_deploy_source_date_epoch)
+NOTE: Running task 3729 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_recipe_qa)
+NOTE: recipe lvm2-2.03.22-r0: task do_recipe_qa: Started
+NOTE: recipe libaio-0.3.113-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_recipe_qa: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 3730 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_fetch)
+NOTE: recipe libaio-0.3.113-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 3731 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_configure)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 3732 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_fetch)
+NOTE: recipe lvm2-2.03.22-r0: task do_fetch: Started
+NOTE: recipe libaio-0.3.113-r0: task do_configure: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_fetch: Started
+NOTE: recipe libaio-0.3.113-r0: task do_configure: Succeeded
+NOTE: Running task 3733 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_compile)
+NOTE: recipe lvm2-2.03.22-r0: task do_fetch: Succeeded
+NOTE: Running task 3761 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_recipe_qa)
+NOTE: recipe libaio-0.3.113-r0: task do_compile: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_fetch: Succeeded
+NOTE: Running task 3762 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_recipe_qa)
+NOTE: recipe initramfs-framework-1.0-r0: task do_recipe_qa: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_recipe_qa: Succeeded
+NOTE: recipe cryptsetup-2.7.5-r0: task do_recipe_qa: Started
+NOTE: Running task 3783 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_fetch)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_recipe_qa: Succeeded
+NOTE: recipe libaio-0.3.113-r0: task do_compile: Succeeded
+NOTE: Running task 3784 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_fetch)
+NOTE: Running task 3785 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_install)
+NOTE: recipe initramfs-framework-1.0-r0: task do_fetch: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_fetch: Succeeded
+NOTE: recipe cryptsetup-2.7.5-r0: task do_fetch: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_fetch: Succeeded
+NOTE: recipe libssh-0.10.6-r0: task do_patch: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_metadata: Succeeded
+NOTE: Running task 3786 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_patch)
+NOTE: Running task 3787 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_version_sanity_check)
+NOTE: Running task 3788 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_deploy_source_date_epoch)
+NOTE: Running task 3789 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_generate_toolchain_file)
+NOTE: recipe libaio-0.3.113-r0: task do_install: Started
+NOTE: recipe libssh-0.10.6-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe libssh-0.10.6-r0: task do_generate_toolchain_file: Started
+NOTE: recipe libssh-0.10.6-r0: task do_generate_toolchain_file: Succeeded
+NOTE: Running task 3790 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_unpack)
+NOTE: recipe libaio-0.3.113-r0: task do_install: Succeeded
+NOTE: recipe libssh-0.10.6-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 3791 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_package)
+NOTE: recipe lvm2-2.03.22-r0: task do_unpack: Started
+NOTE: Running task 3870 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_unpack)
+NOTE: recipe libaio-0.3.113-r0: task do_package: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_version_sanity_check: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_patch: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_version_sanity_check: Succeeded
+NOTE: recipe libdevmapper-2.03.22-r0: task do_unpack: Started
+NOTE: Running task 3881 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_unpack)
+NOTE: recipe initramfs-framework-1.0-r0: task do_unpack: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 3882 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_unpack)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_patch: Succeeded
+NOTE: Running task 3883 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_deploy_source_date_epoch)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_unpack: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_unpack: Succeeded
+NOTE: Running task 3884 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configme)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_unpack: Succeeded
+NOTE: Running task 3885 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_patch)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_patch: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe libdevmapper-2.03.22-r0: task do_unpack: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_configme: Started
+NOTE: Running task 3917 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_populate_sysroot)
+NOTE: Running task 3934 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_patch)
+NOTE: recipe libaio-0.3.113-r0: task do_populate_sysroot: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_patch: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 3935 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_patch)
+NOTE: recipe libaio-0.3.113-r0: task do_package: Succeeded
+NOTE: Running task 3936 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_packagedata)
+NOTE: recipe libaio-0.3.113-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 3969 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_patch)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_patch: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_patch: Succeeded
+NOTE: recipe libaio-0.3.113-r0: task do_packagedata: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_patch: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_patch: Succeeded
+NOTE: recipe libaio-0.3.113-r0: task do_packagedata: Succeeded
+NOTE: Running task 4141 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_deploy_source_date_epoch)
+NOTE: Running task 4165 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 4230 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_deploy_source_date_epoch)
+NOTE: recipe lvm2-2.03.22-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe json-c-0.17-r0: task do_configure: Succeeded
+NOTE: Running task 4231 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_configure_ptest_base)
+NOTE: recipe initramfs-framework-1.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 4232 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_deploy_source_date_epoch)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_patch: Succeeded
+NOTE: recipe json-c-0.17-r0: task do_configure_ptest_base: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 4261 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_deploy_source_date_epoch)
+NOTE: Running task 4262 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_prepare_recipe_sysroot)
+NOTE: recipe json-c-0.17-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 4263 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_compile)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe json-c-0.17-r0: task do_compile: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 4264 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 4265 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_collect_spdx_deps)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe initramfs-framework-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: Running task 4266 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_configure)
+NOTE: recipe initramfs-framework-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 4267 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_configure)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_configure: Succeeded
+NOTE: Running task 4268 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_configure_ptest_base)
+NOTE: recipe libaio-0.3.113-r0: task do_collect_spdx_deps: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_configure: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_configure: Started
+NOTE: recipe libaio-0.3.113-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 4269 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_create_spdx)
+NOTE: recipe initramfs-framework-1.0-r0: task do_configure: Succeeded
+NOTE: Running task 4270 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_compile)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_configure_ptest_base: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 4271 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_compile)
+NOTE: recipe initramfs-framework-1.0-r0: task do_compile: Started
+NOTE: recipe libaio-0.3.113-r0: task do_create_spdx: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_compile: Succeeded
+NOTE: Running task 4272 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_install)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_compile: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 4273 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_configure)
+NOTE: recipe initramfs-framework-1.0-r0: task do_install: Started
+NOTE: recipe libaio-0.3.113-r0: task do_create_spdx: Succeeded
+NOTE: recipe lvm2-2.03.22-r0: task do_configure: Started
+NOTE: Running task 4339 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_collect_spdx_deps)
+NOTE: recipe initramfs-framework-1.0-r0: task do_install: Succeeded
+NOTE: Running task 4340 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_package)
+NOTE: recipe initramfs-framework-1.0-r0: task do_package: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe json-c-0.17-r0: task do_compile: Succeeded
+NOTE: Running task 4341 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_compile_ptest_base)
+NOTE: recipe json-c-0.17-r0: task do_compile_ptest_base: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 4342 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_create_spdx)
+NOTE: recipe json-c-0.17-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 4343 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_install)
+NOTE: recipe json-c-0.17-r0: task do_install: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_spdx: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_compile: Succeeded
+NOTE: recipe json-c-0.17-r0: task do_install: Succeeded
+NOTE: Running task 4344 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_compile_ptest_base)
+NOTE: Running task 4345 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_install_ptest_base)
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 4360 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_collect_spdx_deps)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_compile_ptest_base: Started
+NOTE: recipe json-c-0.17-r0: task do_install_ptest_base: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_compile_ptest_base: Succeeded
+NOTE: recipe initramfs-framework-1.0-r0: task do_package: Succeeded
+NOTE: Running task 4361 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_install)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_collect_spdx_deps: Started
+NOTE: Running task 4362 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_packagedata)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 4367 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_recipe_qa)
+NOTE: recipe json-c-0.17-r0: task do_install_ptest_base: Succeeded
+NOTE: recipe initramfs-framework-1.0-r0: task do_packagedata: Started
+NOTE: Running task 4368 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_package)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_install: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_recipe_qa: Started
+NOTE: recipe json-c-0.17-r0: task do_package: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 4369 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_populate_sysroot)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_install: Succeeded
+NOTE: Running task 4370 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_install_ptest_base)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_recipe_qa: Succeeded
+NOTE: Running noexec task 4373 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_fetch)
+NOTE: Running task 4374 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_collect_spdx_deps)
+NOTE: recipe json-c-0.17-r0: task do_populate_sysroot: Started
+NOTE: recipe popt-1.19-r0: task do_collect_spdx_deps: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_install_ptest_base: Started
+NOTE: recipe popt-1.19-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 4375 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_collect_spdx_deps)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 4376 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_populate_sysroot)
+NOTE: recipe json-c-0.17-r0: task do_collect_spdx_deps: Started
+NOTE: recipe json-c-0.17-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 4377 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_package)
+NOTE: recipe json-c-0.17-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 4378 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_collect_spdx_deps)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_populate_sysroot: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_collect_spdx_deps: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe cmocka-1.1.7+git-r0: task do_package: Started
+NOTE: Running task 4379 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_create_spdx)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_create_spdx: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 4380 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_create_spdx: Succeeded
+NOTE: recipe libssh-0.10.6-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe popt-1.19-r0: task do_configure: Succeeded
+NOTE: Running task 4486 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_configure_ptest_base)
+NOTE: Running task 4553 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_populate_lic)
+NOTE: recipe popt-1.19-r0: task do_configure_ptest_base: Started
+NOTE: recipe popt-1.19-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 4554 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_compile)
+NOTE: recipe libssh-0.10.6-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 4555 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_configure)
+NOTE: recipe popt-1.19-r0: task do_compile: Started
+NOTE: recipe libssh-0.10.6-r0: task do_configure: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_populate_lic: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_populate_lic: Succeeded
+NOTE: Running noexec task 5269 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_unpack)
+NOTE: Running task 5270 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_collect_spdx_deps)
+NOTE: recipe popt-1.19-r0: task do_compile: Succeeded
+NOTE: Running task 5271 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_compile_ptest_base)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_package: Succeeded
+NOTE: recipe lvm2-2.03.22-r0: task do_collect_spdx_deps: Started
+NOTE: Running task 5272 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_packagedata)
+NOTE: recipe json-c-0.17-r0: task do_package: Succeeded
+NOTE: recipe popt-1.19-r0: task do_compile_ptest_base: Started
+NOTE: Running task 5273 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_packagedata)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_packagedata: Started
+NOTE: recipe popt-1.19-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 5274 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_install)
+NOTE: recipe lvm2-2.03.22-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe json-c-0.17-r0: task do_packagedata: Started
+NOTE: Running task 5327 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_populate_lic)
+NOTE: recipe popt-1.19-r0: task do_install: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_packagedata: Succeeded
+NOTE: Running task 5328 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_create_spdx)
+NOTE: recipe libaio-native-0.3.113-r0: task do_populate_lic: Started
+NOTE: recipe json-c-0.17-r0: task do_packagedata: Succeeded
+NOTE: Running task 5329 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_create_spdx)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_create_spdx: Started
+NOTE: recipe libaio-native-0.3.113-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5341 of 5692 (virtual:native:/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_populate_lic)
+NOTE: recipe json-c-0.17-r0: task do_create_spdx: Started
+NOTE: recipe libssh-native-0.10.6-r0: task do_populate_lic: Started
+NOTE: recipe libssh-native-0.10.6-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5343 of 5692 (virtual:native:/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_populate_lic)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5344 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_collect_spdx_deps)
+NOTE: recipe json-c-0.17-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5345 of 5692 (virtual:native:/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_populate_lic)
+NOTE: recipe libdevmapper-native-2.03.22-r0: task do_populate_lic: Started
+NOTE: recipe libssh-0.10.6-r0: task do_collect_spdx_deps: Started
+NOTE: recipe popt-1.19-r0: task do_install: Succeeded
+NOTE: Running task 5346 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_install_ptest_base)
+NOTE: recipe libdevmapper-native-2.03.22-r0: task do_populate_lic: Succeeded
+NOTE: recipe lvm2-native-2.03.22-r0: task do_populate_lic: Started
+NOTE: Running task 5360 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_create_runtime_spdx)
+NOTE: recipe libssh-0.10.6-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe lvm2-native-2.03.22-r0: task do_populate_lic: Succeeded
+NOTE: recipe popt-1.19-r0: task do_install_ptest_base: Started
+NOTE: Running task 5454 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_create_runtime_spdx)
+NOTE: Running task 5472 of 5692 (virtual:native:/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_create_runtime_spdx)
+NOTE: recipe popt-1.19-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 5473 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_package)
+NOTE: recipe libaio-native-0.3.113-r0: task do_create_runtime_spdx: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe libssh-native-0.10.6-r0: task do_create_runtime_spdx: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe libaio-native-0.3.113-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe popt-1.19-r0: task do_package: Started
+NOTE: Running task 5474 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_populate_sysroot)
+NOTE: recipe libssh-native-0.10.6-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5476 of 5692 (virtual:native:/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_create_runtime_spdx)
+NOTE: Running task 5477 of 5692 (virtual:native:/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_create_runtime_spdx)
+NOTE: recipe popt-1.19-r0: task do_populate_sysroot: Started
+NOTE: recipe libdevmapper-native-2.03.22-r0: task do_create_runtime_spdx: Started
+NOTE: recipe lvm2-native-2.03.22-r0: task do_create_runtime_spdx: Started
+NOTE: recipe libdevmapper-native-2.03.22-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5494 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_prepare_recipe_sysroot)
+NOTE: recipe lvm2-native-2.03.22-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5495 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_collect_spdx_deps)
+NOTE: recipe initramfs-framework-1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 5496 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_create_spdx)
+NOTE: recipe core-image-minimal-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_create_spdx: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 5497 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_collect_spdx_deps)
+NOTE: recipe popt-1.19-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 5500 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_populate_lic)
+NOTE: recipe initramfs-framework-1.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5501 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_populate_lic)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_populate_lic: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5502 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_populate_lic)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 5503 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_create_spdx)
+NOTE: recipe libaio-0.3.113-r0: task do_populate_lic: Started
+NOTE: recipe libssh-0.10.6-r0: task do_populate_lic: Started
+NOTE: recipe libaio-0.3.113-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5504 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_populate_lic)
+NOTE: recipe libssh-0.10.6-r0: task do_populate_lic: Succeeded
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_create_spdx: Started
+NOTE: Running task 5505 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_populate_lic)
+NOTE: recipe popt-1.19-r0: task do_populate_lic: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5506 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_populate_lic)
+NOTE: recipe json-c-0.17-r0: task do_populate_lic: Started
+NOTE: recipe popt-1.19-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5507 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_populate_lic)
+NOTE: recipe json-c-0.17-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5508 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_populate_lic)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_populate_lic: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_populate_lic: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5509 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_populate_lic)
+NOTE: recipe initramfs-framework-1.0-r0: task do_populate_lic: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5510 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_package_write_rpm)
+NOTE: recipe initramfs-framework-1.0-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5511 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_package_write_rpm)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_populate_lic: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_package_write_rpm: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5512 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_package_qa)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_package_write_rpm: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_package_qa: Started
+NOTE: recipe popt-1.19-r0: task do_package: Succeeded
+NOTE: Running task 5513 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_packagedata)
+NOTE: recipe popt-1.19-r0: task do_packagedata: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_package_write_rpm: Succeeded
+NOTE: Running task 5514 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-test/cmocka/cmocka_1.1.7.bb:do_create_runtime_spdx)
+NOTE: recipe popt-1.19-r0: task do_packagedata: Succeeded
+NOTE: Running task 5515 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_create_spdx)
+NOTE: recipe cmocka-1.1.7+git-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe cmocka-1.1.7+git-r0: task do_create_runtime_spdx: Started
+NOTE: recipe libssh-0.10.6-r0: task do_configure: Succeeded
+NOTE: Running task 5516 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_package_write_rpm)
+NOTE: Running task 5517 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_configure_ptest_base)
+NOTE: recipe popt-1.19-r0: task do_create_spdx: Started
+NOTE: recipe libaio-0.3.113-r0: task do_package_write_rpm: Started
+NOTE: recipe cmocka-1.1.7+git-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe cmocka-1.1.7+git-r0: task do_package_qa: Succeeded
+NOTE: Running task 5518 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_package_qa)
+NOTE: recipe libssh-0.10.6-r0: task do_configure_ptest_base: Started
+NOTE: Running task 5519 of 5692 (/home/trilinux/yocto/poky/meta/recipes-extended/libaio/libaio_0.3.113.bb:do_create_runtime_spdx)
+NOTE: recipe libssh-0.10.6-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 5520 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_compile)
+NOTE: recipe libaio-0.3.113-r0: task do_package_qa: Started
+NOTE: recipe libaio-0.3.113-r0: task do_create_runtime_spdx: Started
+NOTE: recipe libssh-0.10.6-r0: task do_compile: Started
+NOTE: recipe popt-1.19-r0: task do_create_spdx: Succeeded
+NOTE: recipe libaio-0.3.113-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5521 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_package_write_rpm)
+NOTE: Running task 5522 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_package_qa)
+NOTE: recipe libaio-0.3.113-r0: task do_package_write_rpm: Succeeded
+NOTE: Running task 5523 of 5692 (/home/trilinux/yocto/poky/meta/recipes-support/popt/popt_1.19.bb:do_create_runtime_spdx)
+NOTE: recipe libaio-0.3.113-r0: task do_package_qa: Succeeded
+NOTE: Running task 5524 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_package_write_rpm)
+NOTE: recipe popt-1.19-r0: task do_package_write_rpm: Started
+NOTE: recipe popt-1.19-r0: task do_package_qa: Started
+NOTE: recipe popt-1.19-r0: task do_create_runtime_spdx: Started
+NOTE: recipe json-c-0.17-r0: task do_package_write_rpm: Started
+NOTE: recipe popt-1.19-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5525 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_package_qa)
+NOTE: recipe json-c-0.17-r0: task do_package_qa: Started
+NOTE: recipe popt-1.19-r0: task do_package_qa: Succeeded
+NOTE: Running task 5526 of 5692 (/home/trilinux/yocto/poky/meta/recipes-devtools/json-c/json-c_0.17.bb:do_create_runtime_spdx)
+NOTE: recipe json-c-0.17-r0: task do_package_write_rpm: Succeeded
+NOTE: Running task 5527 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_create_runtime_spdx)
+NOTE: recipe json-c-0.17-r0: task do_create_runtime_spdx: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_create_runtime_spdx: Started
+NOTE: recipe json-c-0.17-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5528 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_package_qa)
+NOTE: recipe popt-1.19-r0: task do_package_write_rpm: Succeeded
+NOTE: Running task 5529 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_create_runtime_spdx)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5530 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_prepare_recipe_sysroot)
+NOTE: recipe initramfs-framework-1.0-r0: task do_package_qa: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe json-c-0.17-r0: task do_package_qa: Succeeded
+NOTE: Running task 5540 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_recipe_qa)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe cpio-native-2.15-r0: task do_recipe_qa: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe initramfs-framework-1.0-r0: task do_package_qa: Succeeded
+NOTE: recipe cpio-native-2.15-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 5601 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_fetch)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe cpio-native-2.15-r0: task do_fetch: Started
+NOTE: recipe cpio-native-2.15-r0: task do_fetch: Succeeded
+NOTE: Running task 5602 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_unpack)
+NOTE: Running task 5603 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_prepare_recipe_sysroot)
+NOTE: recipe cpio-native-2.15-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe cpio-native-2.15-r0: task do_unpack: Started
+NOTE: recipe cpio-native-2.15-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe cpio-native-2.15-r0: task do_unpack: Succeeded
+NOTE: Running task 5604 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_patch)
+NOTE: recipe cpio-native-2.15-r0: task do_patch: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_configure: Succeeded
+NOTE: Running task 5605 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_compile)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_compile: Started
+NOTE: recipe cpio-native-2.15-r0: task do_patch: Succeeded
+NOTE: Running task 5606 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_deploy_source_date_epoch)
+NOTE: Running task 5607 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_populate_lic)
+NOTE: recipe lvm2-2.03.22-r0: task do_configure: Succeeded
+NOTE: recipe cpio-native-2.15-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe cpio-native-2.15-r0: task do_populate_lic: Started
+NOTE: Running task 5608 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_compile)
+NOTE: recipe cpio-native-2.15-r0: task do_populate_lic: Succeeded
+NOTE: recipe lvm2-2.03.22-r0: task do_compile: Started
+NOTE: recipe cpio-native-2.15-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 5609 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_configure)
+NOTE: recipe cpio-native-2.15-r0: task do_configure: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_configme: Succeeded
+NOTE: Running task 5610 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_configure)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_configure: Started
+NOTE: recipe libssh-0.10.6-r0: task do_compile: Succeeded
+NOTE: Running task 5611 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_compile_ptest_base)
+NOTE: recipe libssh-0.10.6-r0: task do_compile_ptest_base: Started
+NOTE: recipe libssh-0.10.6-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 5612 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_install)
+NOTE: recipe libssh-0.10.6-r0: task do_install: Started
+NOTE: recipe libssh-0.10.6-r0: task do_install: Succeeded
+NOTE: Running task 5613 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_install_ptest_base)
+NOTE: recipe libssh-0.10.6-r0: task do_install_ptest_base: Started
+NOTE: recipe libssh-0.10.6-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 5614 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_package)
+NOTE: Running task 5615 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_populate_sysroot)
+NOTE: recipe libssh-0.10.6-r0: task do_package: Started
+NOTE: recipe libssh-0.10.6-r0: task do_populate_sysroot: Started
+NOTE: recipe libssh-0.10.6-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_configure: Succeeded
+NOTE: Running task 5616 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_configcheck: Started
+NOTE: recipe libssh-0.10.6-r0: task do_package: Succeeded
+NOTE: Running task 5617 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_packagedata)
+NOTE: recipe libssh-0.10.6-r0: task do_packagedata: Started
+NOTE: recipe libssh-0.10.6-r0: task do_packagedata: Succeeded
+NOTE: Running task 5618 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_create_spdx)
+NOTE: Running task 5619 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_package_write_rpm)
+NOTE: Running task 5620 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_package_qa)
+NOTE: recipe libssh-0.10.6-r0: task do_create_spdx: Started
+NOTE: recipe libssh-0.10.6-r0: task do_package_write_rpm: Started
+NOTE: recipe libssh-0.10.6-r0: task do_package_qa: Started
+NOTE: recipe libssh-0.10.6-r0: task do_package_qa: Succeeded
+NOTE: recipe libssh-0.10.6-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe libssh-0.10.6-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5621 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_collect_spdx_deps)
+NOTE: Running task 5622 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/libssh/libssh_0.10.6.bb:do_create_runtime_spdx)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_collect_spdx_deps: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe libssh-0.10.6-r0: task do_create_runtime_spdx: Started
+NOTE: recipe libssh-0.10.6-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe libdevmapper-2.03.22-r0: task do_compile: Succeeded
+NOTE: Running task 5623 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_install)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_install: Started
+NOTE: recipe libdevmapper-2.03.22-r0: task do_install: Succeeded
+NOTE: Running task 5624 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/libdevmapper_2.03.22.bb:do_populate_sysroot)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_populate_sysroot: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_compile: Succeeded
+NOTE: Running task 5625 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_install)
+NOTE: recipe libdevmapper-2.03.22-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 5626 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_prepare_recipe_sysroot)
+NOTE: recipe lvm2-2.03.22-r0: task do_install: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 5627 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_configure)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_configure: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_configcheck: Succeeded
+NOTE: Running task 5628 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_compile)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_compile: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_install: Succeeded
+NOTE: Running task 5629 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_package)
+NOTE: recipe lvm2-2.03.22-r0: task do_package: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_package: Succeeded
+NOTE: Running task 5630 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_packagedata)
+NOTE: recipe lvm2-2.03.22-r0: task do_packagedata: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_packagedata: Succeeded
+NOTE: Running task 5631 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_create_spdx)
+NOTE: Running task 5632 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_package_write_rpm)
+NOTE: Running task 5633 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_package_qa)
+NOTE: recipe lvm2-2.03.22-r0: task do_package_write_rpm: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_create_spdx: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_package_qa: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5634 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-support/lvm2/lvm2_2.03.22.bb:do_create_runtime_spdx)
+NOTE: recipe lvm2-2.03.22-r0: task do_create_runtime_spdx: Started
+NOTE: recipe lvm2-2.03.22-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe lvm2-2.03.22-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe lvm2-2.03.22-r0: task do_package_qa: Succeeded
+NOTE: recipe cpio-native-2.15-r0: task do_configure: Succeeded
+NOTE: Running task 5635 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_compile)
+NOTE: recipe cpio-native-2.15-r0: task do_compile: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_configure: Succeeded
+NOTE: Running task 5636 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_compile)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_compile: Started
+NOTE: recipe cpio-native-2.15-r0: task do_compile: Succeeded
+NOTE: Running task 5637 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_install)
+NOTE: recipe cpio-native-2.15-r0: task do_install: Started
+NOTE: recipe cpio-native-2.15-r0: task do_install: Succeeded
+NOTE: Running task 5638 of 5692 (virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/cpio/cpio_2.15.bb:do_populate_sysroot)
+NOTE: recipe cpio-native-2.15-r0: task do_populate_sysroot: Started
+NOTE: recipe cpio-native-2.15-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe cryptsetup-2.7.5-r0: task do_compile: Succeeded
+NOTE: Running task 5639 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_install)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_install: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_install: Succeeded
+NOTE: Running task 5640 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_package)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_package: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_package: Succeeded
+NOTE: Running task 5641 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_packagedata)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_packagedata: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_packagedata: Succeeded
+NOTE: Running task 5642 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_create_spdx)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_create_spdx: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5643 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_create_runtime_spdx)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_compile: Succeeded
+NOTE: Running task 5644 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_shared_workdir)
+NOTE: Running task 5645 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_link_images)
+NOTE: Running task 5646 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_transform_kernel)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_shared_workdir: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_link_images: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_transform_kernel: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_link_images: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_shared_workdir: Succeeded
+NOTE: Running task 5647 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_compile_kernelmodules)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_transform_kernel: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_compile_kernelmodules: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_compile_kernelmodules: Succeeded
+NOTE: Running task 5648 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_strip)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_strip: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_strip: Succeeded
+NOTE: Running task 5649 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_sizecheck)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_sizecheck: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_sizecheck: Succeeded
+NOTE: Running task 5650 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_install)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_install: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_install: Succeeded
+NOTE: Running task 5651 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_package)
+NOTE: Running task 5652 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_bundle_initramfs)
+NOTE: Running task 5653 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_populate_sysroot)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_bundle_initramfs: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_populate_sysroot: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_bundle_initramfs: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package: Succeeded
+NOTE: Running task 5654 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_packagedata)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_packagedata: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_packagedata: Succeeded
+NOTE: Running task 5655 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_create_spdx)
+NOTE: Running task 5662 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_package_write_rpm)
+NOTE: Running task 5663 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_package_qa)
+NOTE: Running task 5664 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_package_write_rpm)
+NOTE: Running task 5665 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_package_qa)
+NOTE: Running task 5666 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_deploy)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_package_qa: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_package_write_rpm: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_create_spdx: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package_write_rpm: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package_qa: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_deploy: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_package_qa: Succeeded
+NOTE: recipe cryptsetup-2.7.5-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_deploy: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package_qa: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5670 of 5692 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_create_runtime_spdx)
+NOTE: Running task 5671 of 5692 (/home/trilinux/yocto/meta-openembedded/meta-oe/recipes-crypto/cryptsetup/cryptsetup_2.7.5.bb:do_create_runtime_spdx)
+NOTE: recipe cryptsetup-2.7.5-r0: task do_create_runtime_spdx: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_create_runtime_spdx: Started
+NOTE: recipe cryptsetup-2.7.5-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5672 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs)
+NOTE: Running task 5673 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_rootfs)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_rootfs: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_rootfs: Succeeded
+NOTE: Running task 5674 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_flush_pseudodb)
+NOTE: Running task 5675 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_write_qemuboot_conf)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_flush_pseudodb: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_flush_pseudodb: Succeeded
+NOTE: Running task 5676 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_qa)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_write_qemuboot_conf: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_write_qemuboot_conf: Succeeded
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_qa: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_qa: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Succeeded
+NOTE: Running task 5677 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_flush_pseudodb)
+NOTE: Running task 5678 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_write_qemuboot_conf)
+NOTE: recipe core-image-minimal-1.0-r0: task do_flush_pseudodb: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_flush_pseudodb: Succeeded
+NOTE: Running task 5679 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_qa)
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_qemuboot_conf: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_qemuboot_conf: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_qa: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_qa: Succeeded
+NOTE: Running task 5680 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image: Succeeded
+NOTE: Running task 5681 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_ext4)
+NOTE: Running task 5682 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs_wicenv)
+NOTE: Running task 5683 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_tar)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs_wicenv: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_ext4: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs_wicenv: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_tar: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_tar: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_ext4: Succeeded
+NOTE: Running task 5684 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image)
+NOTE: Running task 5685 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_wic)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image: Succeeded
+NOTE: Running task 5686 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_cpio)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_wic: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_cpio: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_cpio: Succeeded
+NOTE: Running task 5687 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_complete)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_complete: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_complete: Succeeded
+NOTE: Running task 5688 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_populate_lic_deploy)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_populate_lic_deploy: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_populate_lic_deploy: Succeeded
+NOTE: Running noexec task 5689 of 5692 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_build)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_wic: Succeeded
+NOTE: Running task 5690 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_complete)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_complete: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_complete: Succeeded
+NOTE: Running task 5691 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_populate_lic_deploy)
+NOTE: recipe core-image-minimal-1.0-r0: task do_populate_lic_deploy: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_populate_lic_deploy: Succeeded
+NOTE: Running noexec task 5692 of 5692 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_build)
+NOTE: Tasks Summary: Attempted 5692 tasks of which 5446 didn't need to be rerun and all succeeded.
+
+Summary: There were 2 WARNING messages.
+
+real	9m31.612s
+user	0m4.415s
+sys	0m0.932s

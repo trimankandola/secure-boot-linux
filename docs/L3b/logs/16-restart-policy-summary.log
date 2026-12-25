@@ -1,0 +1,2 @@
+restart policy, changed byte in unused file: reached the login, then restarted when the file was read
+restart policy, changed byte in systemd file: restarted during boot, after 18 s

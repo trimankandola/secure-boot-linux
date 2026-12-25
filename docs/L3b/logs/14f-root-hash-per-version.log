@@ -1,0 +1,7 @@
+# root hash in each boot image, checked against each root image on the host
+boot-v1 holds db8f92033bf2dd73826f1edddb65fa2d78e8396c36566e465ca7094d2bde0280
+  root-v1: matches
+  root-v2: refused
+boot-v2 holds fcfa1965b7330337588116607d9a89f21fa30148cdd5b299bacca7a59ab18e8a
+  root-v1: refused
+  root-v2: matches

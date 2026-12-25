@@ -1,0 +1,21 @@
+# scripts in the initramfs
+init
+init.d/01-udev
+init.d/80-dmverity
+init.d/99-finish
+size: 10082241 bytes packed, 26752512 unpacked
+
+# root hash: in the initramfs, then from the image build
+ROOT_HASH=e7d6c15e235c7ed46b793f9410a0fa555ccea9950c5847469de162139b2c3728
+ROOT_HASH=e7d6c15e235c7ed46b793f9410a0fa555ccea9950c5847469de162139b2c3728
+
+# fatal()
+fatal() {
+    echo $1 >/dev/console
+    exit 1
+}
+
+# kernel options
+CONFIG_MD=y
+CONFIG_BLK_DEV_DM=y
+CONFIG_DM_VERITY=y

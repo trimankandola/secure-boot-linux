@@ -1,0 +1,32 @@
+initramfs-framework: reboot on a fatal error instead of waiting forever
+
+A device that hangs never comes back to U-Boot, so its boot counter cannot
+switch slots. Also removes the init_fatal_sh option, which opens a root shell
+from the kernel command line, and U-Boot does not verify the command line.
+
+Upstream-Status: Inappropriate [depends on panic= and a boot counter]
+
+--- a/init
++++ b/init
+@@ -53,18 +53,11 @@
+ 	[ -n "$bootparam_debug" ] && echo "DEBUG: $@" >/dev/console
+ }
+ 
+-# Prints a message and start a endless loop
++# Prints a message and stops. The kernel then panics and, with panic=5, reboots,
++# so that U-Boot can count the failed boot.
+ fatal() {
+     echo $1 >/dev/console
+-    echo >/dev/console
+-
+-    if [ -n "$bootparam_init_fatal_sh" ]; then
+-        sh
+-    else
+-	while [ "true" ]; do
+-		sleep 3600
+-	done
+-    fi
++    exit 1
+ }
+ 
+ # Variables shared amoung modules
