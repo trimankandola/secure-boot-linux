@@ -1,0 +1,16 @@
+--- relaxed against the real ring
+< class SpscRing {
+> class RelaxedRing {
+<     if (written - read_.load(std::memory_order_acquire) == N) return false;
+>     if (written - read_.load(std::memory_order_relaxed) == N) return false;
+<     written_.store(written + 1, std::memory_order_release);
+>     written_.store(written + 1, std::memory_order_relaxed);
+<     if (written_.load(std::memory_order_acquire) == read) return false;
+>     if (written_.load(std::memory_order_relaxed) == read) return false;
+<     read_.store(read + 1, std::memory_order_release);
+>     read_.store(read + 1, std::memory_order_relaxed);
+--- counter_first against the real ring
+< class SpscRing {
+> class CounterFirstRing {
+>     written_.store(written + 1, std::memory_order_release);
+<     written_.store(written + 1, std::memory_order_release);

@@ -1,0 +1,36 @@
+# 1. the same command again, nothing changed
+INFO: Elapsed time: 0.433s, Critical Path: 0.00s
+//:platform_test                                                (cached) PASSED in 0.0s
+Executed 0 out of 1 test: 1 test passes.
+
+# 2. only the date of the file changed (touch)
+INFO: Elapsed time: 0.138s, Critical Path: 0.00s
+//:platform_test                                                (cached) PASSED in 0.0s
+Executed 0 out of 1 test: 1 test passes.
+
+# 3. only a comment changed
+INFO: Elapsed time: 0.776s, Critical Path: 0.66s
+INFO: 2 processes: 2 action cache hit, 1 internal, 1 linux-sandbox.
+//:platform_test                                                (cached) PASSED in 0.0s
+Executed 0 out of 1 test: 1 test passes.
+
+# 4. a wrong expectation: a cache line of 32 bytes
+platform_test.cc:21: Failure
+Expected equality of these values:
+    Which is: 64
+[  FAILED  ] Platform.CacheLineIs64Bytes (0 ms)
+[  PASSED  ] 2 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Platform.CacheLineIs64Bytes
+ 1 FAILED TEST
+INFO: Elapsed time: 0.769s, Critical Path: 0.66s
+INFO: 4 processes: 1 internal, 3 linux-sandbox.
+INFO: Build completed, 1 test FAILED, 4 total actions
+//:platform_test                                                         FAILED in 0.0s
+Executed 1 out of 1 test: 1 fails locally.
+
+# 5. the original file again
+INFO: Elapsed time: 0.762s, Critical Path: 0.65s
+INFO: 4 processes: 1 internal, 3 linux-sandbox.
+//:platform_test                                                         PASSED in 0.0s
+Executed 1 out of 1 test: 1 test passes.

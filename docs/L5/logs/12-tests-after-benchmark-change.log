@@ -1,0 +1,14 @@
+# after adding the Align setting: bazelisk test -c opt //... --runs_per_test=20
+//:platform_test                                                         PASSED in 0.1s
+//:spsc_ring_test                                                        PASSED in 0.1s
+//:two_threads_test                                                      PASSED in 0.1s
+Executed 3 out of 3 tests: 3 tests pass.
+# bazelisk test --config=tsan //...
+//:platform_test                                                (cached) PASSED in 0.0s
+//:spsc_ring_test                                                        PASSED in 0.3s
+//:two_threads_test                                                      PASSED in 0.2s
+Executed 2 out of 3 tests: 3 tests pass.
+# the broken rings again
+right: 3000000 messages, 0 with a wrong number, 0 incomplete
+relaxed: 3000000 messages, 0 with a wrong number, 0 incomplete
+counter_first: 3000000 messages, 183 with a wrong number, 46 incomplete

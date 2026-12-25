@@ -1,0 +1,25 @@
+# bazelisk test //... (first run: downloads and compiles everything)
+2026/12/25 17:50:35 Downloading https://releases.bazel.build/8.9.0/release/bazel-8.9.0-linux-x86_64...
+2026/12/25 17:50:37 Signed by Bazel Developer (Bazel APT repository key) <bazel-dev@googlegroups.com>
+Extracting Bazel installation...
+Starting local Bazel server (8.9.0) and connecting to it...
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //:platform_test (1 packages loaded, 0 targets configured)
+Analyzing: target //:platform_test (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //:platform_test (77 packages loaded, 733 targets configured).
+INFO: Found 1 test target...
+Target //:platform_test up-to-date:
+  bazel-bin/platform_test
+INFO: Elapsed time: 14.216s, Critical Path: 2.47s
+INFO: 26 processes: 6 internal, 20 linux-sandbox.
+INFO: Build completed successfully, 26 total actions
+//:platform_test                                                         PASSED in 0.0s
+
+Executed 1 out of 1 test: 1 test passes.
+
+real	0m15.846s
+user	0m0.694s
+sys	0m0.461s
