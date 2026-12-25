@@ -1,0 +1,19 @@
+# try_push and try_pop, compiled with -O2. The b.eq lines differ only in the address they jump to.
+== Intel, try_push: right against relaxed
+identical, 17 instructions
+== Intel, try_pop: right against relaxed
+identical, 15 instructions
+== ARM Cortex-A57, try_push: right against relaxed
+right:   ldar	x3, [x3]
+relaxed: ldr	x3, [x3]
+right:   b.eq	38   
+relaxed: b.eq	78   
+right:   stlr	x2, [x0]
+relaxed: str	x2, [x0]
+== ARM Cortex-A57, try_pop: right against relaxed
+right:   ldar	x4, [x0]
+relaxed: ldr	x4, [x0]
+right:   b.eq	b4   
+relaxed: b.eq	f4   
+right:   stlr	x2, [x3]
+relaxed: str	x2, [x3]

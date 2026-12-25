@@ -1,0 +1,26 @@
+# the commands from the README
+INFO: Build completed successfully, 3 total actions
+//:platform_test                                                (cached) PASSED in 0.0s
+//:spsc_ring_test                                                        PASSED in 0.1s
+//:two_threads_test                                                      PASSED in 0.0s
+Executed 2 out of 3 tests: 3 tests pass.
+WARNING: Build options --compilation_mode, --copt, and --linkopt have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+WARNING: Stripping enabled, but '--copt=-g' (or --per_file_copt=...@-g) specified. Debug information will be generated and then stripped away. This is probably not what you want! Use '-c dbg' for debug mode, or use '--strip=never' to disable stripping
+INFO: Build completed successfully, 1 total action
+//:platform_test                                                (cached) PASSED in 0.0s
+//:spsc_ring_test                                               (cached) PASSED in 0.3s
+//:two_threads_test                                             (cached) PASSED in 0.2s
+Executed 0 out of 3 tests: 3 tests pass.
+WARNING: Build options --compilation_mode, --copt, and --linkopt have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+INFO: Build completed successfully, 1 total action
+producer 643765: sent 5000000 messages, found the ring full 52055 times
+consumer 643764: got 5000000 messages, 0 out of order, 0 incomplete
+relaxed: 5000000 messages, 0 with a wrong number, 0 incomplete
+counter_first: 5000000 messages, 498 with a wrong number, 55 incomplete
+CPU 2 alone for 3 s: 3344 pauses over 5 us, 3.17 % of the time, longest 1441 us
+CPU 4 alone for 3 s: 3298 pauses over 5 us, 4.23 % of the time, longest 3223 us
+writer on CPU 2, reader on CPU 4, 3 rounds: median (lowest-highest), in ns
+| counters | delay p50 | delay p99 | delay p99.9 | time per message, full speed |
+|---|---|---|---|---|
+| alignas(64) | 156.0 (155.0-156.0) | 58078.0 (30783.0-182148.0) | 3215043.0 (1103949.0-7152535.0) | 8.3 (8.1-8.9) |
+| next to each other | 175.0 (171.0-176.0) | 33611.0 (30196.0-58000.0) | 3890812.0 (976837.0-4168548.0) | 26.8 (22.1-27.9) |

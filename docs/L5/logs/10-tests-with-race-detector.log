@@ -1,0 +1,17 @@
+# bazelisk test --config=tsan //...
+[       OK ] Platform.SizeTAtomicNeedsNoLock (0 ms)
+[       OK ] Platform.SizeTAtomicIsAsLargeAsSizeT (0 ms)
+[       OK ] Platform.CacheLineIs64Bytes (0 ms)
+[  PASSED  ] 3 tests.
+[       OK ] TwoThreads.MessagesArriveCompleteAndInOrder (222 ms)
+[  PASSED  ] 1 test.
+[       OK ] SpscRing.EmptyRingHasNothingToRead (0 ms)
+[       OK ] SpscRing.FullRingRefusesOneMoreAndLosesNothing (0 ms)
+[       OK ] SpscRing.KeepsTheOrderWhenItStartsAgainAtTheFirstSlot (0 ms)
+[       OK ] SharedObject.SecondCreatorIsRefusedAndTheNameIsRemoved (12 ms)
+[       OK ] SharedObject.AnotherLayoutIsRefused (0 ms)
+[       OK ] TwoProcesses.AMillionMessagesArriveCompleteAndInOrder (300 ms)
+[  PASSED  ] 6 tests.
+//:platform_test                                                         PASSED in 0.0s
+//:spsc_ring_test                                                        PASSED in 0.3s
+//:two_threads_test                                                      PASSED in 0.3s

@@ -1,0 +1,18 @@
+# bazelisk test -c opt //:spsc_ring_test --runs_per_test=100 --local_test_jobs=3 (names made from the process number)
+//:spsc_ring_test                                                        FAILED in 86 out of 100 in 0.1s
+Executed 1 out of 1 test: 1 fails locally.
+
+# one failed run
+  Actual: it throws nothing.
+C++ exception with description "cannot create /spsc_test_12: File exists" thrown in the test body.
+Expected: SharedObject<MessageRing>::open(name, 10ms) throws an exception of type std::runtime_error.
+[  FAILED  ] 3 tests, listed below:
+[  FAILED  ] SharedObject.AnotherLayoutIsRefused
+[  FAILED  ] SharedObject.AnotherLayoutIsRefused (0 ms)
+[  FAILED  ] SharedObject.SecondCreatorIsRefusedAndTheNameIsRemoved
+[  FAILED  ] SharedObject.SecondCreatorIsRefusedAndTheNameIsRemoved (5 ms)
+[  FAILED  ] TwoProcesses.AMillionMessagesArriveCompleteAndInOrder
+[  FAILED  ] TwoProcesses.AMillionMessagesArriveCompleteAndInOrder (0 ms)
+
+# names used in all failed runs
+    226 /spsc_test_12

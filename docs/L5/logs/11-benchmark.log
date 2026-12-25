@@ -1,0 +1,22 @@
+# benchmark, g++ -O2; load before: 0.46 0.52 0.79
+# two different cores
+CPU 2 alone for 3 s: 3823 pauses over 5 us, 4.32 % of the time, longest 2831 us
+CPU 4 alone for 3 s: 5236 pauses over 5 us, 5.39 % of the time, longest 2681 us
+
+writer on CPU 2, reader on CPU 4, 11 rounds: median (lowest-highest), in ns
+
+| counters | delay p50 | delay p99 | delay p99.9 | time per message, full speed |
+|---|---|---|---|---|
+| alignas(64) | 161.0 (155.0-161.0) | 70201.0 (22501.0-111734.0) | 4703793.0 (1035324.0-9801420.0) | 8.8 (7.8-11.0) |
+| next to each other | 180.0 (174.0-183.0) | 70715.0 (20008.0-230794.0) | 6892573.0 (3219029.0-9584283.0) | 26.7 (17.7-30.1) |
+
+# two threads of the same core
+CPU 2 alone for 3 s: 3851 pauses over 5 us, 4.25 % of the time, longest 11934 us
+CPU 3 alone for 3 s: 3949 pauses over 5 us, 4.04 % of the time, longest 1588 us
+
+writer on CPU 2, reader on CPU 3, 7 rounds: median (lowest-highest), in ns
+
+| counters | delay p50 | delay p99 | delay p99.9 | time per message, full speed |
+|---|---|---|---|---|
+| alignas(64) | 161.0 (161.0-162.0) | 63750.0 (30090.0-79258.0) | 6004569.0 (366469.0-8514114.0) | 9.1 (8.4-9.6) |
+| next to each other | 185.0 (184.0-185.0) | 59469.0 (24598.0-67839.0) | 5419198.0 (1892519.0-8781014.0) | 30.7 (13.3-32.0) |

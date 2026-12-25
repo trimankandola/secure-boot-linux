@@ -1,0 +1,30 @@
+# 1. the producer starts first and waits; both are separate programs
+-rw------- 1 trilinux trilinux 65728 Dec 25 17:53 /dev/shm/demo
+producer 628402: sent 5000000 messages, found the ring full 41991 times
+consumer 628404: got 5000000 messages, 0 out of order, 0 incomplete
+[1]-  Done                    $B/producer /demo 5000000
+producer exit code 0
+[2]+  Done                    $B/consumer /demo 5000000
+consumer exit code 0
+ls: cannot access '/dev/shm/demo': No such file or directory
+
+# 2. the producer is killed in the middle
+consumer 628408: nothing for 3 seconds, is the producer gone? got 8563539 of 2000000000
+[1]+  Exit 1                  $B/consumer /demo 2000000000
+consumer exit code 1
+ls: cannot access '/dev/shm/demo': No such file or directory
+
+# 3. the consumer is killed in the middle
+producer 628415: ring full for 3 seconds, is the consumer gone? stopped at 8502033
+[2]+  Exit 1                  $B/producer /demo 2000000000
+producer exit code 1
+/dev/shm/demo
+
+# 4. starting again after that
+consumer: cannot create /demo: File exists
+consumer exit code 1
+left-over memory removed by hand
+
+# 5. no consumer at all
+producer: /demo: nobody created it
+producer exit code 1

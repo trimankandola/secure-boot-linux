@@ -1,0 +1,31 @@
+# race detector build, 300000 messages each
+# without setarch -R:
+FATAL: ThreadSanitizer: unexpected memory mapping 0x57719e038000-0x57719e03c000
+
+== right
+exit code 0, race reports: 0
+right: 300000 messages, 0 with a wrong number, 0 incomplete
+
+== relaxed
+exit code 66, race reports: 2
+relaxed: 300000 messages, 0 with a wrong number, 0 incomplete
+WARNING: ThreadSanitizer: data race (pid=636362)
+  Read of size 8 at 0x7bc400014080 by main thread:
+    #0 Result send_between_threads<RelaxedRing<Message, 1024ul> >(unsigned long) <null> (demo-tsan+0x284d)
+    #1 main <null> (demo-tsan+0x199a)
+  Previous write of size 8 at 0x7bc400014080 by thread T1:
+    #0 std::thread::_State_impl<std::thread::_Invoker<std::tuple<send_between_threads<RelaxedRing<Message, 1024ul> >(unsigned long)::{lambda()#1}> > >::_M_run() <null> (d
+    #1 <null> <null> (libstdc++.so.6+0xdc252)
+    #0 operator new(unsigned long, std::align_val_t) ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:88 (libtsan.so.0+0x8f405)
+
+== counter_first
+exit code 66, race reports: 2
+counter_first: 300000 messages, 4 with a wrong number, 0 incomplete
+WARNING: ThreadSanitizer: data race (pid=636448)
+  Read of size 8 at 0x7bc400014080 by main thread:
+    #0 Result send_between_threads<CounterFirstRing<Message, 1024ul> >(unsigned long) <null> (demo-tsan+0x2ba9)
+    #1 main <null> (demo-tsan+0x19fd)
+  Previous write of size 8 at 0x7bc400014080 by thread T1:
+    #0 std::thread::_State_impl<std::thread::_Invoker<std::tuple<send_between_threads<CounterFirstRing<Message, 1024ul> >(unsigned long)::{lambda()#1}> > >::_M_run() <nul
+    #1 <null> <null> (libstdc++.so.6+0xdc252)
+    #0 operator new(unsigned long, std::align_val_t) ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:88 (libtsan.so.0+0x8f405)

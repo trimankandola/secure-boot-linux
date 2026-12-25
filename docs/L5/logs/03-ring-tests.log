@@ -1,0 +1,65 @@
+# bazelisk test -c opt //... --test_output=all
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 5 targets (0 packages loaded, 0 targets configured)
+Analyzing: 5 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 5 targets (0 packages loaded, 6 targets configured).
+INFO: From Testing //:spsc_ring_test:
+==================== Test output for //:spsc_ring_test:
+Running main() from gmock_main.cc
+[==========] Running 6 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from SpscRing
+[ RUN      ] SpscRing.EmptyRingHasNothingToRead
+[       OK ] SpscRing.EmptyRingHasNothingToRead (0 ms)
+[ RUN      ] SpscRing.FullRingRefusesOneMoreAndLosesNothing
+[       OK ] SpscRing.FullRingRefusesOneMoreAndLosesNothing (0 ms)
+[ RUN      ] SpscRing.KeepsTheOrderWhenItStartsAgainAtTheFirstSlot
+[       OK ] SpscRing.KeepsTheOrderWhenItStartsAgainAtTheFirstSlot (0 ms)
+[----------] 3 tests from SpscRing (0 ms total)
+
+[----------] 2 tests from SharedObject
+[ RUN      ] SharedObject.SecondCreatorIsRefusedAndTheNameIsRemoved
+[       OK ] SharedObject.SecondCreatorIsRefusedAndTheNameIsRemoved (10 ms)
+[ RUN      ] SharedObject.AnotherLayoutIsRefused
+[       OK ] SharedObject.AnotherLayoutIsRefused (0 ms)
+[----------] 2 tests from SharedObject (10 ms total)
+
+[----------] 1 test from TwoProcesses
+[ RUN      ] TwoProcesses.AMillionMessagesArriveCompleteAndInOrder
+[       OK ] TwoProcesses.AMillionMessagesArriveCompleteAndInOrder (50 ms)
+[----------] 1 test from TwoProcesses (50 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 3 test suites ran. (60 ms total)
+[  PASSED  ] 6 tests.
+================================================================================
+INFO: Found 3 targets and 2 test targets...
+INFO: Elapsed time: 0.278s, Critical Path: 0.09s
+INFO: 2 processes: 25 action cache hit, 1 internal, 1 linux-sandbox.
+INFO: Build completed successfully, 2 total actions
+PASSED: //:platform_test (see /home/trilinux/.cache/bazel/_bazel_trilinux/288b71dff63885fa5a40f1af35a7dada/execroot/_main/bazel-out/k8-opt/testlogs/platform_test/test.log)
+INFO: From Testing //:platform_test
+==================== Test output for //:platform_test:
+Running main() from gmock_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from Platform
+[ RUN      ] Platform.SizeTAtomicNeedsNoLock
+[       OK ] Platform.SizeTAtomicNeedsNoLock (0 ms)
+[ RUN      ] Platform.SizeTAtomicIsAsLargeAsSizeT
+[       OK ] Platform.SizeTAtomicIsAsLargeAsSizeT (0 ms)
+[ RUN      ] Platform.CacheLineIs64Bytes
+[       OK ] Platform.CacheLineIs64Bytes (0 ms)
+[----------] 3 tests from Platform (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 3 tests.
+================================================================================
+//:platform_test                                                (cached) PASSED in 0.0s
+//:spsc_ring_test                                                        PASSED in 0.1s
+
+Executed 1 out of 2 tests: 2 tests pass.

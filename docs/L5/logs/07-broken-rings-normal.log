@@ -1,0 +1,16 @@
+# normal build, 5 runs of 5000000 messages each
+right: 5000000 messages, 0 with a wrong number, 0 incomplete
+right: 5000000 messages, 0 with a wrong number, 0 incomplete
+right: 5000000 messages, 0 with a wrong number, 0 incomplete
+right: 5000000 messages, 0 with a wrong number, 0 incomplete
+right: 5000000 messages, 0 with a wrong number, 0 incomplete
+relaxed: 5000000 messages, 0 with a wrong number, 0 incomplete
+relaxed: 5000000 messages, 0 with a wrong number, 0 incomplete
+relaxed: 5000000 messages, 0 with a wrong number, 0 incomplete
+relaxed: 5000000 messages, 0 with a wrong number, 0 incomplete
+relaxed: 5000000 messages, 0 with a wrong number, 0 incomplete
+counter_first: 5000000 messages, 228 with a wrong number, 46 incomplete
+counter_first: 5000000 messages, 106 with a wrong number, 31 incomplete
+counter_first: 5000000 messages, 112 with a wrong number, 45 incomplete
+counter_first: 5000000 messages, 131 with a wrong number, 34 incomplete
+counter_first: 5000000 messages, 114 with a wrong number, 54 incomplete

@@ -1,0 +1,7 @@
+build --cxxopt=-std=c++17 --host_cxxopt=-std=c++17
+test --test_output=errors
+
+# The race detector: bazelisk test --config=tsan //...
+# setarch -R: this compiler's ThreadSanitizer cannot handle the random addresses of a recent kernel.
+build:tsan --copt=-fsanitize=thread --linkopt=-fsanitize=thread --copt=-O1 --copt=-g --strip=never
+test:tsan --run_under="setarch -R"

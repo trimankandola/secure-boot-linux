@@ -1,0 +1,6 @@
+"""C++17 ring buffer over POSIX shared memory. Runs on the development PC, not on the device."""
+
+module(name = "spsc_ipc")
+
+bazel_dep(name = "rules_cc", version = "0.2.31")
+bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
