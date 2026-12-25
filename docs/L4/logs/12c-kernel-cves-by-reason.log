@@ -1,0 +1,7 @@
+open kernel CVEs: 686
+what Poky's list from 2026-09-10 says about them:
+   467  needs backporting (fixed from X)
+   172  not in the list at all
+    45  may need backporting (fixed from X)
+     2  has no known resolution
+by year of the CVE number: {'1999': 1, '2008': 1, '2010': 1, '2014': 1, '2017': 1, '2018': 5, '2019': 4, '2020': 5, '2021': 8, '2022': 22, '2023': 28, '2024': 115, '2025': 136, '2026': 358}

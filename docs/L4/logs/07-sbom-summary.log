@@ -1,0 +1,48 @@
+101 packages from 55 recipes, 1232 files with a checksum
+
+licenses (packages):
+   19  MIT
+   12  GPL-2.0-only AND LGPL-2.1-or-later
+   10  LGPL-2.1-or-later
+    8  GPL-1.0-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause AND MIT
+    7  GPL-2.0-or-later OR BSD-3-Clause
+    6  GPL-2.0-only
+    5  GPL-2.0-or-later
+    4  AFL-2.1 OR GPL-2.0-or-later
+  with GPL-3.0 or LGPL-3.0: kbd-keymaps-pine, libgcc1, libstdc++6
+
+versions, as the CVE check will look for them:
+  cpe:2.3:*:openssl:openssl:3.5.8:*:*:*:*:*:*:*
+  cpe:2.3:*:*:busybox:1.36.1:*:*:*:*:*:*:*
+  cpe:2.3:*:*:systemd:255.22:*:*:*:*:*:*:*
+  cpe:2.3:*:*:linux_kernel:6.6.151:*:*:*:*:*:*:*
+
+is it in this SBOM?
+  cryptsetup: yes
+  fscryptctl: yes
+  u-boot: yes
+  trusted-firmware-a: no
+  optee-os: no
+  signed-fit: no
+
+files in the image against the SBOM:
+  same: 1229, different: 3, not found: 0
+  different: etc/fstab
+  different: etc/nsswitch.conf
+  different: etc/pam.d/common-auth
+  in the image but not in the SBOM: 21
+    etc/default/postinst
+    etc/group
+    etc/gshadow
+    etc/image-version
+    etc/ld.so.cache
+    etc/machine-id
+    etc/passwd
+    etc/shadow
+    etc/timestamp
+    etc/version
+    usr/lib/modules/6.6.151-yocto-standard/modules.alias
+    usr/lib/modules/6.6.151-yocto-standard/modules.alias.bin
+    usr/lib/modules/6.6.151-yocto-standard/modules.builtin.alias.bin
+    usr/lib/modules/6.6.151-yocto-standard/modules.builtin.bin
+    usr/lib/modules/6.6.151-yocto-standard/modules.dep

@@ -6,7 +6,7 @@ A production-style secure boot chain for an ARM64 embedded Linux platform, built
 
 ## Boot chain
 
-This is the target design. Today U-Boot picks the A/B slot and verifies one signature over that slot's kernel and initramfs, dm-verity checks every block of the root filesystem, and a failed update rolls back by itself. Still open: the device tree is not in the FIT, `/data` is not encrypted, TF-A does not verify the later stages, and U-Boot's prompt and settings are not locked.
+This is the target design. Today U-Boot picks the A/B slot and verifies one signature over that slot's kernel and initramfs, dm-verity checks every block of the root filesystem, `/data/secure` is encrypted, and a failed update rolls back by itself. Still open: the device tree is not in the FIT, the encryption key is on a second disk instead of in OP-TEE, TF-A does not verify the later stages, and U-Boot's prompt and settings are not locked.
 
 ```mermaid
 flowchart LR
@@ -25,7 +25,7 @@ flowchart LR
 5. **U-Boot (BL33)**: selects the A/B slot, then loads and verifies a signed FIT image (kernel, device tree, initramfs).
 6. **Linux kernel**: parses the device tree, probes drivers, starts the initramfs from the same signed FIT.
 7. **initramfs**: holds the dm-verity root hash of its slot, sets up dm-verity on the read-only root filesystem and switches root.
-8. **Userspace (systemd)**: unlocks the fscrypt-encrypted `/data` partition and marks the boot successful, which resets the bootcount.
+8. **Userspace (systemd)**: unlocks the fscrypt-encrypted folder `/data/secure` and marks the boot successful, which resets the bootcount.
 
 ## Roadmap
 
@@ -34,7 +34,8 @@ flowchart LR
 - [x] L3: signed FIT verified by U-Boot's `bootm` on QEMU, with tampered images rejected (see [docs/L3](docs/L3/README.md))
 - [ ] L3 follow-up: put the device tree inside the signed FIT (the default boot path already loads only the signed FIT, see [docs/AB](docs/AB/README.md))
 - [x] L3b: dm-verity read-only root filesystem, with the root hash of each A/B slot under the FIT signature; a changed byte is caught when it is read (see [docs/L3b](docs/L3b/README.md))
-- [ ] L4: fscrypt `/data` partition; OP-TEE hello-world Trusted Application; cve-check report and SBOM
+- [x] L4: fscrypt-encrypted folder on `/data`, unlocked at boot; cve-check report with five CVEs judged against the real build; SBOM (see [docs/L4](docs/L4/README.md))
+- [ ] L4b: OP-TEE hello-world Trusted Application
 - [ ] L5: C++17 lock-free SPSC ring buffer over POSIX shared memory, built with Bazel, tested with gtest, latency benchmark
 - [ ] L6: Linux platform driver with a device-tree binding, IRQ handler and char-device/ioctl interface, as a Yocto kernel-module recipe
 - [x] A/B update with bootcount / bootlimit / altbootcmd rollback: a failing service, a kernel panic and a refused kernel each go back to the old slot (see [docs/AB](docs/AB/README.md))

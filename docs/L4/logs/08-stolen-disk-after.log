@@ -1,0 +1,20 @@
+# the raw data partition of the step 3 device, read on Ubuntu without mounting it and without the key
+partition starts at sector 1312768
+trips.txt: found 0 time(s)
+FAKE-SECRET: found 0 time(s)
+
+# control: the step 2 device has one encrypted file and one plain file, so the search must find the plain one
+medical-record.txt: found 0 time(s)
+FAKE-SECRET-ENCRYPTED: found 0 time(s)
+plain.txt: found 2 time(s)
+FAKE-SECRET-PLAIN: found 1 time(s)
+
+# is the key itself anywhere on the system disk?
+system disk contains the key: False
+control, key disk contains the key: True
+
+# what a thief still sees
+     13   40700 (2)      0      0    1024 25-Dec-2026 15:40 .
+      2   40755 (2)      0      0    1024 25-Dec-2026 15:40 ..
+     14  100644 (1)      0      0      29 25-Dec-2026 15:40 <encrypted (32)>
+
