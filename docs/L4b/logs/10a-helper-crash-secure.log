@@ -1,0 +1,63 @@
+I/TC: 
+I/TC: Non-secure external DT found
+I/TC: Embedded DTB found
+I/TC: OP-TEE version: 4.1.0-dev (gcc version 13.5.0 (GCC)) #1 Fri Jan 19 17:14:14 UTC 2024 aarch64
+I/TC: WARNING: This OP-TEE configuration might be insecure!
+I/TC: WARNING: Please check https://optee.readthedocs.io/en/latest/architecture/porting_guidelines.html
+I/TC: Primary CPU initializing
+I/TC: Primary CPU switching to normal world boot
+I/TC: Secondary CPU 1 initializing
+I/TC: Secondary CPU 1 switching to normal world boot
+I/TC: Secondary CPU 2 initializing
+I/TC: Secondary CPU 2 switching to normal world boot
+I/TC: Secondary CPU 3 initializing
+I/TC: Secondary CPU 3 switching to normal world boot
+I/TC: Reserved shared memory is enabled
+I/TC: Dynamic shared memory is enabled
+I/TC: Normal World virtualization support is disabled
+I/TC: Asynchronous notifications are enabled
+I/TC: WARNING (insecure configuration): Failed to get monotonic counter for REE FS, using 0
+I/TC: WARNING (insecure configuration): Failed to commit dirh counter 2
+D/TA:  TA_CreateEntryPoint:39 has been called
+D/TA:  __GP11_TA_OpenSessionEntryPoint:68 has been called
+I/TA: Hello World!
+D/TA:  inc_value:105 has been called
+I/TA: Got value: 42 from NW
+I/TA: Increase value to: 43
+I/TA: Goodbye!
+D/TA:  TA_DestroyEntryPoint:50 has been called
+E/LD:  init_elf:494 sys_open_ta_bin(8aaaf200-2450-11e4-abe2-0002a5d5c51b)
+E/TC:? 0 ldelf_init_with_ldelf:152 ldelf failed with res: 0xffff0000
+D/TA:  TA_CreateEntryPoint:39 has been called
+D/TA:  __GP11_TA_OpenSessionEntryPoint:68 has been called
+I/TA: Hello World!
+D/TA:  inc_value:105 has been called
+I/TA: Got value: 42 from NW
+I/TA: Increase value to: 43
+I/TA: Goodbye!
+D/TA:  TA_DestroyEntryPoint:50 has been called
+D/TA:  random_number_generate:74 has been called
+I/TA: Generating random data over 16 bytes.
+E/TC:? 0 
+E/TC:? 0 TA panicked with code 0xffff0000
+E/LD:  Status of TA bc50d971-d4c9-42c4-82cb-343fb7f37896
+E/LD:   arch: aarch64
+E/LD:  region  0: va 0x80005000 pa 0x0e301000 size 0x002000 flags rw-s (ldelf)
+E/LD:  region  1: va 0x80007000 pa 0x0e303000 size 0x008000 flags r-xs (ldelf)
+E/LD:  region  2: va 0x8000f000 pa 0x0e30b000 size 0x001000 flags rw-s (ldelf)
+E/LD:  region  3: va 0x80010000 pa 0x0e30c000 size 0x004000 flags rw-s (ldelf)
+E/LD:  region  4: va 0x80014000 pa 0x0e310000 size 0x001000 flags r--s
+E/LD:  region  5: va 0x80016000 pa 0x00001000 size 0x068000 flags r-xs [0]
+E/LD:  region  6: va 0x8007e000 pa 0x00069000 size 0x01f000 flags rw-s [0]
+E/LD:  region  7: va 0x8009d000 pa 0x0e398000 size 0x011000 flags rw-s (stack)
+E/LD:  region  8: va 0x800ae000 pa 0x44818000 size 0x002000 flags rw-- (param)
+E/LD:   [0] bc50d971-d4c9-42c4-82cb-343fb7f37896 @ 0x80016000
+E/LD:  Call stack:
+E/LD:   0x80054460
+E/LD:   0x80016b40
+E/LD:   0x800171b8
+E/LD:   0x80035e88
+E/LD:   0x8004f050
+E/LD:   0x80017a2c
+E/LD:   0x8005a680
+E/LD:   0x8004f204

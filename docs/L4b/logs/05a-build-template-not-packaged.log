@@ -1,0 +1,101 @@
+# bitbake core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 3362 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1987 .bb files complete (1985 cached, 2 parsed). 3363 targets, 144 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/l4b-optee:52784f22d44145f6b07d47cdde192228099040fd"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 26 Local 5 Mirrors 0 Missed 21 Current 2704 (19% match, 99% complete)
+Removing 12 stale sstate objects for arch qemuarm64_secureboot...done.
+Removing 9 stale sstate objects for arch cortexa57...done.
+NOTE: Executing Tasks
+NOTE: Running task 2598 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_recipe_qa)
+NOTE: recipe optee-client-4.1.0-r0: task do_recipe_qa: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 2816 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_fetch)
+NOTE: recipe optee-client-4.1.0-r0: task do_fetch: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 3143 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_unpack)
+NOTE: Running task 3216 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe optee-client-4.1.0-r0: task do_unpack: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe optee-client-4.1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 3643 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_patch)
+NOTE: recipe optee-client-4.1.0-r0: task do_patch: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_patch: Succeeded
+NOTE: Running task 3865 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_deploy_source_date_epoch)
+NOTE: Running task 3866 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_generate_toolchain_file)
+NOTE: recipe optee-client-4.1.0-r0: task do_generate_toolchain_file: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_generate_toolchain_file: Succeeded
+NOTE: Running task 4103 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_collect_spdx_deps)
+NOTE: recipe optee-client-4.1.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe optee-client-4.1.0-r0: task do_collect_spdx_deps: Started
+NOTE: Running task 4144 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_configure)
+NOTE: recipe optee-client-4.1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe optee-client-4.1.0-r0: task do_configure: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_configure: Succeeded
+NOTE: Running task 4799 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_compile)
+NOTE: recipe optee-client-4.1.0-r0: task do_compile: Started
+NOTE: Running task 5506 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_populate_lic)
+NOTE: recipe optee-client-4.1.0-r0: task do_compile: Succeeded
+NOTE: Running task 5638 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_install)
+NOTE: recipe optee-client-4.1.0-r0: task do_populate_lic: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_populate_lic: Succeeded
+NOTE: recipe optee-client-4.1.0-r0: task do_install: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_install: Succeeded
+NOTE: Running task 5783 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_package)
+NOTE: Running task 5784 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_populate_sysroot)
+NOTE: recipe optee-client-4.1.0-r0: task do_populate_sysroot: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_package: Started
+NOTE: recipe optee-client-4.1.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 5785 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe optee-examples-4.1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 5786 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_configure)
+NOTE: recipe optee-examples-4.1.0-r0: task do_configure: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_configure: Succeeded
+NOTE: Running task 5787 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_compile)
+ERROR: optee-client-4.1.0-r0 do_package: QA Issue: optee-client: Files/directories were installed but not shipped in any package:
+  /usr/lib/systemd/system/tee-supplicant@.service
+Please set FILES such that these items are packaged. Alternatively if they are unneeded, avoid installing them or delete them within do_install.
+optee-client: 1 installed and not shipped files. [installed-vs-shipped]
+NOTE: recipe optee-examples-4.1.0-r0: task do_compile: Started
+ERROR: optee-client-4.1.0-r0 do_package: Fatal QA errors were found, failing task.
+ERROR: Logfile of failure stored in: /home/trilinux/yocto/build/tmp/work/cortexa57-poky-linux/optee-client/4.1.0/temp/log.do_package.562412
+NOTE: recipe optee-client-4.1.0-r0: task do_package: Failed
+ERROR: Task (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_package) failed with exit code '1'
+NOTE: recipe optee-examples-4.1.0-r0: task do_compile: Succeeded
+NOTE: Tasks Summary: Attempted 5787 tasks of which 5770 didn't need to be rerun and 1 failed.
+
+Summary: 1 task failed:
+  /home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-client_4.1.0.bb:do_package
+    log: /home/trilinux/yocto/build/tmp/work/cortexa57-poky-linux/optee-client/4.1.0/temp/log.do_package.562412
+Summary: There were 2 WARNING messages.
+Summary: There were 2 ERROR messages, returning a non-zero exit code.
+
+real	0m31.736s
+user	0m0.647s
+sys	0m0.310s

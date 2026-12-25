@@ -1,0 +1,12 @@
+# the first block of commands from the README
++ cd /home/trilinux/secure-boot-linux
++ scripts/qemu-run.py --log docs/L4b/logs/12a-readme-hello.log --secure-log docs/L4b/logs/12b-readme-hello-secure.log --cmd 'sleep 5; optee_example_hello_world' --cmd 'systemctl is-active tee-supplicant@teepriv0'
+RESULT: ok (exit 0, 45s)
+log: docs/L4b/logs/12a-readme-hello.log
++ grep 'TA incremented' docs/L4b/logs/12a-readme-hello.log
+TA incremented value to 43
++ grep I/TA docs/L4b/logs/12b-readme-hello-secure.log
+I/TA: Hello World!
+I/TA: Got value: 42 from NW
+I/TA: Increase value to: 43
+I/TA: Goodbye!

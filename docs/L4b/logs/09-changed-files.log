@@ -1,0 +1,5 @@
+# files made on Ubuntu from the application in the image; each must differ from it in exactly one byte
+signed header: 113496 bytes of code, hash 32 bytes at 20, signature 256 bytes at 52, file 113824 bytes
+code: byte 60000 changed, same length
+hash: byte 24 changed, same length
+signature: byte 100 changed, same length
