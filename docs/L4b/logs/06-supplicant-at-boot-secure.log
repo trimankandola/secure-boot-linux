@@ -1,0 +1,56 @@
+I/TC: 
+I/TC: Non-secure external DT found
+I/TC: Embedded DTB found
+I/TC: OP-TEE version: 4.1.0-dev (gcc version 13.5.0 (GCC)) #1 Fri Jan 19 17:14:14 UTC 2024 aarch64
+I/TC: WARNING: This OP-TEE configuration might be insecure!
+I/TC: WARNING: Please check https://optee.readthedocs.io/en/latest/architecture/porting_guidelines.html
+I/TC: Primary CPU initializing
+I/TC: Primary CPU switching to normal world boot
+I/TC: Secondary CPU 1 initializing
+I/TC: Secondary CPU 1 switching to normal world boot
+I/TC: Secondary CPU 2 initializing
+I/TC: Secondary CPU 2 switching to normal world boot
+I/TC: Secondary CPU 3 initializing
+I/TC: Secondary CPU 3 switching to normal world boot
+I/TC: Reserved shared memory is enabled
+I/TC: Dynamic shared memory is enabled
+I/TC: Normal World virtualization support is disabled
+I/TC: Asynchronous notifications are enabled
+I/TC: WARNING (insecure configuration): Failed to get monotonic counter for REE FS, using 0
+I/TC: WARNING (insecure configuration): Failed to commit dirh counter 2
+D/TA:  TA_CreateEntryPoint:39 has been called
+D/TA:  __GP11_TA_OpenSessionEntryPoint:68 has been called
+I/TA: Hello World!
+D/TA:  inc_value:105 has been called
+I/TA: Got value: 42 from NW
+I/TA: Increase value to: 43
+I/TA: Goodbye!
+D/TA:  TA_DestroyEntryPoint:50 has been called
+I/TC: 
+I/TC: Non-secure external DT found
+I/TC: Embedded DTB found
+I/TC: OP-TEE version: 4.1.0-dev (gcc version 13.5.0 (GCC)) #1 Fri Jan 19 17:14:14 UTC 2024 aarch64
+I/TC: WARNING: This OP-TEE configuration might be insecure!
+I/TC: WARNING: Please check https://optee.readthedocs.io/en/latest/architecture/porting_guidelines.html
+I/TC: Primary CPU initializing
+I/TC: Primary CPU switching to normal world boot
+I/TC: Secondary CPU 1 initializing
+I/TC: Secondary CPU 1 switching to normal world boot
+I/TC: Secondary CPU 2 initializing
+I/TC: Secondary CPU 2 switching to normal world boot
+I/TC: Secondary CPU 3 initializing
+I/TC: Secondary CPU 3 switching to normal world boot
+I/TC: Reserved shared memory is enabled
+I/TC: Dynamic shared memory is enabled
+I/TC: Normal World virtualization support is disabled
+I/TC: Asynchronous notifications are enabled
+I/TC: WARNING (insecure configuration): Failed to get monotonic counter for REE FS, using 0
+I/TC: WARNING (insecure configuration): Failed to commit dirh counter 2
+D/TA:  TA_CreateEntryPoint:39 has been called
+D/TA:  __GP11_TA_OpenSessionEntryPoint:68 has been called
+I/TA: Hello World!
+D/TA:  inc_value:105 has been called
+I/TA: Got value: 42 from NW
+I/TA: Increase value to: 43
+I/TA: Goodbye!
+D/TA:  TA_DestroyEntryPoint:50 has been called

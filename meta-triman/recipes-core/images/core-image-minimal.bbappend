@@ -29,3 +29,5 @@ ab_image_version() {
     echo "${AB_IMAGE_VERSION}" > ${IMAGE_ROOTFS}${sysconfdir}/image-version
 }
 ROOTFS_POSTPROCESS_COMMAND:append:qemuarm64-secureboot = " ab_image_version"
+# OP-TEE's helper in Linux (tee-supplicant), and example applications for the secure world
+IMAGE_INSTALL:append:qemuarm64-secureboot = " optee-client optee-examples"

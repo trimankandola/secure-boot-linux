@@ -1,0 +1,286 @@
+# bitbake -R docs/L4b/debug.conf core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1987 .bb files complete (0 cached, 1987 parsed). 3363 targets, 144 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/l4b-optee:52784f22d44145f6b07d47cdde192228099040fd"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 49 Local 5 Mirrors 0 Missed 44 Current 2681 (10% match, 98% complete)
+Removing 44 stale sstate objects for arch qemuarm64_secureboot...done.
+NOTE: Executing Tasks
+NOTE: Running task 2556 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_configure)
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_configure: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_configure: Succeeded
+NOTE: Running task 3575 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_compile)
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_compile: Started
+NOTE: Running task 3811 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_collect_spdx_deps)
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_compile: Succeeded
+NOTE: Running task 5739 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_install)
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_install: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_install: Succeeded
+NOTE: Running task 5740 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_populate_sysroot)
+NOTE: Running task 5741 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_package)
+NOTE: Running task 5742 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_deploy)
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_populate_sysroot: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_deploy: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_package: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_deploy: Succeeded
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 5743 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 5744 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe optee-ftpm-git-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 5745 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_configure)
+NOTE: recipe optee-examples-4.1.0-r0: task do_configure: Started
+NOTE: recipe optee-ftpm-git-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 5746 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_configure)
+NOTE: recipe optee-examples-4.1.0-r0: task do_configure: Succeeded
+NOTE: Running task 5747 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_compile)
+NOTE: recipe optee-ftpm-git-r0: task do_configure: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_compile: Started
+NOTE: recipe optee-ftpm-git-r0: task do_configure: Succeeded
+NOTE: Running task 5748 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_compile)
+NOTE: recipe optee-ftpm-git-r0: task do_compile: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_compile: Succeeded
+NOTE: Running task 5749 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_install)
+NOTE: recipe optee-examples-4.1.0-r0: task do_install: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_install: Succeeded
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_package: Succeeded
+NOTE: Running task 5750 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_packagedata)
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_packagedata: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 5751 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_create_spdx)
+NOTE: Running task 5752 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_package)
+NOTE: Running task 5753 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_package_write_rpm)
+NOTE: Running task 5754 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_package_qa)
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_create_spdx: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_package: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_package_write_rpm: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_package_qa: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5755 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_collect_spdx_deps)
+NOTE: Running task 5756 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_collect_spdx_deps)
+NOTE: Running task 5757 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os-tadevkit_4.1.0.bb:do_create_runtime_spdx)
+NOTE: recipe optee-ftpm-git-r0: task do_collect_spdx_deps: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe optee-ftpm-git-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe optee-examples-4.1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe optee-os-tadevkit-4.1.0-r0: task do_package_qa: Succeeded
+NOTE: recipe optee-examples-4.1.0-r0: task do_package: Succeeded
+NOTE: Running task 5758 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_packagedata)
+NOTE: recipe optee-examples-4.1.0-r0: task do_packagedata: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 5759 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_create_spdx)
+NOTE: Running task 5760 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_package_write_rpm)
+NOTE: Running task 5761 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_package_qa)
+NOTE: recipe optee-examples-4.1.0-r0: task do_create_spdx: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_package_write_rpm: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_package_qa: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5762 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-examples_4.1.0.bb:do_create_runtime_spdx)
+NOTE: recipe optee-examples-4.1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe optee-examples-4.1.0-r0: task do_package_qa: Succeeded
+NOTE: recipe optee-examples-4.1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe optee-examples-4.1.0-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe optee-ftpm-git-r0: task do_compile: Succeeded
+NOTE: Running task 5763 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_install)
+NOTE: recipe optee-ftpm-git-r0: task do_install: Started
+NOTE: recipe optee-ftpm-git-r0: task do_install: Succeeded
+NOTE: Running task 5764 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_package)
+NOTE: Running task 5765 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_populate_sysroot)
+NOTE: Running task 5766 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_deploy)
+NOTE: recipe optee-ftpm-git-r0: task do_populate_sysroot: Started
+NOTE: recipe optee-ftpm-git-r0: task do_deploy: Started
+NOTE: recipe optee-ftpm-git-r0: task do_package: Started
+NOTE: recipe optee-ftpm-git-r0: task do_deploy: Succeeded
+NOTE: recipe optee-ftpm-git-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 5767 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe optee-os-4.1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe optee-ftpm-git-r0: task do_package: Succeeded
+NOTE: Running task 5768 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_packagedata)
+NOTE: recipe optee-os-4.1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 5769 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_configure)
+NOTE: recipe optee-ftpm-git-r0: task do_packagedata: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_configure: Started
+NOTE: recipe optee-ftpm-git-r0: task do_packagedata: Succeeded
+NOTE: Running task 5770 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_create_spdx)
+NOTE: Running task 5771 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_package_write_rpm)
+NOTE: Running task 5772 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_package_qa)
+NOTE: recipe optee-os-4.1.0-r0: task do_configure: Succeeded
+NOTE: Running task 5773 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_compile)
+NOTE: recipe optee-ftpm-git-r0: task do_create_spdx: Started
+NOTE: recipe optee-ftpm-git-r0: task do_package_write_rpm: Started
+NOTE: recipe optee-ftpm-git-r0: task do_package_qa: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_compile: Started
+NOTE: recipe optee-ftpm-git-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5774 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_collect_spdx_deps)
+NOTE: Running task 5775 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee-ftpm/optee-ftpm_git.bb:do_create_runtime_spdx)
+NOTE: recipe optee-ftpm-git-r0: task do_package_qa: Succeeded
+NOTE: recipe optee-os-4.1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe optee-ftpm-git-r0: task do_create_runtime_spdx: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe optee-ftpm-git-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe optee-ftpm-git-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe optee-os-4.1.0-r0: task do_compile: Succeeded
+NOTE: Running task 5776 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_install)
+NOTE: recipe optee-os-4.1.0-r0: task do_install: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_install: Succeeded
+NOTE: Running task 5777 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_package)
+NOTE: Running task 5778 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_populate_sysroot)
+NOTE: Running task 5779 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_deploy)
+NOTE: recipe optee-os-4.1.0-r0: task do_populate_sysroot: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_deploy: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_package: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_deploy: Succeeded
+NOTE: recipe optee-os-4.1.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 5780 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_prepare_recipe_sysroot)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running noexec task 5781 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_configure)
+NOTE: Running task 5782 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_compile)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_compile: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_package: Succeeded
+NOTE: Running task 5783 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_packagedata)
+NOTE: recipe optee-os-4.1.0-r0: task do_packagedata: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 5784 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_create_spdx)
+NOTE: Running task 5785 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_package_write_rpm)
+NOTE: Running task 5786 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_package_qa)
+NOTE: recipe optee-os-4.1.0-r0: task do_create_spdx: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_package_write_rpm: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_package_qa: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_create_spdx: Succeeded
+NOTE: recipe optee-os-4.1.0-r0: task do_package_qa: Succeeded
+NOTE: Running task 5787 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_collect_spdx_deps)
+NOTE: Running task 5788 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-security/optee/optee-os_4.1.0.bb:do_create_runtime_spdx)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_collect_spdx_deps: Started
+NOTE: recipe optee-os-4.1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe optee-os-4.1.0-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe optee-os-4.1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_compile: Succeeded
+NOTE: Running task 5789 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_install)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_install: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_install: Succeeded
+NOTE: Running task 5790 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_package)
+NOTE: Running task 5791 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_populate_sysroot)
+NOTE: Running task 5792 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_deploy)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_populate_sysroot: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_deploy: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_deploy: Succeeded
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 5793 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_prepare_recipe_sysroot)
+NOTE: recipe core-image-minimal-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package: Succeeded
+NOTE: Running task 5794 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_packagedata)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_packagedata: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_packagedata: Succeeded
+NOTE: Running task 5795 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_create_spdx)
+NOTE: Running task 5796 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_package_write_rpm)
+NOTE: Running task 5797 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_package_qa)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_create_spdx: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package_write_rpm: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package_qa: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5798 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_collect_spdx_deps)
+NOTE: Running task 5799 of 5819 (/home/trilinux/yocto/meta-arm/meta-arm/recipes-bsp/trusted-firmware-a/trusted-firmware-a_2.10.4.bb:do_create_runtime_spdx)
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package_qa: Succeeded
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_create_runtime_spdx: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe trusted-firmware-a-2.10.4-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 5800 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_create_spdx)
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_spdx: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5801 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_create_runtime_spdx)
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5802 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Succeeded
+NOTE: Running task 5803 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_flush_pseudodb)
+NOTE: Running task 5804 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_write_qemuboot_conf)
+NOTE: recipe core-image-minimal-1.0-r0: task do_flush_pseudodb: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_flush_pseudodb: Succeeded
+NOTE: Running task 5805 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_qa)
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_qemuboot_conf: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_qemuboot_conf: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_qa: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_qa: Succeeded
+NOTE: Running task 5806 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image: Succeeded
+NOTE: Running task 5807 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_ext4)
+NOTE: Running task 5808 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_write_wks_template)
+NOTE: Running task 5809 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs_wicenv)
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_wks_template: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_wks_template: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_ext4: Started
+NOTE: Running task 5810 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_tar)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs_wicenv: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs_wicenv: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_tar: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_tar: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_ext4: Succeeded
+NOTE: Running task 5811 of 5819 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image: Succeeded
+NOTE: Running task 5812 of 5819 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_cpio)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_cpio: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_cpio: Succeeded
+NOTE: Running task 5813 of 5819 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_complete)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_complete: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_complete: Succeeded
+NOTE: Running task 5814 of 5819 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_compile)
+NOTE: recipe signed-fit-1.0-r0: task do_compile: Started
+NOTE: recipe signed-fit-1.0-r0: task do_compile: Succeeded
+NOTE: Running task 5815 of 5819 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_deploy)
+NOTE: recipe signed-fit-1.0-r0: task do_deploy: Started
+NOTE: recipe signed-fit-1.0-r0: task do_deploy: Succeeded
+NOTE: Running task 5816 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_wic)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_wic: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_wic: Succeeded
+NOTE: Running task 5817 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_complete)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_complete: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_complete: Succeeded
+NOTE: Running task 5818 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_populate_lic_deploy)
+NOTE: recipe core-image-minimal-1.0-r0: task do_populate_lic_deploy: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_populate_lic_deploy: Succeeded
+NOTE: Running noexec task 5819 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_build)
+NOTE: Tasks Summary: Attempted 5819 tasks of which 5735 didn't need to be rerun and all succeeded.
+
+Summary: There were 2 WARNING messages.
+
+real	3m4.605s
+user	0m0.944s
+sys	0m0.228s

@@ -165,9 +165,14 @@ def stop(child):
     child.close(force=True)
 
 
+def clean(text):
+    return ANSI.sub("", text).replace("\r", "").replace("\b", "")
+
+
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--log", required=True, help="where to save the console log")
+    p.add_argument("--secure-log", help="where to save the secure world's console (OP-TEE and its applications)")
     p.add_argument("--image", default="core-image-minimal", help="image recipe name")
     p.add_argument("--yocto", default=os.path.expanduser("~/yocto"), help="folder with poky/ and build/")
     p.add_argument("--cmd", action="append", default=[], help="Linux command (repeatable); after 'reboot', log in again")
@@ -214,6 +219,10 @@ def main():
             sys.exit(f"{args.flash} must be exactly {FLASH_SIZE} bytes")
         # snapshot=off: keep environment writes even when disk writes are discarded
         params.append("-drive if=pflash,unit=1,format=raw,snapshot=off,file=" + os.path.abspath(args.flash))
+    if args.secure_log:
+        os.makedirs(os.path.dirname(os.path.abspath(args.secure_log)), exist_ok=True)
+        # The first serial port belongs to the normal world, the second to the secure world.
+        params.append("-serial mon:stdio -serial file:" + os.path.abspath(args.secure_log))
     if params:
         runqemu.append("qemuparams=" + " ".join(params))
     shell = f'cd "{args.yocto}" && . poky/oe-init-build-env build >/dev/null && exec runqemu "$@"'
@@ -246,11 +255,16 @@ def main():
 
     result = f"RESULT: {result} (exit {code}, {time.monotonic() - start:.0f}s)"
     with open(raw_path, encoding="utf-8", newline="") as raw:
-        console = ANSI.sub("", raw.read()).replace("\r", "").replace("\b", "")
+        console = clean(raw.read())
     with open(args.log, "w", encoding="utf-8", newline="\n") as log:
         log.write(f"# {datetime.datetime.now():%Y-%m-%d %H:%M:%S} qemu-run.py {' '.join(sys.argv[1:])}\n")
         log.write(f"{console}\n# {result}\n")
     os.remove(raw_path)
+    if args.secure_log and os.path.exists(args.secure_log):
+        with open(args.secure_log, encoding="utf-8", errors="replace", newline="") as f:
+            secure = clean(f.read())
+        with open(args.secure_log, "w", encoding="utf-8", newline="\n") as f:
+            f.write(secure)
     print(f"{result}\nlog: {args.log}")
     return code
 

@@ -35,7 +35,7 @@ flowchart LR
 - [ ] L3 follow-up: put the device tree inside the signed FIT (the default boot path already loads only the signed FIT, see [docs/AB](docs/AB/README.md))
 - [x] L3b: dm-verity read-only root filesystem, with the root hash of each A/B slot under the FIT signature; a changed byte is caught when it is read (see [docs/L3b](docs/L3b/README.md))
 - [x] L4: fscrypt-encrypted folder on `/data`, unlocked at boot; cve-check report with five CVEs judged against the real build; SBOM (see [docs/L4](docs/L4/README.md))
-- [ ] L4b: OP-TEE hello-world Trusted Application
+- [x] L4b: a program on Linux calls a Trusted Application inside OP-TEE; changed applications are refused (see [docs/L4b](docs/L4b/README.md))
 - [ ] L5: C++17 lock-free SPSC ring buffer over POSIX shared memory, built with Bazel, tested with gtest, latency benchmark
 - [ ] L6: Linux platform driver with a device-tree binding, IRQ handler and char-device/ioctl interface, as a Yocto kernel-module recipe
 - [x] A/B update with bootcount / bootlimit / altbootcmd rollback: a failing service, a kernel panic and a refused kernel each go back to the old slot (see [docs/AB](docs/AB/README.md))

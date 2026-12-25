@@ -1,0 +1,24 @@
+I/TC: 
+I/TC: Non-secure external DT found
+I/TC: Embedded DTB found
+I/TC: OP-TEE version: 4.1.0-dev (gcc version 13.5.0 (GCC)) #1 Fri Jan 19 17:14:14 UTC 2024 aarch64
+I/TC: WARNING: This OP-TEE configuration might be insecure!
+I/TC: WARNING: Please check https://optee.readthedocs.io/en/latest/architecture/porting_guidelines.html
+I/TC: Primary CPU initializing
+I/TC: Primary CPU switching to normal world boot
+I/TC: Secondary CPU 1 initializing
+I/TC: Secondary CPU 1 switching to normal world boot
+I/TC: Secondary CPU 2 initializing
+I/TC: Secondary CPU 2 switching to normal world boot
+I/TC: Secondary CPU 3 initializing
+I/TC: Secondary CPU 3 switching to normal world boot
+I/TC: Reserved shared memory is enabled
+I/TC: Dynamic shared memory is enabled
+I/TC: Normal World virtualization support is disabled
+I/TC: Asynchronous notifications are enabled
+I/TC: WARNING (insecure configuration): Failed to get monotonic counter for REE FS, using 0
+I/TC: WARNING (insecure configuration): Failed to commit dirh counter 2
+E/LD:  init_elf:494 sys_open_ta_bin(8aaaf200-2450-11e4-abe2-0002a5d5c51b)
+E/TC:? 0 ldelf_init_with_ldelf:152 ldelf failed with res: 0xffff0008
+D/TA:  random_number_generate:74 has been called
+I/TA: Generating random data over 16 bytes.
