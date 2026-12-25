@@ -22,3 +22,4 @@ ipc/bazel-*
 .claude/
 /CLAUDE.md
 /docs/sprint/
+__pycache__/

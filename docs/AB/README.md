@@ -4,7 +4,9 @@
 
 The disk holds two complete systems, slot A and slot B. An update is written to the slot that is not running, and U-Boot then tries it. If Linux does not confirm that it is healthy within three boots, U-Boot goes back to the old slot. Each slot has its own signed kernel, and U-Boot's default boot no longer starts an unsigned one.
 
-This is not an "OTA" update: the new image comes from a second disk attached to QEMU, not over a network.
+This is not an "OTA" update: the new images come from extra disks attached to QEMU, not over a network.
+
+> **Changed since this lab:** [L3b](../L3b/README.md) moved the signed kernel out of the root filesystem into a boot partition for each slot, and `ab-update` now writes both. The text and commands here describe the current state. The logs below are from the first version, where one image held both.
 
 ## How it works
 
@@ -22,18 +24,18 @@ flowchart TD
   LIMIT -->|yes: altbootcmd| BACK["boot_slot=A, upgrade_available=0<br/>slot A boots"]
 ```
 
-1. **Disk:** `rootA` and `rootB` (256 MB each) and `data` (128 MB), which both slots share. There is no boot partition, because the default one held an unsigned kernel.
+1. **Disk:** each slot has a boot partition with its signed kernel (`bootA`, `bootB`, 64 MB each) and a root partition (`rootA`, `rootB`, 256 MB each). Both slots share `data` (128 MB).
 2. **U-Boot's settings** live in flash, in two copies, so the counter survives resets and power-offs.
-3. **`ab-update`** checks the image's checksum, writes the other slot, reads it back, and changes the settings last, in one write. A power cut before that leaves the old slot in charge.
+3. **`ab-update`** checks the checksums of both images, writes them to the other slot, reads them back, and changes the settings last, in one write. A power cut before that leaves the old slot in charge.
 4. **U-Boot counts before it starts the kernel**, because a kernel that crashes cannot count its own failure. It counts only while `upgrade_available=1`.
-5. **`boot-ok`** runs last. It checks that no service failed, that `/data` is mounted and that Linux runs from `boot_slot`. Then it ends the trial. During an update it reboots an unhealthy system.
+5. **`boot-ok`** runs last. It checks that no service failed, that `/data` is mounted, that Linux runs from `boot_slot` and that dm-verity is on. Then it ends the trial. During an update it reboots an unhealthy system.
 6. **`panic=5`** comes from U-Boot's command line, so a slot cannot remove it.
 7. **Only signed kernels:** the boot script refuses to boot if U-Boot has no required public key, and the old `uImage` format, which has no signature, is turned off.
 
 | Part | File |
 |---|---|
 | Slot logic | [ab-boot.env](../../meta-triman/recipes-bsp/u-boot/files/ab-boot.env) |
-| Disk layout | [ab-qemuarm64.wks](../../meta-triman/wic/ab-qemuarm64.wks) |
+| Disk layout | [ab-qemuarm64.wks.in](../../meta-triman/wic/ab-qemuarm64.wks.in) |
 | Signed kernel | [signed-fit_1.0.bb](../../meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb) |
 | Update, health check | [ab-update.sh](../../meta-triman/recipes-bsp/boot-ok/files/ab-update.sh), [boot-ok.sh](../../meta-triman/recipes-bsp/boot-ok/files/boot-ok.sh) |
 
@@ -44,6 +46,9 @@ You need the signing key and `qemu-key.dtb` from [L3](../L3/README.md) in `~/lab
 ```
 INIT_MANAGER = "systemd"
 FIT_SIGN_KEYDIR = "/home/<you>/lab3/keys"
+IMAGE_CLASSES += "dm-verity-img"
+DM_VERITY_IMAGE = "core-image-minimal"
+DM_VERITY_IMAGE_TYPE = "ext4"
 ```
 
 Build version 2 as the update, then version 1 as the device's system:
@@ -52,7 +57,8 @@ Build version 2 as the update, then version 1 as the device's system:
 mkdir -p ~/lab-ab && echo 'AB_IMAGE_VERSION = "2"' > ~/lab-ab/version2.conf
 cd ~/yocto && source poky/oe-init-build-env build
 bitbake -R ~/lab-ab/version2.conf core-image-minimal
-cp tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs.ext4 ~/lab-ab/update.ext4
+cp tmp/deploy/images/qemuarm64-secureboot/fitImage ~/lab-ab/boot.img
+cp tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs.ext4.verity ~/lab-ab/root.img
 bitbake core-image-minimal
 ```
 
@@ -61,10 +67,12 @@ Install the update, reboot into it and check it:
 ```bash
 cd ~/secure-boot-linux
 head -c 64M /dev/zero | tr '\0' '\377' > ~/lab-ab/demo.flash     # blank flash
-SUM=$(sha256sum < ~/lab-ab/update.ext4 | cut -d' ' -f1)
+BOOT=$(sha256sum < ~/lab-ab/boot.img | cut -d' ' -f1)
+ROOT=$(sha256sum < ~/lab-ab/root.img | cut -d' ' -f1)
+disk() { echo "-drive file=$1,if=virtio,format=raw,readonly=on"; }
 scripts/qemu-run.py --log good-update.log --flash ~/lab-ab/demo.flash --cmd-timeout 100 \
-  --qemu-params "-drive file=$HOME/lab-ab/update.ext4,if=virtio,format=raw,readonly=on" \
-  --cmd "ab-update /dev/vdb $SUM" --cmd reboot --cmd 'sleep 30' \
+  --qemu-params "$(disk ~/lab-ab/boot.img) $(disk ~/lab-ab/root.img)" \
+  --cmd "ab-update /dev/vdb $BOOT /dev/vdc $ROOT" --cmd reboot --cmd 'sleep 30' \
   --cmd 'cat /etc/image-version' --cmd 'fw_printenv boot_slot upgrade_available bootcount'
 ```
 
@@ -76,7 +84,7 @@ For a rollback, break the update first and tell the harness to expect three more
 |---|---|---|---|
 | Good update, A to B | version 2 boots, count returns to 0 | count 1, confirmed, 0 | [34a](logs/34a-update-a-to-b.log), [34b](logs/34b-boots-b-then-update-to-a.log) |
 | Good update, B to A | same | same; the file in `/data` is still there | [34c](logs/34c-boots-a-version-2.log) |
-| The commands above, with a real `reboot` | version 2 in slot B, confirmed | as expected | [37](logs/37-readme-commands.log) |
+| The commands above, with a real `reboot` | version 2 in slot B, confirmed | as expected | [37](logs/37-readme-commands.log) (first version), [17a](../L3b/logs/17a-readme-update.log) (current) |
 | Update with a failing service | back to A after three tries | count 1, 2, 3, then slot A | [36a](logs/36a-rollback-unhealthy-service.log) |
 | Update with a broken init | same, by kernel panic | count 1, 2, 3, then slot A | [36b](logs/36b-rollback-bad-init.log) |
 | Update with a changed kernel | refused three times, then back to A | `Bad Data Hash` three times, then slot A | [28c](logs/28c-update-fails-rollback.log) |
@@ -114,7 +122,8 @@ A signature does not replace this. Both broken updates had a genuine signed kern
 
 ## Next steps
 
-- Protect the root filesystem with dm-verity and put its hash under the FIT signature. Today only the kernel is signed, and the slot named on the command line is not checked.
+- Done in [L3b](../L3b/README.md): the root filesystem is protected by dm-verity, with its root hash under the FIT signature.
+- Count failed boots outside an update too. Today a slot that breaks later restarts forever.
 - Sign the update package. The checksum catches damage, not a malicious image.
 - Start a hardware watchdog in U-Boot, so that a system that hangs is reset and counted.
 - Protect U-Boot's settings and prompt: whoever can write the flash or use the console can change the boot command.
