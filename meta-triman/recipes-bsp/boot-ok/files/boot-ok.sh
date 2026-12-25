@@ -19,6 +19,9 @@ failed=$(systemctl list-units --state=failed --plain --no-legend | cut -d' ' -f1
 [ -z "$failed" ] || fail "failed units: $failed"
 grep -q " /data ext4 rw" /proc/mounts || fail "/data is not mounted"
 grep -q "root=PARTLABEL=root$slot " /proc/cmdline || fail "not running from slot $slot"
+# "V" means that no block read so far was corrupted
+grep -q "^/dev/mapper/rootfs / " /proc/mounts || fail "the root filesystem is not checked by dm-verity"
+dmsetup status rootfs | grep -q " verity V" || fail "dm-verity found a corrupted block"
 
 if [ "$trial" = 1 ]; then
     # One write for both settings, so a power cut cannot leave only one of them changed
