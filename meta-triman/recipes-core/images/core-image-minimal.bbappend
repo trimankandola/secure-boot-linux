@@ -3,6 +3,8 @@
 IMAGE_INSTALL:append:qemuarm64-secureboot = " boot-ok"
 # For veritysetup, to show the state of dm-verity
 IMAGE_INSTALL:append:qemuarm64-secureboot = " cryptsetup"
+# Unlocks the encrypted folder /data/secure (brings fscryptctl)
+IMAGE_INSTALL:append:qemuarm64-secureboot = " data-unlock"
 # Leave out the unsigned kernel that the kernel package recommends
 PACKAGE_EXCLUDE:append:qemuarm64-secureboot = " kernel-image-*"
 

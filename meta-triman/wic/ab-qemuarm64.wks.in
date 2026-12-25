@@ -2,10 +2,11 @@
 # The FIT is written raw, without a filesystem, so U-Boot does not have to read a filesystem that nobody has verified.
 # The root filesystem comes with its dm-verity hash tree; the initramfs in the FIT holds the root hash.
 # Slots have a fixed, equal size so that an update built for one always fits the other.
+# "encrypt" lets ext4 hold encrypted folders. It encrypts nothing by itself.
 bootloader --ptable gpt
 
 part --ondisk=vda --align 1024 --fixed-size=64M  --source rawcopy --sourceparams="file=${DEPLOY_DIR_IMAGE}/fitImage" --part-name bootA
 part --ondisk=vda --align 1024 --fixed-size=64M  --source rawcopy --sourceparams="file=${DEPLOY_DIR_IMAGE}/fitImage" --part-name bootB
 part --ondisk=vda --align 1024 --fixed-size=256M --source rawcopy --sourceparams="file=${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.ext4.verity" --part-name rootA
 part --ondisk=vda --align 1024 --fixed-size=256M --source rawcopy --sourceparams="file=${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.ext4.verity" --part-name rootB
-part --ondisk=vda --align 1024 --fixed-size=128M --fstype=ext4 --label data --part-name data
+part --ondisk=vda --align 1024 --fixed-size=128M --fstype=ext4 --label data --part-name data --mkfs-extraopts="-i 8192 -O encrypt"

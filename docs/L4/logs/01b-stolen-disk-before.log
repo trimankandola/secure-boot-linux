@@ -1,0 +1,9 @@
+# the raw data partition, read on Ubuntu without mounting it and without any password
+partition starts at sector 1312768
+home-address.txt: found 3 time(s)
+FAKE-SECRET-KEPT: found 1 time(s)
+old-trips.txt: found 1 time(s)
+FAKE-SECRET-DELETED: found 1 time(s)
+
+FAKE-SECRET-DELETED pin=5678
+FAKE-SECRET-KEPT pin=1234

@@ -1,0 +1,35 @@
+# version 4: bitbake -R /home/trilinux/lab-l4/version4.conf core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+NOTE: Tasks Summary: Attempted 5783 tasks of which 5743 didn't need to be rerun and all succeeded.
+Summary: There were 2 WARNING messages.
+image-version: 4
+keydisk=/dev/disk/by-id/virtio-datakey-renamed
+16:13:52
+# version 5: bitbake -R /home/trilinux/lab-l4/version5.conf core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+NOTE: Tasks Summary: Attempted 5783 tasks of which 5748 didn't need to be rerun and all succeeded.
+Summary: There were 2 WARNING messages.
+image-version: 5
+keydisk=/dev/disk/by-id/virtio-datakey-renamed
+        fail "no key during an update, $dir stays locked"
+16:15:54
+# version 2: bitbake -R /home/trilinux/lab-l4/version2.conf core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+NOTE: Tasks Summary: Attempted 5783 tasks of which 5748 didn't need to be rerun and all succeeded.
+Summary: There were 2 WARNING messages.
+image-version: 2
+keydisk=/dev/disk/by-id/virtio-datakey
+        fail "no key during an update, $dir stays locked"
+16:17:33
+# version 1: bitbake  core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+NOTE: Tasks Summary: Attempted 5783 tasks of which 5765 didn't need to be rerun and all succeeded.
+Summary: There were 2 WARNING messages.
+image-version: 1
+keydisk=/dev/disk/by-id/virtio-datakey
+        fail "no key during an update, $dir stays locked"
+16:19:14

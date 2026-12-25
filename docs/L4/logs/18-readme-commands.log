@@ -1,0 +1,14 @@
+# the first block of commands from the README
++ cd /home/trilinux/secure-boot-linux
++ mkdir -p /home/trilinux/lab-l4
++ umask 077
++ head -c 64 /dev/urandom
++ truncate -s 4096 /home/trilinux/lab-l4/demo-key.img
++ cp --sparse=always /home/trilinux/yocto/build/tmp/deploy/images/qemuarm64-secureboot/core-image-minimal-qemuarm64-secureboot.rootfs.wic /home/trilinux/lab-l4/demo.wic
++ scripts/qemu-run.py --log docs/L4/logs/18a-readme-encrypt.log --disk /home/trilinux/lab-l4/demo.wic --persist --qemu-params '-drive file=/home/trilinux/lab-l4/demo-key.img,if=none,id=datakey,format=raw,readonly=on -device virtio-blk-pci,drive=datakey,serial=datakey,addr=0x10' --cmd 'sleep 10; echo
+RESULT: ok (exit 0, 55s)
+log: docs/L4/logs/18a-readme-encrypt.log
++ grep -c SECRET-ONE /home/trilinux/lab-l4/demo.wic
+0
++ grep -c PLAIN-TWO /home/trilinux/lab-l4/demo.wic
+1
