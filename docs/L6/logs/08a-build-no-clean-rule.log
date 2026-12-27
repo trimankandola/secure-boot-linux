@@ -1,0 +1,75 @@
+# bitbake core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 3363 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1988 .bb files complete (1987 cached, 1 parsed). 3364 targets, 144 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/l6-driver:1ccbde9e743d06e7753a7c4c7eed654ffbfe6c8d"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 22 Local 9 Mirrors 0 Missed 13 Current 2726 (40% match, 99% complete)
+Removing 13 stale sstate objects for arch qemuarm64_secureboot...done.
+NOTE: Executing Tasks
+NOTE: Running task 3221 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_fetch)
+NOTE: recipe triman-demo-1.0-r0: task do_fetch: Started
+NOTE: recipe triman-demo-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 3374 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_unpack)
+NOTE: recipe triman-demo-1.0-r0: task do_unpack: Started
+NOTE: recipe triman-demo-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 3561 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_patch)
+NOTE: recipe triman-demo-1.0-r0: task do_patch: Started
+NOTE: recipe triman-demo-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 3886 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_deploy_source_date_epoch)
+NOTE: Running task 3904 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe triman-demo-1.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe triman-demo-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe triman-demo-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 4116 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_configure)
+NOTE: recipe triman-demo-1.0-r0: task do_configure: Started
+ERROR: triman-demo-1.0-r0 do_configure: oe_runmake failed
+ERROR: triman-demo-1.0-r0 do_configure: ExecutionError('/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/temp/run.do_configure.767299', 1, None, None)
+ERROR: Logfile of failure stored in: /home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/temp/log.do_configure.767299
+Log data follows:
+| DEBUG: Executing python function extend_recipe_sysroot
+| NOTE: Direct dependencies are ['/home/trilinux/yocto/poky/meta/recipes-core/glibc/glibc_2.39.bb:do_populate_sysroot', '/home/trilinux/yocto/poky/meta/recipes-devtools/binutils/binutils-cross_2.42.bb:do_populate_sysroot', '/home/trilinux/yocto/poky/meta/recipes-devtools/gcc/gcc-cross_13.5.bb:do_populate_sysroot', '/home/trilinux/yocto/poky/meta/recipes-devtools/gcc/gcc-runtime_13.5.bb:do_populate_sysroot', '/home/trilinux/yocto/poky/meta/recipes-devtools/gcc/libgcc_13.5.bb:do_populate_sysroot', '/home/trilinux/yocto/poky/meta/recipes-devtools/quilt/quilt-native_0.67.bb:do_populate_sysroot', '/home/trilinux/yocto/poky/meta/recipes-kernel/kern-tools/kern-tools-native_git.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-connectivity/openssl/openssl_3.5.8.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-core/util-linux/util-linux_2.39.3.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-devtools/bison/bison_3.8.2.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-devtools/elfutils/elfutils_0.191.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-devtools/patch/patch_2.7.6.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-devtools/pkgconfig/pkgconfig_git.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-devtools/pseudo/pseudo_git.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/bc/bc_1.07.1.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-extended/xz/xz_5.4.7.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-kernel/kmod/kmod_31.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-support/gmp/gmp_6.3.0.bb:do_populate_sysroot', 'virtual:native:/home/trilinux/yocto/poky/meta/recipes-support/libmpc/libmpc_1.3.1.bb:do_populate_sysroot']
+| NOTE: Installed into sysroot: []
+| NOTE: Skipping as already exists in sysroot: ['gettext-minimal-native', 'glibc', 'binutils-cross-aarch64', 'cmake-native', 'gcc-cross-aarch64', 'gcc-runtime', 'libgcc', 'libtool-native', 'm4-native', 'quilt-native', 'texinfo-dummy-native', 'kern-tools-native', 'linux-libc-headers', 'openssl-native', 'expat-native', 'ncurses-native', 'readline-native', 'util-linux-libuuid-native', 'util-linux-native', 'zlib-native', 'bison-native', 'elfutils-native', 'flex-native', 'git-native', 'gnu-config-native', 'libedit-native', 'make-native', 'patch-native', 'perl-native', 'pkgconfig-native', 'pseudo-native', 'python3-native', 'bc-native', 'bzip2-native', 'libarchive-native', 'libidn2-native', 'libnsl2-native', 'libtirpc-native', 'xz-native', 'zstd-native', 'kmod-native', 'acl-native', 'attr-native', 'ca-certificates-native', 'curl-native', 'gdbm-native', 'gmp-native', 'gnutls-native', 'libtasn1-native', 'libcap-ng-native', 'libcap-native', 'libffi-native', 'libgcrypt-native', 'libgpg-error-native', 'libmicrohttpd-native', 'libmpc-native', 'libpcre2-native', 'libunistring-native', 'mpfr-native', 'nettle-native', 'sqlite3-native']
+| DEBUG: Python function extend_recipe_sysroot finished
+| DEBUG: Executing shell function do_configure
+| NOTE: make KERNEL_SRC=/home/trilinux/yocto/build/tmp/work-shared/qemuarm64-secureboot/kernel-source clean
+| make: *** No rule to make target 'clean'.  Stop.
+| ERROR: oe_runmake failed
+| WARNING: exit code 1 from a shell command.
+NOTE: recipe triman-demo-1.0-r0: task do_configure: Failed
+ERROR: Task (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_configure) failed with exit code '1'
+NOTE: Tasks Summary: Attempted 4392 tasks of which 4386 didn't need to be rerun and 1 failed.
+
+Summary: 1 task failed:
+  /home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_configure
+    log: /home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/temp/log.do_configure.767299
+Summary: There were 2 WARNING messages.
+Summary: There were 2 ERROR messages, returning a non-zero exit code.
+
+real	0m47.981s
+user	0m1.912s
+sys	0m0.605s

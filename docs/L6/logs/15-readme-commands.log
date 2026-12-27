@@ -1,0 +1,10 @@
+# the first commands from the README; full log: 15a-readme-wait.log
+interrupt 1, woken up 2523 us later, missed 0
+ 40:          1          0          0          0 9030000.pl061   3 Edge      demo
+PASS: Driver.ReadWithoutAnEventDoesNotBlockWhenAskedNotTo
+PASS: Driver.ReadIntoATooSmallBufferIsRefused
+PASS: Driver.CountIsNotWrittenToABadAddress
+PASS: Driver.UnknownCommandsAreRefused
+PASS: Driver.ResetNeedsAFileOpenedForWriting
+PASS: Driver.WritingAndSeekingAreRefused
+TOTAL: 1 FAIL: 0

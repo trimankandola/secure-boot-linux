@@ -1,0 +1,66 @@
+--- triman-demo.c
++++ the simple driver, for the test in step 5 only
+@@ -39,18 +39,6 @@
+ 	u64 seen;		/* number of the last interrupt this file has reported */
+ };
+ 
+-static void triman_demo_free(struct kref *users)
+-{
+-	kfree(container_of(users, struct triman_demo, users));
+-}
+-
+-static void triman_demo_put(void *data)
+-{
+-	struct triman_demo *demo = data;
+-
+-	kref_put(&demo->users, triman_demo_free);
+-}
+-
+ /*
+  * Runs at once, on top of whatever the CPU was doing, with interrupts off on this CPU. It must not sleep.
+  * It counts here and not in the thread: two quick interrupts may start the thread only once.
+@@ -98,7 +86,6 @@
+ 	reader = kzalloc(sizeof(*reader), GFP_KERNEL);
+ 	if (!reader)
+ 		return -ENOMEM;
+-	kref_get(&demo->users);
+ 	reader->demo = demo;
+ 	spin_lock_irq(&demo->lock);
+ 	reader->seen = demo->number;	/* only interrupts from now on */
+@@ -111,7 +98,6 @@
+ {
+ 	struct triman_demo_reader *reader = file->private_data;
+ 
+-	triman_demo_put(reader->demo);
+ 	kfree(reader);
+ 	return 0;
+ }
+@@ -211,16 +197,11 @@
+ 	struct triman_demo *demo;
+ 	int irq, ret;
+ 
+-	/* Not devm_kzalloc: a program may still have the file open after the device is gone */
+-	demo = kzalloc(sizeof(*demo), GFP_KERNEL);
++	demo = devm_kzalloc(dev, sizeof(*demo), GFP_KERNEL);
+ 	if (!demo)
+ 		return -ENOMEM;
+-	kref_init(&demo->users);
+ 	spin_lock_init(&demo->lock);
+ 	init_waitqueue_head(&demo->wait);
+-	ret = devm_add_action_or_reset(dev, triman_demo_put, demo);
+-	if (ret)
+-		return ret;
+ 
+ 	irq = platform_get_irq(pdev, 0);	/* prints its own error */
+ 	if (irq < 0)
+@@ -251,10 +232,6 @@
+ 	struct triman_demo *demo = platform_get_drvdata(pdev);
+ 
+ 	misc_deregister(&demo->misc);	/* nobody can open it any more */
+-	spin_lock_irq(&demo->lock);
+-	demo->gone = true;
+-	spin_unlock_irq(&demo->lock);
+-	wake_up_interruptible(&demo->wait);	/* waiting programs get ENODEV */
+ 	dev_info(&pdev->dev, "removed\n");
+ }
+ 

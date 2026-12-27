@@ -1,0 +1,204 @@
+# bitbake core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 3363 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1988 .bb files complete (1987 cached, 1 parsed). 3364 targets, 144 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/l6-driver:1ccbde9e743d06e7753a7c4c7eed654ffbfe6c8d"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 33 Local 9 Mirrors 0 Missed 24 Current 2715 (27% match, 99% complete)
+Removing 1 stale sstate objects for arch qemuarm64_secureboot...done.
+NOTE: Executing Tasks
+NOTE: Running task 2949 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_recipe_qa)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_recipe_qa: Started
+NOTE: Running task 3211 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_recipe_qa)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 3238 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_fetch)
+NOTE: recipe triman-demo-1.0-r0: task do_recipe_qa: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_fetch: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 3383 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_unpack)
+NOTE: recipe triman-demo-1.0-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 3446 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_fetch)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_unpack: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 3535 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 3536 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_patch)
+NOTE: recipe triman-demo-1.0-r0: task do_fetch: Started
+NOTE: recipe triman-demo-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 3569 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_unpack)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_patch: Started
+NOTE: recipe triman-demo-1.0-r0: task do_unpack: Started
+NOTE: recipe triman-demo-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 3703 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_patch)
+NOTE: recipe triman-demo-1.0-r0: task do_patch: Started
+NOTE: Running task 3900 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe triman-demo-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 3939 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_deploy_source_date_epoch)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 4029 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_deploy_source_date_epoch)
+NOTE: recipe triman-demo-1.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe triman-demo-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe make-mod-scripts-1.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 4312 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_configure)
+NOTE: Running task 4418 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_collect_spdx_deps)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_configure: Started
+NOTE: Running task 4517 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_collect_spdx_deps)
+NOTE: recipe triman-demo-1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe triman-demo-1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe make-mod-scripts-1.0-r0: task do_collect_spdx_deps: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: Running task 5530 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_populate_lic)
+NOTE: Running task 5534 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_populate_lic)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_populate_lic: Started
+NOTE: recipe triman-demo-1.0-r0: task do_populate_lic: Started
+NOTE: Running task 5717 of 5853 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_flush_pseudodb)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_populate_lic: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5746 of 5853 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_write_qemuboot_conf)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_flush_pseudodb: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_flush_pseudodb: Succeeded
+NOTE: Running task 5817 of 5853 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_qa)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_write_qemuboot_conf: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_write_qemuboot_conf: Succeeded
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_qa: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_qa: Succeeded
+NOTE: recipe make-mod-scripts-1.0-r0: task do_configure: Succeeded
+NOTE: Running task 5818 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_compile)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_compile: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_compile: Succeeded
+NOTE: Running task 5819 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_configure)
+NOTE: Running task 5820 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_install)
+NOTE: recipe triman-demo-1.0-r0: task do_configure: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_install: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_install: Succeeded
+NOTE: Running task 5821 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_package)
+NOTE: recipe triman-demo-1.0-r0: task do_configure: Succeeded
+NOTE: Running task 5822 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_compile)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_package: Started
+NOTE: recipe triman-demo-1.0-r0: task do_compile: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_package: Succeeded
+NOTE: Running task 5823 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_packagedata)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_packagedata: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 5824 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_create_spdx)
+NOTE: Running task 5825 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_package_write_rpm)
+NOTE: Running task 5826 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_package_qa)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_create_spdx: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_package_write_rpm: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_package_qa: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5827 of 5853 (/home/trilinux/yocto/poky/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb:do_create_runtime_spdx)
+NOTE: recipe make-mod-scripts-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe make-mod-scripts-1.0-r0: task do_package_qa: Succeeded
+NOTE: recipe make-mod-scripts-1.0-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe make-mod-scripts-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_compile: Succeeded
+NOTE: Running task 5828 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_install)
+NOTE: recipe triman-demo-1.0-r0: task do_install: Started
+NOTE: recipe triman-demo-1.0-r0: task do_install: Succeeded
+NOTE: Running task 5829 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_package)
+NOTE: recipe triman-demo-1.0-r0: task do_package: Started
+NOTE: recipe triman-demo-1.0-r0: task do_package: Succeeded
+NOTE: Running task 5830 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_packagedata)
+NOTE: recipe triman-demo-1.0-r0: task do_packagedata: Started
+NOTE: recipe triman-demo-1.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 5831 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_create_spdx)
+NOTE: Running task 5832 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_package_write_rpm)
+NOTE: Running task 5833 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_package_qa)
+NOTE: recipe triman-demo-1.0-r0: task do_create_spdx: Started
+NOTE: recipe triman-demo-1.0-r0: task do_package_write_rpm: Started
+NOTE: recipe triman-demo-1.0-r0: task do_package_qa: Started
+NOTE: recipe triman-demo-1.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5834 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_create_runtime_spdx)
+NOTE: Running task 5835 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_create_runtime_spdx)
+NOTE: recipe triman-demo-1.0-r0: task do_package_qa: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe triman-demo-1.0-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5836 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Succeeded
+NOTE: Running task 5837 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_flush_pseudodb)
+NOTE: Running task 5838 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_write_qemuboot_conf)
+NOTE: recipe core-image-minimal-1.0-r0: task do_flush_pseudodb: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_flush_pseudodb: Succeeded
+NOTE: Running task 5839 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_qa)
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_qemuboot_conf: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_qemuboot_conf: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_qa: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_qa: Succeeded
+NOTE: Running task 5840 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image: Succeeded
+NOTE: Running task 5841 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_ext4)
+NOTE: Running task 5842 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_write_wks_template)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_ext4: Started
+NOTE: Running task 5843 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs_wicenv)
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_wks_template: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_write_wks_template: Succeeded
+NOTE: Running task 5844 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_tar)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs_wicenv: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs_wicenv: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_tar: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_tar: Succeeded
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_ext4: Succeeded
+NOTE: Running task 5845 of 5853 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image: Succeeded
+NOTE: Running task 5846 of 5853 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_cpio)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_cpio: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_cpio: Succeeded
+NOTE: Running task 5847 of 5853 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_image_complete)
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_complete: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_image_complete: Succeeded
+NOTE: Running task 5848 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_compile)
+NOTE: recipe signed-fit-1.0-r0: task do_compile: Started
+NOTE: recipe signed-fit-1.0-r0: task do_compile: Succeeded
+NOTE: Running task 5849 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/signed-fit/signed-fit_1.0.bb:do_deploy)
+NOTE: recipe signed-fit-1.0-r0: task do_deploy: Started
+NOTE: recipe signed-fit-1.0-r0: task do_deploy: Succeeded
+NOTE: Running task 5850 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_wic)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_wic: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_wic: Succeeded
+NOTE: Running task 5851 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_image_complete)
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_complete: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_image_complete: Succeeded
+NOTE: Running task 5852 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_populate_lic_deploy)
+NOTE: recipe core-image-minimal-1.0-r0: task do_populate_lic_deploy: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_populate_lic_deploy: Succeeded
+NOTE: Running noexec task 5853 of 5853 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_build)
+NOTE: Tasks Summary: Attempted 5853 tasks of which 5797 didn't need to be rerun and all succeeded.
+
+Summary: There were 2 WARNING messages.
+
+real	3m25.647s
+user	0m2.443s
+sys	0m0.746s

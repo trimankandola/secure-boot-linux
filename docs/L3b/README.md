@@ -94,6 +94,6 @@ Before this lab only the kernel was signed, so anyone who could write to the dis
 
 - Lock U-Boot's prompt and protect its settings, so that nobody can leave the initramfs out.
 - Count failed boots outside an update too, so that a slot that breaks later falls back.
-- Put the device tree inside the signed FIT (planned with the driver lab).
+- ~~Put the device tree inside the signed FIT.~~ Done in [L6](../L6/README.md).
 - Ship the boot file and the root filesystem as one signed update, and refuse older versions.
 - Let TF-A verify U-Boot (Trusted Board Boot).

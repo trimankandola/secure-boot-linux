@@ -1,0 +1,4 @@
+properties in both: 105, different: 0
+devices left out: gpio-keys, gpio-poweroff, gpio-restart, pl011@9040000, pl061@90b0000, secflash@0, secram@e000000, secure-chosen, signature and 32 empty virtio_mmio slots
+left out in shared nodes: chosen:bootargs, chosen:kaslr-seed, chosen:linux,initrd-end, chosen:linux,initrd-start, chosen:u-boot,bootconf, chosen:u-boot,version
+only in the signed tree: demo:compatible, demo:interrupt-parent, demo:interrupts, pl061@9030000:#address-cells, pl061@9030000:#interrupt-cells, pl061@9030000:interrupt-controller
