@@ -134,6 +134,13 @@ def run_linux(child, args):
             wait_for_reboots(child, args)
             log_in(child, args)
             continue
+        if cmd.startswith("monitor:"):  # for QEMU itself, such as monitor:system_powerdown
+            child.send("\x01c")  # Ctrl-A c: switch between the console and the monitor
+            expect(child, [r"\(qemu\) "], 10, "waiting for the QEMU monitor")
+            child.sendline(cmd[len("monitor:"):])
+            expect(child, [r"\(qemu\) "], 10, f"QEMU monitor: {cmd}")
+            child.send("\x01c")
+            continue
         # The echoed command line contains a literal "$?", so only real output matches \d+.
         child.sendline(f'{cmd}; echo "@@rc=$?@@"')
         expect(child, [r"@@rc=(\d+)@@"], args.cmd_timeout, f"command: {cmd}")
@@ -175,7 +182,7 @@ def parse_args():
     p.add_argument("--secure-log", help="where to save the secure world's console (OP-TEE and its applications)")
     p.add_argument("--image", default="core-image-minimal", help="image recipe name")
     p.add_argument("--yocto", default=os.path.expanduser("~/yocto"), help="folder with poky/ and build/")
-    p.add_argument("--cmd", action="append", default=[], help="Linux command (repeatable); after 'reboot', log in again")
+    p.add_argument("--cmd", action="append", default=[], help="Linux command (repeatable); after 'reboot', log in again; 'monitor:...' goes to QEMU")
     p.add_argument("--uboot-cmd", action="append", default=[], help="stop autoboot and run this (repeatable)")
     p.add_argument("--until", choices=["login", "uboot"], default="login",
                    help="expected end state; 'uboot' means no kernel may start")

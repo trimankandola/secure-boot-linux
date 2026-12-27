@@ -31,3 +31,5 @@ ab_image_version() {
 ROOTFS_POSTPROCESS_COMMAND:append:qemuarm64-secureboot = " ab_image_version"
 # OP-TEE's helper in Linux (tee-supplicant), and example applications for the secure world
 IMAGE_INSTALL:append:qemuarm64-secureboot = " optee-client optee-examples"
+# The driver for the demo device, and a program that uses it. udev loads the driver: the device tree has a match.
+IMAGE_INSTALL:append:qemuarm64-secureboot = " kernel-module-triman-demo demo-wait demo-wait-ptest"
