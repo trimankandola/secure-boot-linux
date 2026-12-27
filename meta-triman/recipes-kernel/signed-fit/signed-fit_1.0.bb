@@ -1,8 +1,8 @@
-SUMMARY = "Linux kernel and dm-verity initramfs in one signed FIT, for the boot partition of an A/B slot"
+SUMMARY = "Linux kernel, dm-verity initramfs and device tree in one signed FIT, for the boot partition of an A/B slot"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
-SRC_URI = "file://fit.its"
+SRC_URI = "file://fit.its file://qemu-virt-demo.dts"
 S = "${WORKDIR}"
 
 DEPENDS = "u-boot-tools-native dtc-native"
@@ -22,6 +22,7 @@ do_compile() {
     fi
     cp ${DEPLOY_DIR_IMAGE}/Image ${B}/Image
     cp ${DEPLOY_DIR_IMAGE}/dm-verity-image-initramfs-${MACHINE}.cpio.gz ${B}/initramfs.cpio.gz
+    dtc -I dts -O dtb -o qemu-virt-demo.dtb qemu-virt-demo.dts
     uboot-mkimage -f fit.its -k "${FIT_SIGN_KEYDIR}" fitImage
 }
 do_compile[depends] += "virtual/kernel:do_deploy dm-verity-image-initramfs:do_image_complete"

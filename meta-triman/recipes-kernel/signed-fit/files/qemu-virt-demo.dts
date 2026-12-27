@@ -1,0 +1,234 @@
+// The hardware that Linux sees, signed together with the kernel.
+// Taken from QEMU's virt board (-machine virt,secure=on, 1 GB, 4 CPUs) and shortened: without devices of the
+// secure world, empty virtio-mmio slots and the power button. If QEMU's options change, this file has to follow.
+/dts-v1/;
+
+/ {
+	interrupt-parent = <&gic>;
+	model = "linux,dummy-virt";
+	#size-cells = <2>;
+	#address-cells = <2>;
+	compatible = "linux,dummy-virt";
+
+	// Added by OP-TEE at boot in QEMU's own tree. Without these two nodes Linux would not find OP-TEE,
+	// and could use memory that belongs to it.
+	reserved-memory {
+		ranges;
+		#size-cells = <2>;
+		#address-cells = <2>;
+
+		optee_core@e100000 {
+			no-map;
+			reg = <0 0xe100000 0 0xf00000>;
+		};
+
+		optee_shm@42000000 {
+			no-map;
+			reg = <0 0x42000000 0 0x200000>;
+		};
+	};
+
+	firmware {
+		optee {
+			interrupts = <0 0xbb 1>;
+			method = "smc";
+			compatible = "linaro,optee-tz";
+		};
+	};
+
+	psci {
+		cpu_on = <0xc4000003>;
+		cpu_off = <0x84000002>;
+		cpu_suspend = <0xc4000001>;
+		method = "smc";
+		compatible = "arm,psci-1.0\0arm,psci-0.2\0arm,psci";
+	};
+
+	// U-Boot adds the command line and the place of the initramfs. No random seeds here: in a file
+	// they would be the same at every boot.
+	chosen {
+		stdout-path = "/pl011@9000000";
+	};
+
+	memory@40000000 {
+		reg = <0 0x40000000 0 0x40000000>;
+		device_type = "memory";
+	};
+
+	platform-bus@c000000 {
+		interrupt-parent = <&gic>;
+		ranges = <0 0 0xc000000 0x2000000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "qemu,platform\0simple-bus";
+	};
+
+	fw-cfg@9020000 {
+		dma-coherent;
+		reg = <0 0x9020000 0 0x18>;
+		compatible = "qemu,fw-cfg-mmio";
+	};
+
+	gpio: pl061@9030000 {
+		clock-names = "apb_pclk";
+		clocks = <&clk>;
+		interrupts = <0 7 4>;
+		gpio-controller;
+		interrupt-controller;
+		#interrupt-cells = <2>;
+		#address-cells = <0>;
+		#gpio-cells = <2>;
+		compatible = "arm,pl061\0arm,primecell";
+		reg = <0 0x9030000 0 0x1000>;
+	};
+
+	// The device for our driver. Its interrupt is GPIO line 3, which QEMU pulses for "system_powerdown".
+	demo {
+		compatible = "triman,demo";
+		interrupt-parent = <&gpio>;
+		interrupts = <3 1>; // line 3, rising edge
+	};
+
+	pcie@10000000 {
+		interrupt-map-mask = <0x1800 0 0 7>;
+		interrupt-map =
+			<0 0 0 1 &gic 0 0 0 3 4>,
+			<0 0 0 2 &gic 0 0 0 4 4>,
+			<0 0 0 3 &gic 0 0 0 5 4>,
+			<0 0 0 4 &gic 0 0 0 6 4>,
+			<0x800 0 0 1 &gic 0 0 0 4 4>,
+			<0x800 0 0 2 &gic 0 0 0 5 4>,
+			<0x800 0 0 3 &gic 0 0 0 6 4>,
+			<0x800 0 0 4 &gic 0 0 0 3 4>,
+			<0x1000 0 0 1 &gic 0 0 0 5 4>,
+			<0x1000 0 0 2 &gic 0 0 0 6 4>,
+			<0x1000 0 0 3 &gic 0 0 0 3 4>,
+			<0x1000 0 0 4 &gic 0 0 0 4 4>,
+			<0x1800 0 0 1 &gic 0 0 0 6 4>,
+			<0x1800 0 0 2 &gic 0 0 0 3 4>,
+			<0x1800 0 0 3 &gic 0 0 0 4 4>,
+			<0x1800 0 0 4 &gic 0 0 0 5 4>;
+		#interrupt-cells = <1>;
+		ranges = <0x1000000 0 0 0 0x3eff0000 0 0x10000 0x2000000 0 0x10000000 0 0x10000000 0 0x2eff0000 0x3000000 0x80 0 0x80 0 0x80 0>;
+		reg = <0x40 0x10000000 0 0x10000000>;
+		msi-map = <0 &v2m 0 0x10000>;
+		dma-coherent;
+		bus-range = <0 0xff>;
+		linux,pci-domain = <0>;
+		#size-cells = <2>;
+		#address-cells = <3>;
+		device_type = "pci";
+		compatible = "pci-host-ecam-generic";
+	};
+
+	pl031@9010000 {
+		clock-names = "apb_pclk";
+		clocks = <&clk>;
+		interrupts = <0 2 4>;
+		reg = <0 0x9010000 0 0x1000>;
+		compatible = "arm,pl031\0arm,primecell";
+	};
+
+	pl011@9000000 {
+		clock-names = "uartclk\0apb_pclk";
+		clocks = <&clk &clk>;
+		interrupts = <0 1 4>;
+		reg = <0 0x9000000 0 0x1000>;
+		compatible = "arm,pl011\0arm,primecell";
+	};
+
+	pmu {
+		interrupts = <1 7 0xf04>;
+		compatible = "arm,armv8-pmuv3";
+	};
+
+	gic: intc@8000000 {
+		reg = <0 0x8000000 0 0x10000 0 0x8010000 0 0x10000>;
+		compatible = "arm,cortex-a15-gic";
+		ranges;
+		#size-cells = <2>;
+		#address-cells = <2>;
+		interrupt-controller;
+		#interrupt-cells = <3>;
+
+		v2m: v2m@8020000 {
+			reg = <0 0x8020000 0 0x1000>;
+			msi-controller;
+			compatible = "arm,gic-v2m-frame";
+		};
+	};
+
+	flash@4000000 {
+		bank-width = <4>;
+		reg = <0 0x4000000 0 0x4000000>;
+		compatible = "cfi-flash";
+	};
+
+	cpus {
+		#size-cells = <0>;
+		#address-cells = <1>;
+
+		cpu-map {
+			socket0 {
+				cluster0 {
+					core0 {
+						cpu = <&cpu0>;
+					};
+
+					core1 {
+						cpu = <&cpu1>;
+					};
+
+					core2 {
+						cpu = <&cpu2>;
+					};
+
+					core3 {
+						cpu = <&cpu3>;
+					};
+				};
+			};
+		};
+
+		cpu0: cpu@0 {
+			enable-method = "psci";
+			reg = <0>;
+			compatible = "arm,cortex-a57";
+			device_type = "cpu";
+		};
+
+		cpu1: cpu@1 {
+			enable-method = "psci";
+			reg = <1>;
+			compatible = "arm,cortex-a57";
+			device_type = "cpu";
+		};
+
+		cpu2: cpu@2 {
+			enable-method = "psci";
+			reg = <2>;
+			compatible = "arm,cortex-a57";
+			device_type = "cpu";
+		};
+
+		cpu3: cpu@3 {
+			enable-method = "psci";
+			reg = <3>;
+			compatible = "arm,cortex-a57";
+			device_type = "cpu";
+		};
+	};
+
+	timer {
+		interrupts = <1 0xd 0xf04 1 0xe 0xf04 1 0xb 0xf04 1 0xa 0xf04>;
+		always-on;
+		compatible = "arm,armv8-timer\0arm,armv7-timer";
+	};
+
+	clk: apb-pclk {
+		clock-output-names = "clk24mhz";
+		clock-frequency = <0x16e3600>;
+		#clock-cells = <0>;
+		compatible = "fixed-clock";
+	};
+};

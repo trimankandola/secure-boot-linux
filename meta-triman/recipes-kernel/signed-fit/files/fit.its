@@ -1,6 +1,6 @@
 /dts-v1/;
 / {
-    description = "Signed kernel and initramfs for one A/B slot";
+    description = "Signed kernel, initramfs and device tree for one A/B slot";
     #address-cells = <1>;
     images {
         kernel-1 {
@@ -23,17 +23,26 @@
             compression = "none";
             hash-1 { algo = "sha256"; };
         };
+        fdt-1 {
+            description = "Device tree";
+            data = /incbin/("qemu-virt-demo.dtb");
+            type = "flat_dt";
+            arch = "arm64";
+            compression = "none";
+            hash-1 { algo = "sha256"; };
+        };
     };
     configurations {
         default = "conf-1";
         conf-1 {
-            description = "Signed kernel and initramfs";
+            description = "Signed kernel, initramfs and device tree";
             kernel = "kernel-1";
             ramdisk = "ramdisk-1";
+            fdt = "fdt-1";
             signature-1 {
                 algo = "sha256,rsa2048";
                 key-name-hint = "dev";
-                sign-images = "kernel", "ramdisk";
+                sign-images = "kernel", "ramdisk", "fdt";
             };
         };
     };

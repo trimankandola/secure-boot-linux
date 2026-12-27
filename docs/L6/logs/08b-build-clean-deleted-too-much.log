@@ -1,0 +1,136 @@
+# bitbake core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 3363 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1988 .bb files complete (1987 cached, 1 parsed). 3364 targets, 144 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/l6-driver:1ccbde9e743d06e7753a7c4c7eed654ffbfe6c8d"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 22 Local 9 Mirrors 0 Missed 13 Current 2726 (40% match, 99% complete)
+Removing 1 stale sstate objects for arch qemuarm64_secureboot...done.
+NOTE: Executing Tasks
+NOTE: Running task 3221 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_fetch)
+NOTE: recipe triman-demo-1.0-r0: task do_fetch: Started
+NOTE: recipe triman-demo-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 3382 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_unpack)
+NOTE: recipe triman-demo-1.0-r0: task do_unpack: Started
+NOTE: recipe triman-demo-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 3564 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_patch)
+NOTE: recipe triman-demo-1.0-r0: task do_patch: Started
+NOTE: recipe triman-demo-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 3886 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_deploy_source_date_epoch)
+NOTE: Running task 3904 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe triman-demo-1.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe triman-demo-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe triman-demo-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 4128 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_configure)
+NOTE: recipe triman-demo-1.0-r0: task do_configure: Started
+NOTE: Running task 4423 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_collect_spdx_deps)
+NOTE: recipe triman-demo-1.0-r0: task do_configure: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_collect_spdx_deps: Started
+NOTE: Running task 4595 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_compile)
+NOTE: recipe triman-demo-1.0-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_compile: Started
+NOTE: Running task 5541 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_populate_lic)
+NOTE: recipe triman-demo-1.0-r0: task do_populate_lic: Started
+NOTE: recipe triman-demo-1.0-r0: task do_populate_lic: Succeeded
+NOTE: recipe triman-demo-1.0-r0: task do_compile: Succeeded
+NOTE: Running task 5828 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_install)
+NOTE: recipe triman-demo-1.0-r0: task do_install: Started
+NOTE: recipe triman-demo-1.0-r0: task do_install: Succeeded
+NOTE: Running task 5829 of 5853 (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_package)
+NOTE: recipe triman-demo-1.0-r0: task do_package: Started
+ERROR: Task (/home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_package) failed with exit code '134' 
+Pseudo log:
+path mismatch [2 links]: ino 3657977 db '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/packages-split/triman-demo-dbg/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' req '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko'.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' ino 3657973 in db, 3657977 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/packages-split/triman-demo-dbg/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' ino 3657973 in db, 3657977 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' ino 3657973 in db, 3657977 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' ino 3657973 in db, 3657977 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/packages-split/triman-demo-src/usr/src/debug/triman-demo/1.0/triman-demo.mod.c' ino 3657497 in db, 3660427 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' ino 3657973 in db, 3657977 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' ino 3657973 in db, 3657977 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' ino 3657973 in db, 3657977 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' ino 3657973 in db, 3657977 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' ino 3657973 in db, 3657977 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/src/debug/triman-demo/1.0/triman-demo.mod.c' ino 3657497 in db, 3660427 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+creat ignored for existing file '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko'.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/.debug/triman-demo.ko' ino 3657973 in db, 3657977 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/image/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657636 in db, 3660438 in request.
+creat ignored for existing file '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko'.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/package/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657971 in db, 3657975 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/image/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657636 in db, 3660438 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/image/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657636 in db, 3660438 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/image/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657636 in db, 3660438 in request.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/image/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657636 in db, 3660438 in request.
+creat ignored for existing file '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/image/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko'.
+inode mismatch: '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/triman-demo/1.0/image/usr/lib/modules/6.6.151-yocto-standard/updates/triman-demo.ko' ino 3657636 in db, 3660438 in request.
+Setup complete, sending SIGUSR1 to pid 768541.
+
+NOTE: Tasks Summary: Attempted 5829 tasks of which 5818 didn't need to be rerun and 1 failed.
+
+Summary: 1 task failed:
+  /home/trilinux/secure-boot-linux/meta-triman/recipes-kernel/triman-demo/triman-demo_1.0.bb:do_package
+Summary: There were 2 WARNING messages.
+
+real	0m58.684s
+user	0m1.778s
+sys	0m0.598s

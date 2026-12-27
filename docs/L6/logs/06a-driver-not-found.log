@@ -1,0 +1,167 @@
+# bitbake core-image-minimal
+WARNING: You have included the meta-security layer, but 'security' has not been enabled in your DISTRO_FEATURES. Some bbappend files and preferred version setting may not take effect. See the meta-security README for details on enabling security support.
+Loading cache...done.
+Loaded 3362 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 1988 .bb files complete (1984 cached, 4 parsed). 3364 targets, 144 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "qemuarm64-secureboot"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.21"
+TUNE_FEATURES        = "aarch64 crc cortexa57"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:e306fa0fec72c6182e3e514ed3d1959ecaee8432"
+meta-arm-toolchain   
+meta-arm             = "scarthgap:0a4b911d9fd63ab29c4532a907fae3282dbdcfe4"
+meta-triman          = "lab/l6-driver:1ccbde9e743d06e7753a7c4c7eed654ffbfe6c8d"
+meta-oe              = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-security        = "scarthgap:12c1ddce4f839e37fd0de32f51edaf932c039286"
+
+Initialising tasks...WARNING: /home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck is tainted from a forced run
+Sstate summary: Wanted 27 Local 9 Mirrors 0 Missed 18 Current 2703 (33% match, 99% complete)
+Removing 17 stale sstate objects for arch qemuarm64_secureboot...done.
+NOTE: Executing Tasks
+NOTE: Running task 1545 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_recipe_qa)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_recipe_qa: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 2479 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_fetch)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_fetch: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_fetch: Succeeded
+NOTE: Running task 4211 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_unpack)
+NOTE: Running task 4212 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_prepare_recipe_sysroot)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_unpack: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_unpack: Succeeded
+NOTE: Running task 5753 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_symlink_kernsrc)
+NOTE: Running task 5754 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_collect_spdx_deps)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_symlink_kernsrc: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_collect_spdx_deps: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_symlink_kernsrc: Succeeded
+NOTE: Running task 5755 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_checkout)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_collect_spdx_deps: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_checkout: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_checkout: Succeeded
+NOTE: Running task 5756 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_validate_branches)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_validate_branches: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_validate_branches: Succeeded
+NOTE: Running task 5757 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_metadata)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_metadata: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_metadata: Succeeded
+NOTE: Running task 5758 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_patch)
+NOTE: Running task 5759 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_version_sanity_check)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_patch: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_version_sanity_check: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_version_sanity_check: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_patch: Succeeded
+NOTE: Running task 5760 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_deploy_source_date_epoch)
+NOTE: Running task 5761 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configme)
+NOTE: Running task 5762 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_populate_lic)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_populate_lic: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_configme: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_populate_lic: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_configme: Succeeded
+NOTE: Running task 5763 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_configure)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_configure: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_configure: Succeeded
+NOTE: Running task 5764 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_configcheck)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_configcheck: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_configcheck: Succeeded
+NOTE: Running task 5765 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_compile)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_compile: Started
+Bitbake still alive (no events for 600s). Active tasks:
+/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_compile
+Bitbake still alive (no events for 1200s). Active tasks:
+/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_compile
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_compile: Succeeded
+NOTE: Running task 5766 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_shared_workdir)
+NOTE: Running task 5767 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_kernel_link_images)
+NOTE: Running task 5768 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_transform_kernel)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_link_images: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_shared_workdir: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_transform_kernel: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_kernel_link_images: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_transform_kernel: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_shared_workdir: Succeeded
+NOTE: Running task 5769 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_compile_kernelmodules)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_compile_kernelmodules: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_compile_kernelmodules: Succeeded
+NOTE: Running task 5770 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_strip)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_strip: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_strip: Succeeded
+NOTE: Running task 5771 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_sizecheck)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_sizecheck: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_sizecheck: Succeeded
+NOTE: Running task 5772 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_install)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_install: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_install: Succeeded
+NOTE: Running task 5773 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_package)
+NOTE: Running task 5774 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_bundle_initramfs)
+NOTE: Running task 5775 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_populate_sysroot)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_bundle_initramfs: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_populate_sysroot: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_bundle_initramfs: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package: Succeeded
+NOTE: Running task 5776 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_packagedata)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_packagedata: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_packagedata: Succeeded
+NOTE: Running task 5777 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_create_spdx)
+NOTE: Running task 5779 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_package_write_rpm)
+NOTE: Running task 5787 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_package_qa)
+NOTE: Running task 5790 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_deploy)
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_create_spdx: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_deploy: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package_write_rpm: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package_qa: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_deploy: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_package_qa: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_create_spdx: Succeeded
+NOTE: Running task 5795 of 5819 (/home/trilinux/yocto/poky/meta/recipes-kernel/linux/linux-yocto_6.6.bb:do_create_runtime_spdx)
+NOTE: Running task 5796 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_create_runtime_spdx)
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Started
+NOTE: recipe core-image-minimal-1.0-r0: task do_create_runtime_spdx: Succeeded
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_create_runtime_spdx: Started
+NOTE: recipe linux-yocto-6.6.151+git-r0: task do_create_runtime_spdx: Succeeded
+NOTE: Running task 5798 of 5819 (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs)
+NOTE: Running task 5799 of 5819 (/home/trilinux/yocto/meta-security/recipes-core/images/dm-verity-image-initramfs.bb:do_rootfs)
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Started
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_rootfs: Started
+ERROR: core-image-minimal-1.0-r0 do_rootfs: Could not invoke dnf. Command '/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/core-image-minimal/1.0/recipe-sysroot-native/usr/bin/dnf -v --rpmverbosity=info -y -c /home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/core-image-minimal/1.0/rootfs/etc/dnf/dnf.conf --setopt=reposdir=/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/core-image-minimal/1.0/rootfs/etc/yum.repos.d --installroot=/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/core-image-minimal/1.0/rootfs --setopt=logdir=/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/core-image-minimal/1.0/temp --repofrompath=oe-repo,/home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/core-image-minimal/1.0/oe-rootfs-repo -x kernel-image-* --nogpgcheck install boot-ok cryptsetup data-unlock kernel-module-triman-demo optee-client optee-examples packagegroup-core-boot pmu-hello pmu-hello-ptest run-postinsts' returned 1:
+DNF version: 4.19.0
+cachedir: /home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/core-image-minimal/1.0/rootfs/var/cache/dnf
+Added oe-repo repo from /home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/core-image-minimal/1.0/oe-rootfs-repo
+User-Agent: falling back to 'libdnf': could not detect OS or basearch
+repo: using cache for: oe-repo
+oe-repo: using metadata from Sat 26 Dec 2026 11:07:44 PM UTC.
+Excludes in dnf.conf: kernel-image-*
+No match for argument: kernel-module-triman-demo
+Error: Unable to find a match: kernel-module-triman-demo
+
+ERROR: Logfile of failure stored in: /home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/core-image-minimal/1.0/temp/log.do_rootfs.746694
+NOTE: recipe core-image-minimal-1.0-r0: task do_rootfs: Failed
+ERROR: Task (/home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs) failed with exit code '1'
+NOTE: recipe dm-verity-image-initramfs-1.0-r0: task do_rootfs: Succeeded
+NOTE: Tasks Summary: Attempted 5799 tasks of which 5763 didn't need to be rerun and 1 failed.
+
+Summary: 1 task failed:
+  /home/trilinux/yocto/poky/meta/recipes-core/images/core-image-minimal.bb:do_rootfs
+    log: /home/trilinux/yocto/build/tmp/work/qemuarm64_secureboot-poky-linux/core-image-minimal/1.0/temp/log.do_rootfs.746694
+Summary: There were 2 WARNING messages.
+Summary: There was 1 ERROR message, returning a non-zero exit code.
+
+real	35m9.606s
+user	0m5.064s
+sys	0m1.226s
