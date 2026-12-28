@@ -35,7 +35,7 @@ This lab starts at U-Boot. TF-A does not verify U-Boot in this build, so U-Boot 
 
 ## How to run
 
-The build settings and the update commands are in [docs/AB](../AB/README.md#how-to-run). After the build, change one byte on a copy of the disk and boot it:
+The build is described in [docs/BUILD.md](../BUILD.md), the update commands in [docs/AB](../AB/README.md#how-to-run). After the build, change one byte on a copy of the disk and boot it:
 
 ```bash
 cd ~/secure-boot-linux && mkdir -p ~/lab-l3b

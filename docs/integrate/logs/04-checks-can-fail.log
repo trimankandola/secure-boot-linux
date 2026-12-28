@@ -1,0 +1,24 @@
+# every check of the demo, on the right log and on the log of another scene
+1-signed-start    right log: found   2-changed-kernel  found too   U-Boot accepts the signature
+1-signed-start    right log: found   2-changed-kernel  not found   dm-verity checks the root filesystem
+1-signed-start    right log: found   2-changed-kernel  not found   the health check is happy
+1-signed-start    right log: found   2-changed-kernel  not found   the encrypted folder is unlocked
+1-signed-start    right log: found   2-changed-kernel  not found   an application inside OP-TEE answers
+1-signed-start    right log: found   2-changed-kernel  not found   a button press wakes up a program
+2-changed-kernel  right log: found   1-signed-start    not found   U-Boot notices
+2-changed-kernel  right log: found   1-signed-start    not found   and does not start it
+3-changed-file    right log: found   1-signed-start    found too   the device starts, nothing noticed yet
+3-changed-file    right log: found   1-signed-start    not found   the kernel notices when the file is read
+3-changed-file    right log: found   1-signed-start    not found   the program gets an error, not wrong data
+3-changed-file    right log: found   1-signed-start    not found   the status says corrupted
+4-stolen-disk     right log: found   1-signed-start    not found   without the key, the name is scrambled
+4-stolen-disk     right log: found   1-signed-start    not found   and the file cannot be opened
+5-good-update     right log: found   1-signed-start    not found   slot B gets a trial start
+5-good-update     right log: found   1-signed-start    not found   the new version confirms itself
+5-good-update     right log: found   1-signed-start    not found   it is really version 2
+5-good-update     right log: found   1-signed-start    found too   and can still read the old secret
+6-bad-update      right log: found   5-good-update     not found   slot A gets three tries
+6-bad-update      right log: found   5-good-update     not found   U-Boot gives up on it
+6-bad-update      right log: found   5-good-update     not found   the device works again by itself
+6-bad-update      right log: found   5-good-update     found too   and the secret is still there
+22 checks, 4 would also pass on the other log: ['U-Boot accepts the signature', 'the device starts, nothing noticed yet', 'and can still read the old secret', 'and the secret is still there']

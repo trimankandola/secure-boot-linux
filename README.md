@@ -27,6 +27,12 @@ flowchart LR
 7. **initramfs**: holds the dm-verity root hash of its slot, sets up dm-verity on the read-only root filesystem and switches root.
 8. **Userspace (systemd)**: unlocks the fscrypt-encrypted folder `/data/secure` and marks the boot successful, which resets the bootcount.
 
+## Build it
+
+[docs/BUILD.md](docs/BUILD.md) goes from an empty folder to the first signed boot. `scripts/setup.sh` gets the Yocto layers in the tested versions and sets up the build.
+
+`scripts/demo.sh` then shows the whole project in six scenes: a signed start, a changed kernel, a changed system file, a stolen disk, a good update and a bad one ([result](docs/integrate/logs/03-demo.log)).
+
 ## Roadmap
 
 - [X] L1: OP-TEE QEMU v8 reference build boots end to end; each stage labeled in the boot log

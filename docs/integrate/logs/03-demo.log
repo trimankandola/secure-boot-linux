@@ -1,0 +1,47 @@
+Six scenes on a virtual device. Logs: ~/demo/logs-20261228-110100
+
+1. A signed start
+   ok      the device ran as planned
+   ok      U-Boot accepts the signature                   Verifying Hash Integrity ... sha256,rsa2048:dev+ OK
+   ok      dm-verity checks the root filesystem           0 207550 verity V
+   ok      the health check is happy                      boot-ok: slot A is healthy, no update in progress
+   ok      the encrypted folder is unlocked               data-unlock: /data/secure is unlocked
+   ok      an application inside OP-TEE answers           TA incremented value to 43
+   ok      a button press wakes up a program              interrupt 1, woken up 2923 us later, missed 0
+
+2. Somebody changes the kernel
+   byte 11048576 changed from 0x80 to 0x81
+   ok      the device ran as planned
+   ok      U-Boot notices                                 Bad hash value for 'hash-1' hash node in 'kernel-1' image node
+   ok      and does not start it                          A/B: slot A did not boot
+
+3. Somebody changes a system file
+   rootA /usr/bin/pmu-hello: block 9920, byte 145424484 of the disk: 0x02 -> 0x03
+   ok      the device ran as planned
+   ok      the device starts, nothing noticed yet         0 207550 verity V
+   ok      the kernel notices when the file is read       device-mapper: verity: 253:3: data block 9920 is corrupted
+   ok      the program gets an error, not wrong data      cat: read error: Input/output error
+   ok      the status says corrupted                      0 207550 verity C
+
+4. Somebody steals the disk
+   ok      searching the disk finds the normal file
+   ok      but not the secret
+   ok      the device ran as planned
+   ok      without the key, the name is scrambled         np0yjtErqx_3tCsSkeojVKctea6tdJWDhzyFdrv3-Yn1PrHqju3pDw
+   ok      and the file cannot be opened                  cat: can't open '/data/secure/np0yjtErqx_3tCsSkeojVKctea6tdJWDhzyFdrv3-Yn1PrHqju
+
+5. A good update
+   ok      the device ran as planned
+   ok      slot B gets a trial start                      A/B: booting slot B (upgrade_available=1, bootcount=1)
+   ok      the new version confirms itself                boot-ok: update confirmed, keeping slot B
+   ok      it is really version 2                         now version 2
+   ok      and can still read the old secret              SECRET-OF-THE-DEMO pin=4711
+
+6. A bad update
+   ok      the device ran as planned
+   ok      slot A gets three tries                        A/B: booting slot A (upgrade_available=1, bootcount=3)
+   ok      U-Boot gives up on it                          A/B: too many failed boots, going back to slot B
+   ok      the device works again by itself               now version 2 in slot B
+   ok      and the secret is still there                  SECRET-OF-THE-DEMO pin=4711
+
+30 of 30 checks passed, 587 seconds

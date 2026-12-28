@@ -41,7 +41,7 @@ The applications are meta-arm's `optee-examples`, not written here.
 
 ## How to run
 
-The build settings are in [docs/AB](../AB/README.md#how-to-run). After the build:
+Set up the build as in [docs/BUILD.md](../BUILD.md). After the build:
 
 ```bash
 cd ~/secure-boot-linux

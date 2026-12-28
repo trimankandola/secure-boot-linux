@@ -1,0 +1,12 @@
+# scripts/setup.sh ~/lab-int/yocto ~/lab-int/keys (layers copied from this PC beforehand)
+setup: ready
+  build folder: ~/lab-int/yocto/build
+  signing key:  none yet, run scripts/signing-key.sh create ~/lab-int/keys
+
+real	0m4.350s
+user	0m0.941s
+sys	0m0.240s
+# a second time:
+setup: ready
+  build folder: ~/lab-int/yocto/build
+  signing key:  none yet, run scripts/signing-key.sh create ~/lab-int/keys

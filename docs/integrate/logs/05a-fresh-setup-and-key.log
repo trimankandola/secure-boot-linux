@@ -1,0 +1,17 @@
+# step 1 of docs/BUILD.md in a new home folder
+setup: getting poky
+setup: getting meta-arm
+setup: getting meta-openembedded
+setup: getting meta-security
+setup: ready
+  build folder: ~/yocto/build
+  signing key:  none yet, run scripts/signing-key.sh create ~/lab3/keys
+
+real	0m20.437s
+user	0m21.198s
+sys	0m7.332s
+# step 2
+signing-key: new key in ~/lab3/keys. Keep it out of the repository.
+# step 2 a second time
+signing-key: ~/lab3/keys/dev.key exists, nothing changed
+exit 1

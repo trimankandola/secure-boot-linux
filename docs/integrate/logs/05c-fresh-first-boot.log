@@ -1,0 +1,22 @@
+# step 4
+signing-key: ~/lab3/qemu-key.dtb holds the public key, marked as required
+exit 0
+# step 5
+  set -e
+  cd ~/secure-boot-linux
+  scripts/qemu-run.py --log first-boot.log --cmd 'sleep 30; cat /etc/image-version; systemctl is-active boot-ok'
+  grep -E 'Verifying Hash|boot-ok:' first-boot.log
+RESULT: ok (exit 0, 73s)
+log: first-boot.log
+   Verifying Hash Integrity ... sha256,rsa2048:dev+ OK
+   Verifying Hash Integrity ... sha256+ OK
+   Verifying Hash Integrity ... sha256,rsa2048:dev+ OK
+   Verifying Hash Integrity ... sha256+ OK
+   Verifying Hash Integrity ... sha256,rsa2048:dev+ OK
+   Verifying Hash Integrity ... sha256+ OK
+[   26.010524] boot-ok[378]: boot-ok: slot A is healthy, no update in progress
+
+real	1m13.466s
+user	1m15.413s
+sys	0m30.837s
+exit 0

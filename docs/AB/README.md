@@ -41,15 +41,7 @@ flowchart TD
 
 ## How to run
 
-You need the signing key and `qemu-key.dtb` from [L3](../L3/README.md) in `~/lab3`, and these lines in `~/yocto/build/conf/local.conf`:
-
-```
-INIT_MANAGER = "systemd"
-FIT_SIGN_KEYDIR = "/home/<you>/lab3/keys"
-IMAGE_CLASSES += "dm-verity-img"
-DM_VERITY_IMAGE = "core-image-minimal"
-DM_VERITY_IMAGE_TYPE = "ext4"
-```
+Set up the build, the signing key and `qemu-key.dtb` as in [docs/BUILD.md](../BUILD.md).
 
 Build version 2 as the update, then version 1 as the device's system:
 
