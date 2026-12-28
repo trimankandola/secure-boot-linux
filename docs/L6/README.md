@@ -30,7 +30,7 @@ flowchart LR
 
 ## How to run
 
-The build settings are in [docs/AB](../AB/README.md#how-to-run). After the build, let a program wait, press the button, and run the tests:
+Set up the build as in [docs/BUILD.md](../BUILD.md). After the build, let a program wait, press the button, and run the tests:
 
 ```bash
 cd ~/secure-boot-linux

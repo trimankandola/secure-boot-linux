@@ -1,0 +1,4 @@
+# the search of the first demo run, 200 times on its own log
+grep is /usr/bin/grep, grep (GNU grep) 3.7
+old search: found 0 of 200, new search: found 200 of 200
+exit code:length of the line, when the old one failed:     200 141:54 

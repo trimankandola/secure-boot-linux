@@ -48,7 +48,7 @@ flowchart LR
 
 ## How to run
 
-The build settings are in [docs/AB](../AB/README.md#how-to-run). After the build, make a test key, write a secret on the device, and then search the raw disk for it:
+Set up the build as in [docs/BUILD.md](../BUILD.md). After the build, make a test key, write a secret on the device, and then search the raw disk for it:
 
 ```bash
 cd ~/secure-boot-linux && mkdir -p ~/lab-l4

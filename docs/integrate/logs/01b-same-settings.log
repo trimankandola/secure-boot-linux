@@ -1,0 +1,15 @@
+# settings of core-image-minimal (bitbake -e): this PC's build folder against one made by scripts/setup.sh
+no difference in these 13 settings:
+DISTRO="poky"
+DISTRO_FEATURES="acl alsa bluetooth debuginfod ext2 ipv4 ipv6 pcmcia usbgadget usbhost wifi xattr nfs zeroconf pci 3g nfc x11 vfat seccomp opengl ptes
+DM_VERITY_IMAGE="core-image-minimal"
+DM_VERITY_IMAGE_TYPE="ext4"
+EXTRA_IMAGE_FEATURES="debug-tweaks"
+IMAGE_CLASSES=" dm-verity-img qemuboot license_image"
+IMAGE_FEATURES="debug-tweaks read-only-rootfs"
+IMAGE_INSTALL="packagegroup-core-boot  pmu-hello pmu-hello-ptest boot-ok cryptsetup data-unlock optee-client optee-examples kernel-module-triman-demo 
+INIT_MANAGER="systemd"
+MACHINE="qemuarm64-secureboot"
+MACHINE_FEATURES="alsa bluetooth usbgadget screen vfat optee-ftpm rtc qemu-usermode"
+PACKAGE_CLASSES="package_rpm"
+WKS_FILE="ab-qemuarm64.wks.in"

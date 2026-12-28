@@ -1,0 +1,4 @@
+# step 3 of docs/BUILD.md in the new home folder, with the finished parts of the other build
+Initialising tasks...Sstate summary: Wanted 2758 Local 2724 Mirrors 0 Missed 34 Current 0 (98% match, 0% complete)
+NOTE: Tasks Summary: Attempted 5874 tasks of which 5777 didn't need to be rerun and all succeeded.
+real	15m23.347s
