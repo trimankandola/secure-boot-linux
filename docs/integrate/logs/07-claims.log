@@ -1,0 +1,34 @@
+ok      30 of 30 checks, about 10 minutes        docs/integrate/logs/03-demo.log
+ok      30 of 30 from a fresh copy               docs/integrate/logs/06-fresh-demo.log
+ok      signed start                             docs/integrate/logs/03-demo.log
+ok      changed kernel refused                   docs/integrate/logs/03-demo.log
+ok      changed file noticed                     docs/integrate/logs/03-demo.log
+ok      stolen disk                              docs/integrate/logs/demo/4-stolen-disk.log
+ok      good update kept                         docs/integrate/logs/03-demo.log
+ok      bad update rolled back                   docs/integrate/logs/03-demo.log
+ok      kernel, corrected hash                   docs/L3/logs/02b-tampered-kernel-rehashed.log
+ok      initramfs, corrected hash                docs/L3b/logs/09d-initramfs-changed-hash-corrected.log
+ok      device tree, corrected hash              docs/L6/logs/05b-byte-changed-hash-corrected.log
+ok      I/O error for a changed file             docs/L3b/logs/15a-unused-file.log
+ok      rollback: failing service                docs/AB/logs/36a-rollback-unhealthy-service.log
+ok      rollback: kernel panic                   docs/AB/logs/36b-rollback-bad-init.log
+ok      rollback: changed kernel                 docs/AB/logs/28c-update-fails-rollback.log
+ok      rollback: parts that do not match        docs/L3b/logs/14b-new-root-old-boot.log
+ok      secret readable before                   docs/L4/logs/01b-stolen-disk-before.log
+ok      secret not found after                   docs/L4/logs/08-stolen-disk-after.log
+ok      file name not found after                docs/L4/logs/08-stolen-disk-after.log
+ok      two CVEs open                            docs/L4/logs/14-cve-after-verdicts.log
+ok      two CVEs open                            docs/L4/logs/14-cve-after-verdicts.log
+ok      OP-TEE refuses a changed application     docs/L4b/logs/09c-root-changes-the-app.log
+ok      driver: 50 rounds                        docs/L6/logs/13b-device-removed-while-waiting.log
+ok      simpler driver crashed                   docs/L6/logs/13e-simple-driver-crash.log
+ok      ring buffer 8.8 ns                       docs/L5/logs/11-benchmark.log
+ok      ring buffer 26.7 ns                      docs/L5/logs/11-benchmark.log
+ok      Trusted Board Boot is off                docs/day0/logs/01-layers-and-tfa.log
+ok      verity can be left out at the prompt     docs/L3b/logs/10-initramfs-left-out.log
+ok      OP-TEE test suite: 624 subtests          docs/L1-normal-world-boot.log
+ok      no kernel error in 50 rounds             docs/L6/logs/13b-device-removed-while-waiting.log
+
+30 of 30 claims are in the logs
+29 pages, 345 internal links, broken: 0
+
