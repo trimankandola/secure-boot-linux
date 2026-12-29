@@ -23,3 +23,9 @@
 - **Cause:** `tail ... | grep -m1` with `pipefail`. `grep` stops at the first match, `tail` is cut off (exit code 141), and the script took that for "not found". It depends on how much text comes after the match, so only the longest log was affected.
 - **Fix:** `grep` reads to the end, and the script looks at the text it found, not at the exit code. On the same log the old search failed 200 of 200 times, the new one never. A first try to confirm this gave the opposite result, because `grep` is another program in the interactive shell than in a script.
 - **Evidence:** `logs/02a-demo-first-run.log`, `logs/02b-search-test.log`, `logs/03-demo.log`
+
+## 5. The front page said more than the project does
+- **What happened:** the main README described the goal "every boot stage is cryptographically verified from the first loader", listed Docker as a technology, and said that the log of lab 1 has a label for each boot stage.
+- **Cause:** written before the labs, as a plan, and never compared with the result. TF-A does not check U-Boot, Docker is used nowhere, and the log of lab 1 holds OP-TEE's own tests.
+- **Fix:** a new front page. `scripts/check_claims.py` looks for each of its claims in a log, and checks all links between the pages.
+- **Evidence:** `logs/07-claims.log`
