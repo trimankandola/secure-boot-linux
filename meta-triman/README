@@ -1,41 +1,23 @@
-This README file contains information on the contents of the meta-triman layer.
-
-Please see the corresponding sections below for details.
-
-Dependencies
-============
-
-  URI: <first dependency>
-  branch: <branch name>
-
-  URI: <second dependency>
-  branch: <branch name>
-
-  .
-  .
-  .
-
-Patches
-=======
-
-Please submit any patches against the meta-triman layer to the xxxx mailing list (xxxx@zzzz.org)
-and cc: the maintainer:
-
-Maintainer: XXX YYYYYY <xxx.yyyyyy@zzzzz.com>
-
-Table of Contents
-=================
-
-  I. Adding the meta-triman layer to your build
- II. Misc
-
-
-I. Adding the meta-triman layer to your build
+meta-triman: the Yocto layer of secure-boot-linux
 =================================================
 
-Run 'bitbake-layers add-layer meta-triman'
+Contents
+--------
+  conf/secure-boot.conf        build settings, included from local.conf
+  conf/cve-status.inc          verdicts on single CVEs
+  recipes-apps/                pmu-hello, demo-wait (both with tests for ptest-runner)
+  recipes-bsp/                 U-Boot settings and A/B boot script, health check, update tool
+  recipes-core/                image, dm-verity initramfs
+  recipes-kernel/              kernel options, signed boot file with the device tree, driver triman-demo
+  recipes-security/            unlock service for the encrypted folder, OP-TEE's helper
+  wic/                         disk layout
 
-II. Misc
-========
+Depends on (branch scarthgap)
+-----------------------------
+  poky/meta                    https://git.yoctoproject.org/poky
+  meta-arm, meta-arm-toolchain https://git.yoctoproject.org/meta-arm
+  meta-openembedded/meta-oe    https://git.openembedded.org/meta-openembedded
+  meta-security                https://git.yoctoproject.org/meta-security
 
---- replace with specific information about the meta-triman layer ---
+The tested commits are in ../scripts/setup.sh, and the build is described in ../docs/BUILD.md.
+Machine: qemuarm64-secureboot. The recipes are MIT, except the kernel module (GPL-2.0-only).

@@ -1,53 +1,95 @@
 # secure-boot-linux
 
-A production-style secure boot chain for an ARM64 embedded Linux platform, built with Yocto and run on QEMU. The goal is to reproduce what an automotive compute platform needs: every boot stage is cryptographically verified from the first loader to the root filesystem, secrets live in the TrustZone secure world, writable data is encrypted, and a failed update rolls back automatically through A/B slots. The project also includes a Linux platform driver, a C++17 shared-memory IPC channel (tested with gtest, built with Bazel), and a CVE triage workflow using Yocto's cve-check and an SBOM.
+A Linux system for a virtual ARM64 board in which each part checks the next one, from U-Boot to every block of the root filesystem. Updates go to a second slot and roll back by themselves, private data is encrypted, and OP-TEE runs applications in the secure world. Built with Yocto, runs on QEMU, needs no hardware.
 
-> Status: in progress. Stages are checked off below as they are completed, each with boot logs in `docs/`.
+It is a learning project with the building blocks of a real embedded product. Where the protection ends is written down as clearly as where it works: [what it protects against, and what it does not](docs/integrate/README.md#what-the-project-protects-against-and-what-it-does-not).
 
-## Boot chain
+## See it work
 
-This is the target design. Today U-Boot picks the A/B slot and verifies one signature over that slot's kernel, initramfs and device tree, dm-verity checks every block of the root filesystem, `/data/secure` is encrypted, and a failed update rolls back by itself. Still open: the encryption key is on a second disk instead of in OP-TEE, TF-A does not verify the later stages, and U-Boot's prompt and settings are not locked.
+`scripts/demo.sh` attacks the device and checks the result. 30 of 30 checks pass, in about 10 minutes ([full output](docs/integrate/logs/03-demo.log)). One line from each scene, shortened:
 
-```mermaid
-flowchart LR
-  ROM[Boot ROM / QEMU] --> BL2[TF-A BL2]
-  BL2 --> BL31[TF-A BL31<br/>EL3 monitor]
-  BL2 --> BL32[OP-TEE<br/>secure world]
-  BL2 --> BL33[U-Boot]
-  BL33 --> FIT[Signed FIT:<br/>kernel + DTB + initramfs]
-  FIT --> ROOT[dm-verity rootfs<br/>+ fscrypt /data]
+```
+1. A signed start                  Verifying Hash Integrity ... sha256,rsa2048:dev+ OK
+2. Somebody changes the kernel     Bad hash value for 'hash-1' hash node in 'kernel-1' image node
+3. Somebody changes a system file  device-mapper: verity: 253:3: data block 9920 is corrupted
+4. Somebody steals the disk        cat: can't open '/data/secure/np0yjtErqx_3tCs...': Required key not available
+5. A good update                   boot-ok: update confirmed, keeping slot B
+6. A bad update                    A/B: too many failed boots, going back to slot B
 ```
 
-1. **Boot ROM (QEMU)**: starts execution at EL3 and loads the first-stage loader.
-2. **TF-A BL2**: initializes memory, then loads BL31, OP-TEE and U-Boot. Verifying them (Trusted Board Boot) is planned; it is off in the current build.
-3. **TF-A BL31**: EL3 secure monitor; stays resident for PSCI and secure/normal world switching.
-4. **OP-TEE (BL32)**: trusted OS in the secure world; hosts Trusted Applications for key handling.
-5. **U-Boot (BL33)**: selects the A/B slot, then loads and verifies a signed FIT image (kernel, device tree, initramfs).
-6. **Linux kernel**: parses the device tree, probes drivers, starts the initramfs from the same signed FIT.
-7. **initramfs**: holds the dm-verity root hash of its slot, sets up dm-verity on the read-only root filesystem and switches root.
-8. **Userspace (systemd)**: unlocks the fscrypt-encrypted folder `/data/secure` and marks the boot successful, which resets the bootcount.
+Build it yourself with your own signing key: [docs/BUILD.md](docs/BUILD.md). The steps were tested in an empty home folder.
 
-## Build it
+## How it fits together
 
-[docs/BUILD.md](docs/BUILD.md) goes from an empty folder to the first signed boot. `scripts/setup.sh` gets the Yocto layers in the tested versions and sets up the build.
+```mermaid
+flowchart TB
+  subgraph NOT["Not checked in this build"]
+    TFA["TF-A"] --> OPTEE["OP-TEE<br/>secure world"]
+    TFA --> UB["U-Boot<br/>holds the public key"]
+  end
+  subgraph SLOTS["Slot A and slot B, one is running"]
+    FIT["Signed boot file<br/>kernel, initramfs, device tree"]
+    ROOT["Read-only root filesystem"]
+  end
+  UB ==>|"RSA-2048 signature"| FIT
+  FIT ==>|"root hash in the initramfs,<br/>dm-verity checks every block"| ROOT
+  ROOT -->|"health check after an update"| KEEP{"healthy?"}
+  KEEP -->|"yes"| STAY["keep the new slot"]
+  KEEP -->|"no, 3 tries"| BACK["U-Boot goes back<br/>to the old slot"]
+  ROOT --> DATA["/data/secure, encrypted,<br/>outside both slots"]
+  ROOT <-->|"SMC"| OPTEE
+```
 
-`scripts/demo.sh` then shows the whole project in six scenes: a signed start, a changed kernel, a changed system file, a stolen disk, a good update and a bad one ([result](docs/integrate/logs/03-demo.log)).
+Thick arrows are cryptographic checks.
 
-## Roadmap
+## Results
 
-- [X] L1: OP-TEE QEMU v8 reference build boots end to end; each stage labeled in the boot log
-- [x] L2: Yocto (poky + meta-arm, `qemuarm64-secureboot`) with a custom layer, a C++ app recipe with gtest (run through ptest), and a kernel config bbappend (see [docs/L2](docs/L2/NOTES.md))
-- [x] L3: signed FIT verified by U-Boot's `bootm` on QEMU, with tampered images rejected (see [docs/L3](docs/L3/README.md))
-- [x] L3 follow-up: the device tree is inside the signed FIT, and a changed one is ignored or refused (see [docs/L6](docs/L6/README.md))
-- [x] L3b: dm-verity read-only root filesystem, with the root hash of each A/B slot under the FIT signature; a changed byte is caught when it is read (see [docs/L3b](docs/L3b/README.md))
-- [x] L4: fscrypt-encrypted folder on `/data`, unlocked at boot; cve-check report with five CVEs judged against the real build; SBOM (see [docs/L4](docs/L4/README.md))
-- [x] L4b: a program on Linux calls a Trusted Application inside OP-TEE; changed applications are refused (see [docs/L4b](docs/L4b/README.md))
-- [x] L5: C++17 lock-free ring buffer between two processes over POSIX shared memory, built with Bazel, tested with gtest and ThreadSanitizer, with a benchmark; runs on the development PC (see [docs/L5](docs/L5/README.md))
-- [x] L6: Linux platform driver as a Yocto kernel-module recipe: found through the device tree, a real interrupt, programs that wait on `/dev/triman-demo`, and tests with bad input and a disappearing device (see [docs/L6](docs/L6/README.md))
-- [x] A/B update with bootcount / bootlimit / altbootcmd rollback: a failing service, a kernel panic and a refused kernel each go back to the old slot (see [docs/AB](docs/AB/README.md))
+| What | Result | Evidence |
+|---|---|---|
+| Changed kernel, initramfs or device tree | refused by U-Boot, also when the attacker corrects the hash | [kernel](docs/L3/logs/02b-tampered-kernel-rehashed.log), [initramfs](docs/L3b/logs/09d-initramfs-changed-hash-corrected.log), [device tree](docs/L6/logs/05b-byte-changed-hash-corrected.log) |
+| One changed byte in a system file | I/O error when it is read, never wrong data | [log](docs/L3b/logs/15a-unused-file.log) |
+| Bad update: failing service, kernel panic, changed kernel, parts that do not match | three tries, then back to the old slot | [A/B](docs/AB/README.md#evidence), [mismatch](docs/L3b/logs/14b-new-root-old-boot.log) |
+| Stolen disk | neither the name nor the content of the secret file is found | [before](docs/L4/logs/01b-stolen-disk-before.log), [after](docs/L4/logs/08-stolen-disk-after.log) |
+| Known vulnerabilities (CVEs) | five serious ones judged against the real build: three do not apply, **two are open** | [verdicts](docs/L4/README.md#the-five-cves) |
+| OP-TEE application with one changed byte | refused by OP-TEE, even when root offers it | [log](docs/L4b/logs/09c-root-changes-the-app.log) |
+| Own Linux driver: device removed 50 times while a program waits | no kernel error; a simpler version crashed the kernel | [driver](docs/L6/logs/13b-device-removed-while-waiting.log), [simpler one](docs/L6/logs/13e-simple-driver-crash.log) |
+| Lock-free ring buffer between two processes | 8.8 ns per message with `alignas(64)`, 26.7 ns without (median, on a PC) | [benchmark](docs/L5/logs/11-benchmark.log) |
 
-## Tech
+## Where it ends
 
-Yocto/OpenEmbedded · Arm Trusted Firmware (TF-A) · OP-TEE · U-Boot · Linux · dm-verity · fscrypt · C++17 · gtest · Bazel · Docker · QEMU (ARM64)
+The most important limits. All of them are in the [overview](docs/integrate/README.md#what-the-project-protects-against-and-what-it-does-not).
+
+- **The firmware is not checked.** TF-A's Trusted Board Boot is off, so U-Boot and its public key are trusted blindly.
+- **U-Boot's prompt is open.** Whoever gets there can start the signed kernel without dm-verity.
+- **The key for the encrypted folder is on a second disk,** a stand-in for a key bound to the chip.
+- **Development settings:** root has no password, and OP-TEE applications use its public test key.
+- Everything runs on QEMU. Nothing was tested on a real board.
+
+## The labs
+
+Each page has the design, the commands, the evidence, what broke and why, and interview questions.
+
+| Lab | Topic |
+|---|---|
+| [L1](docs/README.md#l1-op-tees-own-example-build), [L2](docs/L2/README.md) | OP-TEE's own example build; a Yocto layer with a tested C++ program |
+| [L3](docs/L3/README.md) | Signed boot file, checked by U-Boot |
+| [A/B](docs/AB/README.md) | Update with automatic rollback |
+| [L3b](docs/L3b/README.md) | Read-only root filesystem with dm-verity |
+| [L4](docs/L4/README.md) | Encrypted folder with fscrypt, CVE report, SBOM |
+| [L4b](docs/L4b/README.md) | Applications inside OP-TEE |
+| [L5](docs/L5/README.md) | C++17 ring buffer over shared memory: Bazel, gtest, ThreadSanitizer, benchmark. Runs on the PC, not on the device |
+| [L6](docs/L6/README.md) | Linux driver with a real interrupt; signed device tree |
+| [Integration](docs/integrate/README.md) | One demo, and a build from zero |
+
+## In this repository
+
+| Folder | Content |
+|---|---|
+| [meta-triman](meta-triman/) | Yocto layer: driver, update tools, signing, disk layout, settings |
+| [scripts](scripts/) | setup, signing key, demo, `qemu-run.py`, which runs every test on the virtual device, and `check_claims.py`, which checks this page against the logs |
+| [ipc](ipc/) | the ring buffer (Bazel) |
+| [docs](docs/README.md) | a page, notes, problems and logs for every lab |
+
+Yocto (scarthgap) · U-Boot · TF-A · OP-TEE · Linux 6.6 · dm-verity · fscrypt · C and C++17 · Python · Bazel · QEMU
 
 Built with AI pair-programming (Claude Code); I reviewed every change and can explain it.
